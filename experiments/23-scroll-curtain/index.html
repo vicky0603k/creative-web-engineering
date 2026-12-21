@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>23 · Curtain that parts with scroll</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* A full-bleed render sits under two ink panels. Scrolling parts them from the centre; the image settles
+     from 1.15 as it is uncovered. Scrubbed, so scrolling back closes the curtain again.
+     The image is real content: with JS off or reduced motion the panels are not drawn at all. */
+  .track { height: 240vh; height: 240svh; }
+  .stage img { transform-origin: 50% 40%; }
+  .panel { position: absolute; top: 0; bottom: 0; width: 50.5%; background: #15130f; z-index: 2; display: none; }
+  .panel--l { left: 0; } .panel--r { right: 0; }
+  .js .panel { display: block; }
+  .panel span { position: absolute; top: 50%; font: 400 var(--step-h2)/1 var(--serif); color: #efe9de; translate: 0 -50%; white-space: nowrap; }
+  .panel--l span { right: 4vw; } .panel--r span { left: 4vw; }
+  .cap { position: absolute; z-index: 1; left: var(--gutter); bottom: 8vh; color: #fff; font: 400 var(--step-h2)/1 var(--serif); max-width: 14ch; text-shadow: 0 2px 30px rgb(0 0 0 / .45); }
+  @media (max-width: 767.98px) {
+    /* Phones: panels part top/bottom. Side panels on a narrow portrait screen would show two thin slivers. */
+    .panel { width: 100%; height: 50.5%; bottom: auto; }
+    .panel--r { top: auto; bottom: 0; }
+    .panel span { left: 50%; right: auto; translate: -50% 0; top: auto; bottom: 6vh; font-size: 2.2rem; }
+    .panel--r span { top: 6vh; bottom: auto; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  if (lab.reduced) return;
+  const mm = gsap.matchMedia();
+  mm.add({ phone: "(max-width: 767.98px)", wide: "(min-width: 768px)" }, (ctx) => {
+    const { phone } = ctx.conditions;
+    gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.6 } })
+      .to(".panel--l", phone ? { yPercent: -100, ease: "power2.in" } : { xPercent: -100, ease: "power2.in" }, 0)
+      .to(".panel--r", phone ? { yPercent: 100, ease: "power2.in" } : { xPercent: 100, ease: "power2.in" }, 0)
+      .fromTo(".stage img", { scale: 1.15 }, { scale: 1, ease: "none" }, 0)
+      .from(".cap", { autoAlpha: 0, y: 30, ease: "power2.out", duration: 0.3 }, 0.7);
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">23 · Section transition · GSAP scrub</span>
+    <h1>Scroll to part the curtain.</h1>
+    <p>Two panels slide away from the centre and uncover a render that was there all along. Scroll back up and the curtain closes: the effect is scrubbed, not a one-shot reveal.</p>
+  </section>
+  <section class="track" aria-label="The house at dusk">
+    <div class="stage">
+      <img class="fill" decoding="async" src="../assets/elevation-dusk-l.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w, ../assets/elevation-dusk.webp 2200w" sizes="100vw" width="1170" height="1092" alt="Towers at dusk, lit balconies" loading="lazy">
+      <p class="cap">Evening, on every floor.</p>
+      <div class="panel panel--l" aria-hidden="true"><span>Vale</span></div>
+      <div class="panel panel--r" aria-hidden="true"><span>House</span></div>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>Use for one chapter break, not as a pattern on every section. Panels are decoration (aria-hidden); the image and caption are content and show without JavaScript. Phones part top and bottom because side panels on a portrait screen are thin slivers.</p>
+  </section>
+</main>
+</body>
+</html>

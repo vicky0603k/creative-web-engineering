@@ -1,0 +1,199 @@
+{
+  "url": "https://likova.space",
+  "probed": "2026-12-21T06:33:02.398Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Class A Business Center",
+      "h1": {
+        "text": "LIKOVA — Where future gains momentum",
+        "font": "\"TT Norms Pro\" 400 86px/89.9999px ls:-3.44px uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": -1,
+        "inView": false
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://likova.space/assets/images/media/landing/1.intro/background-xs.webp?v=1782384571",
+          "natural": "780x1320",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 0%"
+        },
+        {
+          "tag": "img",
+          "cover": 22,
+          "src": "https://likova.space/assets/images/media/landing/1.intro/building-xs.webp?v=1782384571",
+          "natural": "780x540",
+          "shown": "390x281",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 22,
+          "src": "https://likova.space/assets/images/media/landing/1.intro/building-xs-lights.webp?v=1782384571",
+          "natural": "780x540",
+          "shown": "390x281",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Contact US",
+        "cookies",
+        "accept"
+      ],
+      "firstText": [
+        "Contact US",
+        "Business center on the edge of the capital. Innovative approach and bold architectural forms.",
+        "A",
+        "cookies",
+        "accept"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": true,
+        "webglCanvases": 1,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [
+        "Contact US"
+      ],
+      "pageScreens": 1,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 3504,
+        "size": 332595,
+        "el": "p.preloader__content__cover",
+        "url": ""
+      },
+      "cls": 0.008,
+      "frames": [
+        2372,
+        3719,
+        5096,
+        5204,
+        5329,
+        6332,
+        6560,
+        7001,
+        9002
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Class A Business Center",
+      "h1": {
+        "text": "LIKOVA — Where future gains momentum",
+        "font": "\"TT Norms Pro\" 400 143px/150px ls:-5.72px uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": -1,
+        "inView": false
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://likova.space/assets/images/media/preloader/image@xxl.webp?v=1782384571",
+          "natural": "1291x1092",
+          "shown": "1440x900",
+          "fit": "contain",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://likova.space/assets/images/media/landing/1.intro/background@xxl.webp?v=1782384571",
+          "natural": "2044x2044",
+          "shown": "1440x900",
+          "fit": "cover",
+          "pos": "50% 0%"
+        },
+        {
+          "tag": "img",
+          "cover": 36,
+          "src": "https://likova.space/assets/images/media/landing/1.intro/building@xxl.webp?v=1782384571",
+          "natural": "2044x1332",
+          "shown": "1440x941",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 36,
+          "src": "https://likova.space/assets/images/media/landing/1.intro/building-lights@xxl.webp?v=1782384571",
+          "natural": "2044x1332",
+          "shown": "1440x941",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Select office space",
+        "Contact US",
+        "cookies",
+        "accept"
+      ],
+      "firstText": [
+        "Select office space",
+        "0",
+        "Contact US",
+        "A",
+        "cookies",
+        "accept"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": true,
+        "webglCanvases": 1,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [
+        "Select office space",
+        "0",
+        "Contact US"
+      ],
+      "pageScreens": 1,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 2536,
+        "size": 1255500,
+        "el": "p.preloader__content__cover",
+        "url": ""
+      },
+      "cls": 0.007,
+      "frames": [
+        1688,
+        6614,
+        7144,
+        7503,
+        7769,
+        8100,
+        8384,
+        8698,
+        9088
+      ],
+      "errors": []
+    }
+  }
+}

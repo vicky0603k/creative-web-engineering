@@ -1,0 +1,133 @@
+{
+  "url": "https://www.locomotive.ca/",
+  "probed": "2026-12-21T06:29:14.965Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Just a moment...",
+      "h1": {
+        "text": "www.locomotive.ca",
+        "font": "system-ui 600 40px/50px ls:normal none",
+        "color": "rgb(49, 49, 49)",
+        "top": 128,
+        "inView": true
+      },
+      "media": [],
+      "bgs": [],
+      "ctas": [
+        "Cloudflare",
+        "Privacy"
+      ],
+      "firstText": [
+        "www.locomotive.ca",
+        "Performing security verification",
+        "This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
+        "Cloudflare",
+        "Privacy"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [],
+      "pageScreens": 1,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 2851,
+        "size": 31209,
+        "el": "h1",
+        "url": ""
+      },
+      "cls": 0.022,
+      "frames": [
+        1609,
+        1697,
+        1806,
+        2608,
+        3604,
+        5009,
+        7015,
+        9013
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Just a moment...",
+      "h1": {
+        "text": "www.locomotive.ca",
+        "font": "system-ui 600 40px/50px ls:normal none",
+        "color": "rgb(49, 49, 49)",
+        "top": 128,
+        "inView": true
+      },
+      "media": [],
+      "bgs": [],
+      "ctas": [
+        "refresh this page",
+        "troubleshooting documentation",
+        "feedback report",
+        "Cloudflare",
+        "Privacy"
+      ],
+      "firstText": [
+        "www.locomotive.ca",
+        "Performing security verification",
+        "This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
+        "Why is this verification taking longer?",
+        "This verification can take longer due to an older computer or a slow internet connection.",
+        "What to do next:",
+        "Wait briefly. Refreshing the page will restart the security verification and may take longer.",
+        "refresh this page",
+        "troubleshooting documentation",
+        "feedback report",
+        "Cloudflare",
+        "Privacy"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [],
+      "pageScreens": 1,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 1634,
+        "size": 39645,
+        "el": "p#_2a6c5da58fd23d693d0441f5._64495e9198eec640e220d59a",
+        "url": ""
+      },
+      "cls": 0.01,
+      "frames": [
+        871,
+        977,
+        1209,
+        1802,
+        2612,
+        3601,
+        5006,
+        7015,
+        9029
+      ],
+      "errors": []
+    }
+  }
+}

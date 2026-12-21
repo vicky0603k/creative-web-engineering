@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24 · Circular mask reveal on scroll (CSS first)</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* The next image opens through a circle that grows with scroll. CSS scroll-driven animation where
+     supported (no JS at all); GSAP scrub fallback otherwise; reduced motion: the image, uncut.
+     clip-path is not compositor-only: it repaints, so keep one such layer on screen at a time. */
+  .track { height: 220vh; height: 220svh; view-timeline: --iris; }
+  .stage { background: var(--paper); }
+  .iris { position: absolute; inset: 0; }
+  .iris img { transform-origin: 50% 50%; }
+  .ring { position: absolute; left: 50%; top: calc(50% + 14vmin); translate: -50% 0; /* below the starting circle, not behind it */ text-align: center; color: var(--muted); font: 500 .8rem/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; z-index: 0; }
+  .iris::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgb(10 14 22 / .55)); } /* caption sits on cloud at 1440 */
+  .cap { position: absolute; z-index: 1; left: var(--gutter); bottom: 8vh; color: #fff; font: 400 var(--step-h2)/1 var(--serif); max-width: 15ch; text-shadow: 0 2px 30px rgb(0 0 0 / .45); }
+  @media (prefers-reduced-motion: no-preference) {
+    .iris { clip-path: circle(9% at 50% 50%); }
+    @supports (animation-timeline: view()) {
+      .iris { animation: open linear both; animation-timeline: --iris; animation-range: contain 0% contain 70%; }
+      .iris img { animation: settle linear both; animation-timeline: --iris; animation-range: contain 0% contain 70%; }
+      @keyframes open { to { clip-path: circle(75% at 50% 50%); } }  /* 75 % of the box diagonal-ish covers the corners */
+      @keyframes settle { from { scale: 1.25; } to { scale: 1; } }
+    }
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const css = CSS.supports("animation-timeline: view()");
+  document.querySelector(".eng").textContent = lab.reduced ? "reduced motion: no mask" : css ? "engine: CSS view timeline" : "engine: GSAP fallback";
+  if (lab.reduced || css) return;
+  gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "70% bottom", scrub: 0.5 } })
+    .to(".iris", { clipPath: "circle(75% at 50% 50%)", ease: "none" }, 0)
+    .fromTo(".iris img", { scale: 1.25 }, { scale: 1, ease: "none" }, 0);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">24 · Image masking · CSS scroll-driven</span>
+    <h1>A window opens as you arrive.</h1>
+    <p>The next image starts as a small circle in the middle of the page and grows to fill the screen. <span class="eng"></span>.</p>
+  </section>
+  <section class="track" aria-label="The house against a summer sky">
+    <div class="stage">
+      <p class="ring" aria-hidden="true">Keep scrolling</p>
+      <div class="iris">
+        <img class="fill" decoding="async" src="../assets/elevation-sky-l.webp" srcset="../assets/elevation-sky-ps.webp 828w, ../assets/elevation-sky-l.webp 1170w, ../assets/elevation-sky.webp 1664w" sizes="100vw" width="1170" height="1546" alt="A tower against a summer sky with towering clouds" loading="lazy">
+        <p class="cap">A little more sky.</p>
+      </div>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>CSS first: in browsers with scroll-driven animations the page needs no script for this effect. The circle starts at 9 %, never 0, so the image is never a zero-area paint (the LCP lesson from the hero lab). Use once per page as a chapter opening.</p>
+  </section>
+</main>
+</body>
+</html>

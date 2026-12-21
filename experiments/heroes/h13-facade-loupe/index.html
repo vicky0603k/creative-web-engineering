@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H13 · Facade loupe: look closer at the terraces</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" href="../../assets/elevation-day-p.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" href="../../assets/elevation-day.webp" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --fg: #f6f3ee; --display: "Inter Tight", sans-serif; }
+  .hero { background: #33445c; color: var(--fg); }
+  .hero .cover { object-position: 50% 30%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(rgb(15 20 30 / .35), transparent 22%, transparent 55%, rgb(15 20 30 / .7)); pointer-events: none; }
+  .nav { position: absolute; z-index: 4; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .82rem/1 var(--sans); }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  /* The loupe shows the same file at 2x the displayed scale. It is a button: Tab to it and move it with the
+     arrow keys; on touch, drag it; with a mouse, it follows the pointer. Hidden until JS can paint it. */
+  .loupe { --r: 110px; position: absolute; z-index: 3; left: 0; top: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border-radius: 50%; border: 1.5px solid rgb(255 255 255 / .9); box-shadow: 0 20px 50px rgb(0 0 0 / .35), inset 0 0 0 6px rgb(255 255 255 / .12); background: #33445c no-repeat; touch-action: none; cursor: grab; }
+  .loupe[hidden] { display: none; }
+  .loupe:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .loupe span { position: absolute; left: 50%; top: calc(100% + 10px); translate: -50% 0; white-space: nowrap; font: 600 .64rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--fg); }
+  .copy { position: absolute; z-index: 4; inset: auto var(--gutter) max(28px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; gap: 24px; pointer-events: none; }
+  .copy > * { pointer-events: auto; }
+  h1 { font: 600 clamp(2.6rem, 1rem + 4.4vw, 6.4rem)/.92 var(--display); letter-spacing: -.045em; max-width: 9ch; }
+  .copy p { max-width: 30ch; margin-bottom: 14px; }
+  .btn--solid { background: var(--fg); color: #1b2230; border-color: var(--fg); }
+  @media (max-aspect-ratio: 3/4) { .loupe { --r: 76px; } }
+  @media (max-width: 767.98px) { .copy { flex-direction: column; align-items: stretch; } .copy .btn { width: 100%; } h1 { font-size: 13vw; } }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  const sec = document.querySelector(".hero"), img = sec.querySelector(".cover"), loupe = sec.querySelector(".loupe");
+  const ZOOM = 2;
+  // Where the cover-fitted image actually sits: object-fit: cover maths with the object-position fractions.
+  const box = () => {
+    const W = sec.clientWidth, H = sec.clientHeight, s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const [px, py] = getComputedStyle(img).objectPosition.split(" ").map((v) => parseFloat(v) / 100);
+    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    return { W, H, w, h, x: (W - w) * px, y: (H - h) * py };
+  };
+  let b, last = "";
+  const paint = () => {
+    const x = gsap.getProperty(loupe, "x"), y = gsap.getProperty(loupe, "y"), key = `${x}|${y}|${b.w}`;
+    if (key === last) return; // the ticker runs every frame; repaint only when the loupe moved
+    last = key;
+    const r = loupe.offsetWidth / 2;
+    loupe.style.backgroundSize = `${b.w * ZOOM}px ${b.h * ZOOM}px`;
+    loupe.style.backgroundPosition = `${r - (x - b.x) * ZOOM}px ${r - (y - b.y) * ZOOM}px`;
+  };
+  const ease = hero.reduced ? 0 : 0.35;
+  const mx = gsap.quickTo(loupe, "x", { duration: ease, ease: "power3.out" });
+  const my = gsap.quickTo(loupe, "y", { duration: ease, ease: "power3.out" });
+  const move = (x, y) => { mx(gsap.utils.clamp(0, b.W, x)); my(gsap.utils.clamp(0, b.H, y)); };
+  const park = () => { b = box(); gsap.set(loupe, { x: b.W * 0.5, y: b.H * 0.36 }); last = ""; paint(); };
+  await img.decode().catch(() => {});
+  loupe.style.backgroundImage = `url("${img.currentSrc}")`;
+  loupe.hidden = false;
+  park();
+  gsap.ticker.add(paint);
+  addEventListener("resize", park);
+
+  if (hero.fine) sec.addEventListener("pointermove", (e) => { if (e.target.closest(".copy, .nav")) return; const r = sec.getBoundingClientRect(); move(e.clientX - r.left, e.clientY - r.top); });
+  // Touch and pen: drag the loupe itself; the page still scrolls everywhere else.
+  loupe.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    loupe.setPointerCapture(e.pointerId);
+    const r = sec.getBoundingClientRect(), drag = (ev) => move(ev.clientX - r.left, ev.clientY - r.top);
+    loupe.addEventListener("pointermove", drag);
+    loupe.addEventListener("pointerup", () => loupe.removeEventListener("pointermove", drag), { once: true });
+  });
+  loupe.addEventListener("keydown", (e) => {
+    const step = e.shiftKey ? 96 : 24, d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    move(gsap.getProperty(loupe, "x") + d[0], gsap.getProperty(loupe, "y") + d[1]);
+  });
+
+  if (hero.reduced) return;
+  await hero.ready;
+  hero.disarm();
+  gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(img, { scale: 1.12, filter: "blur(10px)", duration: 2, clearProps: "filter" }, 0)
+    .from("h1", { yPercent: 30, opacity: 0, duration: 1.2 }, 0.4)
+    .from(loupe, { scale: 0, duration: 1.1, ease: "back.out(1.6)" }, 0.9)
+    .from(".copy p, .copy .btn, .nav > *", { opacity: 0, y: 10, duration: 0.8, stagger: 0.06, ease: "power3.out" }, 1);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-day-p.webp" width="1100" height="2200">
+      <img class="cover" src="../../assets/elevation-day.webp" alt="Vale House by day: two slim towers of stacked terraces above a tree-lined avenue" width="2000" height="2200" fetchpriority="high">
+    </picture>
+    <div class="shade"></div>
+    <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+    <button class="loupe" type="button" aria-label="Loupe: move with the arrow keys to look closer at the facade" hidden><span>Look closer</span></button>
+    <div class="copy" data-enter>
+      <h1 id="t">Every terrace, up close</h1>
+      <div><p>Move the loupe across the towers: timber soffits, glass edges, planted corners.</p><a class="btn btn--solid" href="#notes">Book a visit</a></div>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

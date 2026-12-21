@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H15 · Look out: WebGL displacement from the house to its city</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" imagesrcset="../../assets/elevation-dusk-ps.webp 828w, ../../assets/elevation-dusk-p.webp 1026w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" imagesrcset="../../assets/elevation-dusk-l.webp 1170w, ../../assets/elevation-dusk.webp 2200w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --fg: #f3eee6; --display: "Bodoni Moda", serif; }
+  .hero { background: #0e1422; color: var(--fg); }
+  /* Real content: two <img>. Without WebGL (or with reduced motion) the toggle cross-fades them in CSS.
+     The canvas covers them only once the visitor asks for the transition. Object-position matches the shader. */
+  .hero .cover { object-position: 50% 20%; transition: opacity .8s; }
+  .hero .city { opacity: 0; object-position: 50% 50%; }
+  .hero.out .city { opacity: 1; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  .gl canvas { display: block; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(rgb(8 12 22 / .4), transparent 25%, transparent 50%, rgb(8 12 22 / .75)); pointer-events: none; }
+  .nav { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .copy { position: absolute; z-index: 3; inset: auto var(--gutter) max(30px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+  h1 { font: 400 clamp(2.6rem, 1rem + 4.4vw, 6.6rem)/.92 var(--display); letter-spacing: -.02em; }
+  h1 i { font-style: italic; }
+  .swap { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px 0 8px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .5); background: rgb(14 20 34 / .35); backdrop-filter: blur(8px); color: inherit; font: 500 .95rem/1 var(--sans); cursor: pointer; }
+  .swap::before { content: ""; width: 34px; height: 34px; border-radius: 50%; background: var(--fg); transition: transform .5s; }
+  .swap[aria-pressed="true"]::before { transform: scale(.6); }
+  .swap:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  .ctas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: end; }
+  .btn--solid { background: var(--fg); color: #121a2a; border-color: var(--fg); }
+  @media (max-width: 767.98px) { .copy { grid-template-columns: 1fr; } h1 { font-size: 13vw; } .ctas > * { flex: 1; justify-content: center; } }
+  @media (max-width: 359.98px) { .ctas > * { flex-basis: 100%; } }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+const FRAG = `precision mediump float;
+uniform sampler2D a, b; uniform float p; uniform vec2 ra, rb, pa, pb; varying vec2 v;
+float h(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f);
+  return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }
+// object-fit: cover with object-position, in UV space (y up).
+vec2 cover(vec2 uv, vec2 r, vec2 pos) { return uv * r + (1. - r) * pos; }
+void main() {
+  float k = n(v * 4.) * .6 + n(v * 11.) * .4;
+  float t = smoothstep(0., 1., p * 1.6 - k * .6);           // a ragged front, driven by noise
+  vec2 d = vec2(k - .5) * .22;
+  vec4 ca = texture2D(a, cover(v + d * t, ra, pa));
+  vec4 cb = texture2D(b, cover(v - d * (1. - t), rb, pb));
+  gl_FragColor = mix(ca, cb, t);
+}`;
+const VERT = `attribute vec2 q; varying vec2 v; void main() { v = q * .5 + .5; gl_Position = vec4(q, 0, 1); }`;
+
+// Returns draw(progress), or null when WebGL is unavailable. Draws only when called: no idle render loop.
+function makeGL(canvas, imgA, imgB, posA, posB) {
+  const gl = canvas.getContext("webgl", { antialias: false });
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "q"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = (name) => gl.getUniformLocation(prog, name);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  [imgA, imgB].forEach((img, i) => {
+    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    // Non-power-of-two textures in WebGL 1: no mipmaps, clamp, linear.
+    for (const [k, val] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
+  });
+  gl.uniform1i(u("a"), 0); gl.uniform1i(u("b"), 1);
+  gl.uniform2f(u("pa"), posA[0], 1 - posA[1]); gl.uniform2f(u("pb"), posB[0], 1 - posB[1]); // CSS y runs top-down
+  let p = 0;
+  const ratio = (img) => { const c = canvas.width / canvas.height, i = img.naturalWidth / img.naturalHeight; return c > i ? [1, i / c] : [c / i, 1]; };
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio, hero.phone ? 1.5 : 2); // phones: cap the fill rate
+    canvas.width = Math.round(canvas.clientWidth * dpr); canvas.height = Math.round(canvas.clientHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u("ra"), ...ratio(imgA)); gl.uniform2f(u("rb"), ...ratio(imgB));
+  };
+  const draw = (next = p) => { p = next; gl.uniform1f(u("p"), p); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  size(); draw(0);
+  addEventListener("resize", () => { size(); draw(); });
+  return draw;
+}
+
+addEventListener("DOMContentLoaded", async () => {
+  const sec = document.querySelector(".hero"), btn = document.querySelector(".swap");
+  const house = sec.querySelector(".house"), city = sec.querySelector(".city");
+  const state = { p: 0 };
+  let draw, tried = false;
+  // WebGL starts on the first press only: the entrance plays on the real <img>, and visitors who never ask
+  // for the transition never pay for a GL context or two texture uploads.
+  const gl = async () => {
+    if (tried || hero.reduced) return draw;
+    tried = true;
+    try {
+      await Promise.all([house.decode(), city.decode()]);
+      sec.classList.add("gl"); // show the canvas first: sized while display:none, its buffer would be 0x0
+      draw = makeGL(sec.querySelector("canvas"), house, city, [0.5, 0.2], [0.5, 0.5]);
+    } catch (e) { draw = null; console.warn("WebGL transition off:", e.message); }
+    if (!draw) sec.classList.remove("gl");
+    return draw;
+  };
+  btn.addEventListener("click", async () => {
+    const out = btn.getAttribute("aria-pressed") !== "true";
+    btn.setAttribute("aria-pressed", String(out));
+    btn.querySelector("span").textContent = out ? "Look back at the house" : "Look out to the city";
+    city.setAttribute("aria-hidden", String(!out)); house.setAttribute("aria-hidden", String(out)); // opacity 0 is still read aloud
+    sec.classList.toggle("out", out); // CSS cross-fade: the no-WebGL path, and the state under the canvas
+    const d = await gl();
+    if (d) gsap.to(state, { p: out ? 1 : 0, duration: 1.6, ease: "power2.inOut", overwrite: true, onUpdate: () => d(state.p) });
+  });
+
+  if (hero.reduced) return;
+  await hero.ready;
+  hero.disarm();
+  gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(".house", { scale: 1.12, duration: 2.4 }, 0)
+    .from("h1", { yPercent: 30, opacity: 0, duration: 1.3 }, 0.4)
+    .from(".ctas > *, .nav > *", { opacity: 0, y: 10, duration: 0.8, stagger: 0.07, ease: "power3.out" }, 0.9);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-dusk-ps.webp 828w, ../../assets/elevation-dusk-p.webp 1026w" sizes="100vw" width="828" height="1656">
+      <img class="cover house" src="../../assets/elevation-dusk-l.webp" srcset="../../assets/elevation-dusk-l.webp 1170w, ../../assets/elevation-dusk.webp 2200w" sizes="100vw" alt="Vale House at dusk, warm light in every balcony" width="1170" height="1092" fetchpriority="high">
+    </picture>
+    <img class="cover city" aria-hidden="true" src="../../assets/gift-city.webp" alt="The business district at night, seen from the air" width="1872" height="1264">
+    <canvas aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+    <div class="copy">
+      <h1 id="t" data-enter>The house, then <i>the city</i></h1>
+      <div class="ctas" data-enter>
+        <button class="swap" type="button" aria-pressed="false"><span>Look out to the city</span></button>
+        <a class="btn btn--solid" href="#notes">Book a visit</a>
+      </div>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

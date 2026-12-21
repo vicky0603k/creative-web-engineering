@@ -1,0 +1,173 @@
+{
+  "url": "https://kononenkogroup.com",
+  "probed": "2026-12-21T06:33:02.479Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Kononenko Architectural Bureau",
+      "h1": {
+        "text": "KononenkoArchitecturalBureau",
+        "font": "n 400 14.56px/14.56px ls:-0.2912px none",
+        "color": "rgb(255, 255, 255)",
+        "top": 7,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 99,
+          "src": "https://images.prismic.io/kononenko/ajJbI41P9HI4UmtO_hero_hd.jpg?auto=format,compress&w=1536&fm=webp&q=95",
+          "natural": "585x339",
+          "shown": "390x836",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "KononenkoArchitecturalBureau",
+        "Work,",
+        "About,",
+        "Contact"
+      ],
+      "firstText": [
+        "Kononenko",
+        "Architectural",
+        "Bureau",
+        "Work,",
+        "About,",
+        "Contact"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": true,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "KononenkoArchitecturalBureau",
+        "Work,",
+        "About,",
+        "Contact"
+      ],
+      "pageScreens": 13.1,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 21152,
+        "size": 101259,
+        "el": "img",
+        "url": "https://images.prismic.io/kononenko/afYFYcBOoF08xjTN_intro.jpg?auto=format,compress&w=640&fm=webp&q=95"
+      },
+      "cls": 0.792,
+      "frames": [
+        1391,
+        1695,
+        1864,
+        1978,
+        2604,
+        3604,
+        5008,
+        7005,
+        9004
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Kononenko Architectural Bureau",
+      "h1": {
+        "text": "KononenkoArchitecturalBureau",
+        "font": "n 400 14.25px/14.25px ls:-0.285px none",
+        "color": "rgb(255, 255, 255)",
+        "top": 11,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://images.prismic.io/kononenko/ajJbI41P9HI4UmtO_hero_hd.jpg?auto=format,compress&w=1536&fm=webp&q=95",
+          "natural": "1439x835",
+          "shown": "1584x990",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "canvas",
+          "cover": 100,
+          "src": "",
+          "natural": "1440x900",
+          "shown": "1440x900",
+          "fit": "fill",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "KononenkoArchitecturalBureau",
+        "Index,",
+        "Work,",
+        "About,",
+        "Contact"
+      ],
+      "firstText": [
+        "Kononenko",
+        "Architectural",
+        "Bureau",
+        "Index,",
+        "Work,",
+        "About,",
+        "Contact",
+        "77"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": true,
+        "webglCanvases": 1,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "KononenkoArchitecturalBureau",
+        "Index,",
+        "Work,",
+        "About,",
+        "Contact"
+      ],
+      "pageScreens": 21.1,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 1020,
+        "size": 56695,
+        "el": "h1.fn-h4",
+        "url": ""
+      },
+      "cls": 0,
+      "frames": [
+        600,
+        4907,
+        5866,
+        6101,
+        6206,
+        6325,
+        6453,
+        7009,
+        9004
+      ],
+      "errors": []
+    }
+  }
+}

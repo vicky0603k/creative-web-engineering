@@ -1,0 +1,171 @@
+{
+  "url": "https://www.theresidencesgurugram.com/",
+  "probed": "2026-12-21T06:28:39.764Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Westin Residences Gurugram | Branded Premium Residences",
+      "h1": {
+        "text": "A Dynamic New Era",
+        "font": "freigdisproboo 400 48px/48px ls:normal none",
+        "color": "rgb(255, 255, 255)",
+        "top": 276,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://www.theresidencesgurugram.com/_next/image?url=%2Fimages%2FWestinRes%2B2-4-25-358-Enhanced-NR_Web.webp&w=828&q=70",
+          "natural": "390x260",
+          "shown": "390x1048",
+          "fit": "cover",
+          "pos": "58% 18%"
+        },
+        {
+          "tag": "img",
+          "cover": 2,
+          "src": "https://www.theresidencesgurugram.com/_next/image?url=%2Fimages%2FWestin-Resideces-Logo.webp&w=384&q=75",
+          "natural": "192x77",
+          "shown": "140x57",
+          "fit": "fill",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Download Brochure",
+        "Enquiry Now"
+      ],
+      "firstText": [
+        "A Dynamic New Era",
+        "A Life And Legacy For Tomorrow",
+        "Download Brochure",
+        "Enquiry Now",
+        "Register Your Interest",
+        "To register your interest, please fill out the form below or call 84481 90926",
+        "(required)",
+        "+91"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [],
+      "pageScreens": 11.6,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 724,
+        "size": 32400,
+        "el": "h1.md:whitespace-nowrap",
+        "url": ""
+      },
+      "cls": 0,
+      "frames": [
+        333,
+        852,
+        1742,
+        2512,
+        3034,
+        3735,
+        5014,
+        7032,
+        9009
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Westin Residences Gurugram | Branded Premium Residences",
+      "h1": {
+        "text": "A Dynamic New Era",
+        "font": "freigdisproboo 400 60px/66px ls:normal none",
+        "color": "rgb(255, 255, 255)",
+        "top": 375,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://www.theresidencesgurugram.com/_next/image?url=%2Fimages%2FWestinRes%2B2-4-25-358-Enhanced-NR_Web.webp&w=1920&q=70",
+          "natural": "1440x960",
+          "shown": "1440x1020",
+          "fit": "cover",
+          "pos": "58% 18%"
+        },
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://www.theresidencesgurugram.com/_next/image?url=%2Fimages%2FWestin-Resideces-Logo.webp&w=256&q=75",
+          "natural": "256x103",
+          "shown": "180x72",
+          "fit": "fill",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Download Brochure",
+        "Enquiry Now",
+        "Submit"
+      ],
+      "firstText": [
+        "A Dynamic New Era",
+        "A Life And Legacy For Tomorrow",
+        "Download Brochure",
+        "Enquiry Now",
+        "Register Your Interest",
+        "To register your interest, please fill out the form below or call 84481 90926",
+        "(required)",
+        "+91",
+        "By submitting this form, I authorise Whiteland Corporation & its representatives to contact me with updates and notifications via Email/ SMS/ What'sApp/ Call. This will override DND/NDNC.",
+        "Submit"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [],
+      "pageScreens": 14.4,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 6224,
+        "size": 56832,
+        "el": "h2.md:whitespace-nowrap",
+        "url": ""
+      },
+      "cls": 0,
+      "frames": [
+        5239,
+        6423,
+        7711,
+        8806,
+        10144,
+        10885,
+        12157,
+        12522,
+        12861
+      ],
+      "errors": []
+    }
+  }
+}

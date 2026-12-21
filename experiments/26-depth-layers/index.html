@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26 · 2.5D depth: background, word, building</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* One SVG, three depths from ONE render: the render (back), a word (middle), the same render clipped to the
+     tower's outline (front). viewBox = image pixels, so the cut-out stays aligned at every size (hero lab h11).
+     Back and front are the SAME picture, so they must move as one plane: moved apart, the background tower
+     peeks out beside the cut-out. Only the word travels at its own depth. */
+  .track { height: 220vh; height: 220svh; }
+  .stage { background: #9fb4c9; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .word { font: 800 520px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: -.04em; fill: #fff; }
+  .cap { position: absolute; left: var(--gutter); bottom: 7vh; color: #fff; max-width: 34ch; text-shadow: 0 1px 20px rgb(0 0 0 / .5); }
+  /* Phones: portrait crops leave no sky beside the tower, so the cut-out reads as a sticker. Drop it. */
+  @media (max-aspect-ratio: 3/4) { .front { display: none; } .word { font-size: 330px; } }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  if (lab.reduced) return;
+  const st = { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.5 };
+  gsap.timeline({ scrollTrigger: st })
+    .fromTo(".back, .front", { y: 0 }, { y: -120, ease: "none" }, 0)     // one plane: same transform on both copies
+    .fromTo(".word", { y: -260 }, { y: 820, ease: "none" }, 0)           // the word sinks behind the podium
+    .from(".cap", { autoAlpha: 0, y: 20, duration: 0.15 }, 0.75);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">26 · Parallax · 2.5D from one render</span>
+    <h1>The building stands in front of its own name.</h1>
+    <p>The render drifts slowly while the word falls behind the tower at a different speed. No WebGL: one SVG with a clip path traced once from the render.</p>
+  </section>
+  <section class="track" aria-label="Golden-hour render">
+    <div class="stage">
+      <svg viewBox="0 0 1941 2200" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A bronze tower in golden light, with the word Vale passing behind it">
+        <defs>
+          <clipPath id="tower" clipPathUnits="objectBoundingBox">
+            <polygon points=".254,.237 .300,.209 .475,.064 .538,.050 .631,.108 .653,.114 .653,.265 .685,.303 .698,.794 1,.794 1,1 0,1 0,.794 .254,.794"/>
+          </clipPath>
+        </defs>
+        <image class="back" href="../assets/elevation-golden.webp" width="1941" height="2200"/>
+        <text class="word" x="970" y="760" text-anchor="middle" aria-hidden="true">VALE</text>
+        <image class="front" href="../assets/elevation-golden.webp" width="1941" height="2200" clip-path="url(#tower)"/>
+      </svg>
+      <p class="cap">One render, three depths. Scroll back up and the word climbs out from behind the tower.</p>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>Needs sky around the building. On portrait phones the tower fills the frame, so the front layer is switched off and the word passes in front (CSS media query). The clip is a 14-point polygon in objectBoundingBox units; a tighter outline needs a proper mask image.</p>
+  </section>
+</main>
+</body>
+</html>

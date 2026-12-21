@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H17 · The hero carries into the next page (cross-document View Transition)</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" imagesrcset="../../assets/elevation-sky-ps.webp 828w, ../../assets/elevation-sky-p.webp 1100w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" imagesrcset="../../assets/elevation-sky-l.webp 1170w, ../../assets/elevation-sky.webp 1664w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<link rel="stylesheet" href="vt.css">
+<style>
+  :root { --fg: #fff; --display: "Bodoni Moda", serif; }
+  .hero { background: #4f7bb0; color: var(--fg); }
+  .hero .cover { object-position: 50% 35%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(rgb(14 24 40 / .3), transparent 25%, transparent 50%, rgb(14 24 40 / .65)); }
+  .nav { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .copy { position: absolute; z-index: 2; inset: auto var(--gutter) max(30px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+  h1 { font: 400 clamp(3rem, 1rem + 6vw, 8.4rem)/.88 var(--display); letter-spacing: -.02em; }
+  .go { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #fff; color: #18263a; text-decoration: none; font: 500 1rem/1 var(--sans); }
+  .go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  @media (max-width: 767.98px) { .copy { flex-direction: column; align-items: stretch; } h1 { font-size: 17vw; } .go { justify-content: center; } }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  // Coming back from the detail page the View Transition already animates the image: skip the entrance.
+  const back = performance.getEntriesByType("navigation")[0]?.type === "back_forward" || document.referrer.endsWith("detail.html");
+  if (hero.reduced) return;
+  await hero.ready;
+  hero.disarm();
+  if (back) return;
+  gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(".hero .cover", { scale: 1.12, duration: 2.2 }, 0)
+    .from("h1", { yPercent: 30, opacity: 0, duration: 1.2 }, 0.3)
+    .from(".go, .nav > *", { opacity: 0, y: 10, duration: 0.8, stagger: 0.07 }, 0.8);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-sky-ps.webp 828w, ../../assets/elevation-sky-p.webp 1100w" sizes="100vw" width="828" height="1656">
+      <img class="cover vt-house" src="../../assets/elevation-sky-l.webp" srcset="../../assets/elevation-sky-l.webp 1170w, ../../assets/elevation-sky.webp 1664w" sizes="100vw" alt="Vale House against a summer sky with towering clouds and palms in the foreground" width="1170" height="1546" fetchpriority="high">
+    </picture>
+    <div class="shade"></div>
+    <header class="nav" data-enter><a href="#">Vale</a><a href="#notes">Enquire</a></header>
+    <div class="copy">
+      <h1 id="t" class="vt-title" data-enter>Vale House</h1>
+      <a class="go" href="detail.html" data-enter>See the residences <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

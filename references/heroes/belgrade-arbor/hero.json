@@ -1,0 +1,218 @@
+{
+  "url": "https://belgradearbor.rs/en",
+  "probed": "2026-12-21T06:31:01.968Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Belgrade Arbor | Residential & Business Complex in New Belgrade",
+      "h1": {
+        "text": "Belgrade Arbor",
+        "font": "editorialOld 400 66.3px/66.3px ls:normal uppercase",
+        "color": "rgb(244, 240, 219)",
+        "top": 671,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://belgradearbor.rs/home/hero-m.webm",
+          "natural": "600x1200",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "none"
+        },
+        {
+          "tag": "img",
+          "cover": 0,
+          "src": "https://belgradearbor.rs/home/introduction/leafs.webp",
+          "natural": "1921x1280",
+          "shown": "469x845",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Menu",
+        "ENG",
+        "SRB",
+        "Inquire Inquire",
+        "Inquire Inquire"
+      ],
+      "firstText": [
+        "Home",
+        "3D Experience",
+        "Residences",
+        "Business",
+        "Retail Spaces",
+        "Location",
+        "Amenities",
+        "Contact",
+        "About the investor",
+        "FAQ",
+        "ENG",
+        "SRB"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": true,
+        "webglCanvases": 0,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "HomeHome",
+        "3D Experience3D Experience",
+        "ResidencesResidences",
+        "BusinessBusiness",
+        "Retail SpacesRetail Spaces",
+        "LocationLocation",
+        "AmenitiesAmenities",
+        "ContactContact",
+        "About the investorAbout the investor",
+        "FAQFAQ"
+      ],
+      "pageScreens": 24.1,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 45020,
+        "size": 3256,
+        "el": "div",
+        "url": ""
+      },
+      "cls": 0,
+      "frames": [
+        916,
+        5516,
+        6715,
+        20149,
+        22353,
+        23249,
+        23886,
+        24379
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Belgrade Arbor | Residential & Business Complex in New Belgrade",
+      "h1": {
+        "text": "Belgrade Arbor",
+        "font": "editorialOld 400 151.2px/151.2px ls:normal uppercase",
+        "color": "rgb(244, 240, 219)",
+        "top": 669,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://belgradearbor.rs/home/hero.mp4",
+          "natural": "2560x1440",
+          "shown": "1440x900",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "none"
+        },
+        {
+          "tag": "canvas",
+          "cover": 99,
+          "src": "",
+          "natural": "1420x900",
+          "shown": "1420x900",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://belgradearbor.rs/_next/image?url=%2Fhome%2Fintroduction%2Fleafs.webp&w=2048&q=75&dpl=dpl_DhhP9xSMcUUxiaktCqPCYDzKgNSr",
+          "natural": "1921x1280",
+          "shown": "1733x1089",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Menu",
+        "InquireInquire",
+        "InquireInquire",
+        "ENG",
+        "SRB"
+      ],
+      "firstText": [
+        "Menu",
+        "Home",
+        "3D Experience",
+        "Residences",
+        "Business",
+        "Retail Spaces",
+        "Location",
+        "Amenities",
+        "Contact",
+        "About the investor",
+        "FAQ",
+        "ENG",
+        "SRB",
+        "Belgrade Arbor"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": true,
+        "webglCanvases": 1,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "HomeHome",
+        "3D Experience3D Experience",
+        "ResidencesResidences",
+        "BusinessBusiness",
+        "Retail SpacesRetail Spaces",
+        "LocationLocation",
+        "AmenitiesAmenities",
+        "ContactContact",
+        "About the investorAbout the investor",
+        "FAQFAQ"
+      ],
+      "pageScreens": 22.4,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 2008,
+        "size": 1980,
+        "el": "p.heading-3",
+        "url": ""
+      },
+      "cls": 0,
+      "frames": [
+        1090,
+        2146,
+        2434,
+        3216,
+        3427,
+        3938,
+        5005,
+        7003,
+        9049
+      ],
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "url": "https://saddbhumi.com/",
+  "probed": "2026-12-21T06:28:39.773Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Saddbhumi — Land for Sale in Gandhinagar, Ahmedabad & Gujarat",
+      "h1": {
+        "text": "Some invest in property.You invest in legacy.",
+        "font": "gelasio 400 29.6px/32.856px ls:-0.888px none",
+        "color": "rgb(31, 31, 31)",
+        "top": 317,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://saddbhumi.com/_next/image?url=%2Fsadbhumi-logo.png&w=256&q=75",
+          "natural": "128x128",
+          "shown": "68x68",
+          "fit": "contain",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [
+        {
+          "el": "div.absolute",
+          "bg": "url(\"https://saddbhumi.com/herobg3.webp\")",
+          "size": "cover"
+        }
+      ],
+      "ctas": [
+        "Saddbhumi",
+        "Start Investing›",
+        "અAEN"
+      ],
+      "firstText": [
+        "Saddbhumi",
+        "Some invest in property.",
+        "You invest in legacy.",
+        "Verified land, clear documentation, and end-to-end guidance across Gujarat's fastest-growing regions — built for those playing the long game.",
+        "Start Investing",
+        "›",
+        "EN"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "Saddbhumi"
+      ],
+      "pageScreens": 5,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 1544,
+        "size": 22032,
+        "el": "p.hero-subtitle",
+        "url": ""
+      },
+      "cls": 0,
+      "frames": [
+        865,
+        1710,
+        2031,
+        2365,
+        2638,
+        3609,
+        5018,
+        7001,
+        9011
+      ],
+      "errors": [
+        "Clerk: Failed to load Clerk JS, failed to load script: https://clerk.saddbhumi.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js\n\n(code=\"failed_to_load_clerk_js\")"
+      ]
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Saddbhumi — Land for Sale in Gandhinagar, Ahmedabad & Gujarat",
+      "h1": {
+        "text": "Some invest in property.You invest in legacy.",
+        "font": "gelasio 400 69px/76.59px ls:-2.07px none",
+        "color": "rgb(31, 31, 31)",
+        "top": 291,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://saddbhumi.com/video/hero-bg-1920.webm",
+          "natural": "1920x1080",
+          "shown": "1440x900",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata",
+          "poster": "https://saddbhumi.com/herobg3.webp"
+        },
+        {
+          "tag": "img",
+          "cover": 0,
+          "src": "https://saddbhumi.com/_next/image?url=%2Fsadbhumi-logo.png&w=96&q=75",
+          "natural": "96x96",
+          "shown": "68x68",
+          "fit": "contain",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Saddbhumi",
+        "Home",
+        "Lands",
+        "Insights",
+        "About Us",
+        "Post Jamin",
+        "Contact",
+        "Start Investing›",
+        "અAEN"
+      ],
+      "firstText": [
+        "Saddbhumi",
+        "Home",
+        "Lands",
+        "Insights",
+        "About Us",
+        "Contact",
+        "Some invest in property.",
+        "You invest in legacy.",
+        "Verified land, clear documentation, and end-to-end guidance across Gujarat's fastest-growing regions — built for those playing the long game.",
+        "Start Investing",
+        "›",
+        "EN"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 0,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "Saddbhumi",
+        "Home",
+        "Lands",
+        "Insights",
+        "About Us"
+      ],
+      "pageScreens": 4.5,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 4904,
+        "size": 60192,
+        "el": "span.hero-line",
+        "url": ""
+      },
+      "cls": 0.001,
+      "frames": [
+        3732,
+        5055,
+        8843,
+        9505,
+        10740,
+        12037,
+        12755,
+        13435,
+        14108
+      ],
+      "errors": [
+        "Clerk: Failed to load Clerk JS, failed to load script: https://clerk.saddbhumi.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js\n\n(code=\"failed_to_load_clerk_js\")"
+      ]
+    }
+  }
+}

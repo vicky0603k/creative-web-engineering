@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H03 · Video in a cinematic band, opened by an iris</title>
+<link rel="preload" as="image" media="(max-width: 767.98px)" href="../../assets/facade-poster-m.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 768px)" href="../../assets/facade-band-poster.webp" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --display: "Fraunces", Georgia, serif; --paper: #efe9df; --accent: #c8a56e; }
+  .hero { background: #100f0d; color: #f3ede3; display: grid; grid-template-rows: auto auto 1fr auto; gap: clamp(14px, 2.4vh, 28px); padding: max(18px, env(safe-area-inset-top)) var(--gutter) max(24px, env(safe-area-inset-bottom)); }
+  .nav { display: flex; justify-content: space-between; align-items: center; font: 500 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  h1 { font: 300 clamp(2.6rem, 1rem + 5vw, 6.4rem)/.95 var(--display); letter-spacing: -.03em; }
+  h1 em { color: var(--accent); }
+
+  /* The film keeps its own frame (920x534, 1.72:1): stretched full-bleed it would upscale ~1.6x at 1440x900.
+     The source is 1280x534, but 0.5-3 s carries a burned-in script logo on the right quarter: cropped out. */
+  .band { position: relative; align-self: center; justify-self: center; width: min(100%, 60svh * 1.72); aspect-ratio: 920 / 534; overflow: clip; border-radius: 2px; background: #1d1b18; }
+  .band img, .band video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .band video { opacity: 0; transition: opacity .8s; }
+  .band video.on { opacity: 1; }
+  .toggle { position: absolute; right: 12px; bottom: 12px; z-index: 2; min-width: 44px; min-height: 44px; border-radius: 99px; border: 1px solid rgb(255 255 255 / .5); background: rgb(16 15 13 / .55); color: #fff; font: 500 .8rem/1 var(--sans); padding: 0 14px; cursor: pointer; backdrop-filter: blur(6px); }
+  .toggle[hidden] { display: none; }
+
+  .meta { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+  .meta ul { display: flex; gap: clamp(20px, 4vw, 56px); list-style: none; margin: 0; padding: 0; font: 400 .9rem/1.4 var(--sans); }
+  .meta li span { display: block; font: 600 .68rem/1.8 var(--sans); letter-spacing: .2em; text-transform: uppercase; opacity: .6; }
+  .meta .btn--solid { background: #f3ede3; color: #100f0d; border-color: #f3ede3; }
+
+  @media (max-width: 767.98px) {
+    .band { aspect-ratio: 720 / 900; width: min(100%, 52svh * .8); }
+    .meta { flex-direction: column; align-items: stretch; gap: 16px; }
+    .meta ul { justify-content: space-between; gap: 12px; font-size: .85rem; }
+    .meta .btn { width: 100%; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  const video = document.querySelector(".band video");
+  const toggle = document.querySelector(".toggle");
+  const saveData = navigator.connection?.saveData === true;
+  // The poster <img> is the hero and the LCP. Video is an enhancement: skipped on Save-Data and reduced motion.
+  const startVideo = () => {
+    if (saveData || hero.reduced) return;
+    video.src = `../../assets/${hero.phone ? "facade-scrub-m" : "facade-band"}.mp4`;
+    video.addEventListener("playing", () => { video.classList.add("on"); toggle.hidden = false; }, { once: true });
+    video.play().catch(() => {}); // autoplay refused: the poster stays, which is a complete hero
+  };
+  toggle.addEventListener("click", () => {
+    const paused = video.paused;
+    paused ? video.play() : video.pause();
+    toggle.textContent = paused ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", paused ? "Pause film" : "Play film");
+  });
+
+  if (hero.reduced) return;
+  await hero.ready;
+  hero.disarm();
+  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  // The poster is the LCP element: never fully hidden. Chrome ignores opacity-0 paints for LCP, so a band that
+  // starts invisible measured LCP 2.5-2.9 s; starting the iris at 14 % keeps a real paint in the first frame.
+  tl.fromTo(".band", { clipPath: "circle(14% at 50% 50%)" }, { clipPath: "circle(72% at 50% 50%)", duration: 1.5, ease: "expo.inOut" }, 0)
+    .from(".band img", { scale: 1.2, duration: 2.2, ease: "power2.out" }, 0)
+    .add(startVideo, 0.9) // start fetching while the iris is still opening; the cross-fade hides the switch
+    .from("h1", { y: 30, opacity: 0, duration: 1.1 }, 0.5)
+    .from(".meta li", { y: 12, opacity: 0, duration: 0.7, stagger: 0.07 }, 1.1)
+    .from(".meta .btn", { y: 12, opacity: 0, duration: 0.7 }, 1.3)
+    .from(".nav > *", { opacity: 0, duration: 0.8, stagger: 0.08 }, 1.4);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-label="Vale House">
+    <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+    <h1 data-enter>Light moves <em>across</em> the facade</h1>
+    <div class="band">
+      <picture>
+        <source media="(max-width: 767.98px)" srcset="../../assets/facade-poster-m.webp" width="720" height="900">
+        <img src="../../assets/facade-band-poster.webp" alt="Close view of Vale House's facade: stacked balconies with timber soffits" width="920" height="534" fetchpriority="high">
+      </picture>
+      <video muted playsinline loop preload="none" aria-hidden="true"></video>
+      <button class="toggle" type="button" aria-label="Pause film" hidden>Pause</button>
+    </div>
+    <div class="meta">
+      <ul data-enter><li><span>Homes</span>3 &amp; 4 bedrooms</li><li><span>Setting</span>Above the avenue</li><li><span>Status</span>Enquiries open</li></ul>
+      <a class="btn btn--solid" href="#notes" data-enter>Book a visit</a>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

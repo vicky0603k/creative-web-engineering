@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hero Playground</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  header { padding: 12vh var(--gutter) 4vh; display: grid; gap: 16px; }
+  header h1 { font-size: var(--step-h2); max-width: 20ch; }
+  header p { color: var(--muted); max-width: 68ch; }
+  .filters { position: sticky; top: 0; z-index: 5; background: rgb(243 239 231 / .94); backdrop-filter: blur(6px); padding: 12px var(--gutter); display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+  .filters button { flex: none; font: 500 .82rem/1 var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); min-height: 44px; padding: 0 14px; border-radius: 99px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .cat { padding: 6vh var(--gutter) 0; }
+  .cat > h2 { font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem); display: flex; gap: 14px; align-items: baseline; }
+  .cat > h2 span { font: 500 .75rem/1 var(--sans); letter-spacing: .2em; color: var(--accent); }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; padding: 26px 0; border-top: 1px solid var(--line); margin-top: 18px; }
+  .item h3 { font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem); grid-column: 1; }
+  .item .tech { grid-column: 1; color: var(--muted); max-width: 70ch; }
+  .meta { grid-column: 1; font-size: .82rem; color: var(--muted); max-width: 70ch; }
+  .links { grid-column: 2; grid-row: 1 / span 3; display: flex; gap: 8px; flex-wrap: wrap; justify-content: end; align-content: start; max-width: 340px; }
+  .links a, .links button { font: 500 .82rem/1 var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 99px; text-decoration: none; cursor: pointer; }
+  .links a:hover, .links button:hover { border-color: var(--ink); }
+  dialog { padding: 0; border: 0; background: transparent; }
+  dialog::backdrop { background: rgb(10 10 10 / .75); }
+  dialog iframe { width: 390px; height: min(844px, 86vh); border: 10px solid #111; border-radius: 36px; background: #fff; display: block; }
+  dialog form { text-align: center; margin-top: 10px; }
+  dialog form button { color: #fff; background: none; border: 1px solid #fff6; min-height: 44px; padding: 0 16px; border-radius: 99px; cursor: pointer; }
+  footer { padding: 10vh var(--gutter) 16vh; color: var(--muted); max-width: 70ch; }
+  @media (max-width: 760px) {
+    .item { grid-template-columns: 1fr; }
+    .links { grid-column: 1; grid-row: auto; justify-content: start; max-width: none; }
+    .mobile-btn { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="eyebrow">Creative Web Lab · Hero Playground</span>
+  <h1>Twenty-two hero sections, each built and tested at desktop and phone sizes.</h1>
+  <p>Every hero keeps its content visible if scripts fail (3 s CSS failsafe), works with reduced motion, and documents its technique, timeline, phone version and measured cost on its own page. Vale House is a fictional lab fixture; the renders are client material for study only.</p>
+</header>
+<nav class="filters" id="filters" aria-label="Filter by category"></nav>
+<main id="cats"></main>
+<footer><p>Costs on each page are lab numbers from an unthrottled local Chromium, not field data. Scores and verdicts: <a href="REVIEW.md">REVIEW.md</a>.</p></footer>
+<dialog id="phone"><iframe title="Phone preview"></iframe><form method="dialog"><button>Close</button></form></dialog>
+<script>
+  const CATS = { A: "Cinematic image", B: "Video", C: "Typography", D: "Image masking", E: "Split-screen", F: "Parallax", G: "Interactive mouse", H: "WebGL/3D", I: "Minimal luxury", J: "Real-estate", K: "Mobile-first", L: "Scroll-transition" };
+  const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const cats = document.getElementById("cats"), filters = document.getElementById("filters"), dialog = document.getElementById("phone");
+  let items = [], filter = null;
+
+  const item = (x) => `
+    <li class="item">
+      <h3>${esc(x.title)}</h3>
+      <p class="tech">${esc(x.technique)}</p>
+      <p class="meta">${esc(x.stack)}</p>
+      <div class="links">
+        <a href="${encodeURIComponent(x.slug)}/">Open</a>
+        <a href="source.html?f=${encodeURIComponent(x.slug)}">Source</a>
+        <button class="mobile-btn" type="button" data-src="${encodeURIComponent(x.slug)}/">Phone preview</button>
+      </div>
+    </li>`;
+
+  function render() {
+    cats.innerHTML = Object.entries(CATS).filter(([k]) => !filter || filter === k).map(([k, name]) => {
+      const mine = items.filter((x) => x.cat === k);
+      return `<section class="cat"><h2><span>${k}</span>${name}</h2><ol class="list">${mine.map(item).join("")}</ol></section>`;
+    }).join("");
+    filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.f || null) === filter)));
+  }
+
+  filters.innerHTML = `<button type="button" data-f="">All</button>` + Object.entries(CATS).map(([k, n]) => `<button type="button" data-f="${k}">${k} · ${n}</button>`).join("");
+  filters.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { filter = b.dataset.f || null; render(); } });
+  cats.addEventListener("click", (e) => {
+    const b = e.target.closest(".mobile-btn");
+    if (!b) return;
+    dialog.querySelector("iframe").src = b.dataset.src;
+    dialog.showModal();
+  });
+  dialog.addEventListener("close", () => { dialog.querySelector("iframe").src = "about:blank"; });
+
+  fetch("catalog.json").then((r) => r.json()).then((c) => { items = c; render(); })
+    .catch((err) => { cats.innerHTML = `<p class="cat">Could not load catalog.json (${esc(err.message)}). Serve this folder over HTTP.</p>`; });
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H02 · Grade-in: grey to colour, type flanking the tower</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" imagesrcset="../../assets/elevation-golden-ps.webp 828w, ../../assets/elevation-golden-p.webp 1100w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" imagesrcset="../../assets/elevation-golden-l.webp 1170w, ../../assets/elevation-golden.webp 1941w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  /* No JavaScript in this hero: every movement is a CSS animation, so it cannot fail to start. */
+  :root { --display: "Fraunces", Georgia, serif; --accent: #c49a5e; }
+  .hero { color: #fbf6ee; background: #1b1714; display: grid; grid-template-rows: auto 1fr auto; }
+  .img-wrap { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+  .img-wrap .cover { object-position: 50% 30%; animation: grade 2.4s cubic-bezier(.2, .7, .2, 1) both, drift 28s 2.4s ease-in-out infinite alternate; }
+  @keyframes grade { from { filter: grayscale(1) blur(14px) brightness(.7); transform: scale(1.1); } to { filter: none; transform: scale(1); } }
+  @keyframes drift { to { transform: scale(1.06) translateY(-1.2%); } } /* slow Ken Burns after the grade */
+  /* Side shading carries the light italic words over a pale sky; the tower in the middle stays clean. */
+  .veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(20 16 12 / .5), transparent 34%, transparent 66%, rgb(20 16 12 / .5)), linear-gradient(transparent 68%, rgb(20 16 12 / .6)); }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: max(20px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .8rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; animation: rise 1s 2s both var(--ease-out); }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* The two words flank the tower at its mid-height: the building sits between them like a third word. */
+  .flank { display: grid; grid-template-columns: 1fr minmax(18vw, 24vw) 1fr; align-items: center; padding-inline: var(--gutter); }
+  .flank h1 { display: contents; }
+  .flank span { font: 400 clamp(3.4rem, 1rem + 8vw, 10.5rem)/.9 var(--display); font-style: italic; letter-spacing: -.03em; animation: track 1.6s .9s both var(--ease-out); }
+  .flank span:first-child { justify-self: end; }
+  .flank span:last-child { grid-column: 3; justify-self: start; animation-delay: 1.05s; }
+  @keyframes track { from { opacity: 0; letter-spacing: .35em; filter: blur(10px); } to { opacity: 1; letter-spacing: -.03em; filter: blur(0); } }
+
+  .foot { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 var(--gutter) max(32px, env(safe-area-inset-bottom)); animation: rise 1s 1.7s both var(--ease-out); }
+  .foot p { font: 400 1rem/1.5 var(--sans); max-width: 30ch; opacity: .92; }
+  .foot .btn--solid { background: #fbf6ee; color: #1b1714; border-color: #fbf6ee; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+  @media (max-width: 767.98px) {
+    /* Phone: the words move above the crown and below the podium; the tower stays whole between them. */
+    .flank { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; padding-block: 2vh 4vh; }
+    .flank span { font-size: 19vw; justify-self: start !important; }
+    .flank span:last-child { grid-column: 1; grid-row: 3; justify-self: end !important; }
+    .foot { flex-direction: column; align-items: stretch; }
+    .foot .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero *, .hero { animation: none !important; } }
+</style>
+<script src="../shared/hero.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-label="Vale House">
+    <div class="img-wrap">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-golden-ps.webp 828w, ../../assets/elevation-golden-p.webp 1100w" sizes="100vw" width="1100" height="2200">
+        <img class="cover" src="../../assets/elevation-golden-l.webp" srcset="../../assets/elevation-golden-l.webp 1170w, ../../assets/elevation-golden.webp 1941w" sizes="100vw" alt="Vale House in golden light: a bronze-banded tower above a landscaped forecourt" width="1941" height="2200" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="veil"></div>
+    <header class="nav"><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+    <div class="flank"><h1><span>Quiet</span><span>light</span></h1></div>
+    <div class="foot">
+      <p>A tower that turns bronze in the evening. Residences above the avenue.</p>
+      <a class="btn btn--solid" href="#notes">Book a private visit</a>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

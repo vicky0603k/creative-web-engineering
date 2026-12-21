@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H18 · Quiet luxury: one small image and a lot of room</title>
+<link rel="preload" as="image" imagesrcset="../../assets/elevation-sky-ps.webp 828w, ../../assets/elevation-sky-p.webp 1100w" imagesizes="(max-width: 767.98px) 62vw, 22vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --paper: #f4f1ea; --ink: #2b2a27; --muted: #6b675f; --display: "Bodoni Moda", serif; }
+  .hero { background: var(--paper); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; padding: max(22px, env(safe-area-inset-top)) var(--gutter) max(26px, env(safe-area-inset-bottom)); }
+  /* Restraint is the design: small type, one image at a third of the height it could be, and motion that is
+     only slower fades. The hairline is the single gesture. */
+  .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; font: 400 .74rem/1 var(--sans); letter-spacing: .08em; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav a:last-child { justify-self: end; }
+  .mark { font: 500 .8rem/1 var(--sans); letter-spacing: .6em; margin-right: -.6em; }
+  .middle { position: relative; display: grid; place-items: center; }
+  .line { position: absolute; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); top: 50%; height: 1px; background: #cfc9bd; transform-origin: 50% 50%; }
+  figure { position: relative; margin: 0; width: min(22vw, 34svh); aspect-ratio: 9 / 16; overflow: clip; }
+  figure img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 35%; }
+  /* The image is the LCP: visible from the first paint, settling in CSS with no wait for JS. */
+  @media (prefers-reduced-motion: no-preference) { figure img { animation: settle 3s cubic-bezier(.2, .7, .2, 1) both; } }
+  @keyframes settle { from { scale: 1.06; opacity: .6; } }
+  .foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; }
+  h1 { font: italic 400 clamp(1.3rem, 1rem + .8vw, 1.9rem)/1.25 var(--display); max-width: 18ch; }
+  .meta { font: 400 .74rem/1.7 var(--sans); letter-spacing: .08em; color: var(--muted); text-align: center; }
+  .go { justify-self: end; font: 400 .9rem/1 var(--sans); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 6px; min-height: 44px; display: inline-flex; align-items: end; }
+  .go:hover { color: #6a5a3f; }
+  @media (max-width: 767.98px) {
+    .nav { grid-template-columns: 1fr auto; } .nav a:first-child { display: none; }
+    figure { width: 62vw; }
+    .foot { grid-template-columns: 1fr; gap: 14px; }
+    .meta { display: none; }
+    .go { justify-self: start; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return;
+  await hero.ready;
+  hero.disarm();
+  // Long, even fades and one line. Nothing bounces, nothing travels far.
+  gsap.timeline({ defaults: { ease: "power2.inOut" } })
+    .from(".line", { scaleX: 0, duration: 1.8 }, 0)
+    .from(".mark", { opacity: 0, letterSpacing: "1.2em", duration: 2 }, 0.9)
+    .from(".nav a, h1, .meta, .go", { opacity: 0, duration: 1.6, stagger: 0.12 }, 1.4);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <header class="nav" data-enter><a href="#notes">Residences</a><span class="mark" aria-label="Vale">VALE</span><a href="#notes">Enquire</a></header>
+    <div class="middle">
+      <span class="line" aria-hidden="true" data-enter></span>
+      <figure><img src="../../assets/elevation-sky-ps.webp" srcset="../../assets/elevation-sky-ps.webp 828w, ../../assets/elevation-sky-p.webp 1100w" sizes="(max-width: 767.98px) 62vw, 22vw" alt="Vale House against a summer sky with towering clouds" width="828" height="1656" fetchpriority="high"></figure>
+    </div>
+    <div class="foot" data-enter>
+      <h1 id="t">Vale House. A few homes, above the avenue.</h1>
+      <p class="meta">Three and four bedrooms<br>By appointment</p>
+      <a class="go" href="#notes">Arrange a private visit</a>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

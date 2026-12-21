@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H19 · Arrival: a two-second mark, once per visit</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" imagesrcset="../../assets/elevation-sunset-ps.webp 828w, ../../assets/elevation-sunset-p.webp 1100w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" imagesrcset="../../assets/elevation-sunset-l.webp 1170w, ../../assets/elevation-sunset.webp 2200w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --ink: #1c1712; --fg: #f6efe6; --gold: #c9a46a; --display: "Fraunces", serif; }
+  .hero { background: var(--ink); color: var(--fg); display: grid; place-items: center; text-align: center; }
+  .hero .cover { object-position: 40% 40%; }
+  .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgb(20 14 10 / .45), rgb(20 14 10 / .2) 60%, rgb(20 14 10 / .55)); }
+  .nav { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .center { position: relative; z-index: 2; display: grid; gap: 22px; justify-items: center; padding-inline: var(--gutter); }
+  .center small { font: 600 .7rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+  h1 { font: 300 clamp(3.4rem, 1rem + 8vw, 10rem)/.86 var(--display); letter-spacing: -.035em; }
+  h1 em { font-style: italic; }
+  .btn--solid { background: var(--fg); color: var(--ink); border-color: var(--fg); }
+  /* The intro is a [data-cover]: shown only while the page is armed or playing, so with no JS the failsafe in
+     hero.css removes it at 3 s, and with reduced motion it never shows. "seen" skips it for the session. */
+  .intro { position: fixed; inset: 0; z-index: 20; background: var(--ink); color: var(--fg); place-items: center; }
+  .hero-armed .intro, .hero-playing .intro { display: grid; }
+  .seen .intro { display: none !important; }
+  .intro svg { width: min(30vw, 150px); overflow: visible; }
+  .intro path, .intro circle { fill: none; stroke: var(--gold); stroke-width: 1.2; }
+  .intro p { position: absolute; top: calc(50% + min(15vw, 75px) + 28px); font: 500 .74rem/1 var(--sans); letter-spacing: .5em; margin-right: -.5em; }
+  .skip { position: absolute; right: var(--gutter); bottom: max(24px, env(safe-area-inset-bottom)); min-height: 44px; padding: 0 18px; border: 1px solid rgb(255 255 255 / .35); border-radius: 999px; background: none; color: inherit; font: 500 .8rem/1 var(--sans); cursor: pointer; }
+  .skip:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+</style>
+<script>
+  // Before first paint: the intro plays once per session, never under reduced motion.
+  (() => {
+    const root = document.documentElement;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.classList.add("hero-armed");
+    try { if (sessionStorage.getItem("vale-intro")) root.classList.add("seen"); } catch { root.classList.add("seen"); }
+  })();
+</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return;
+  const root = document.documentElement, intro = document.querySelector(".intro");
+  const seen = root.classList.contains("seen");
+  await hero.ready;
+  hero.disarm();
+  const reveal = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } })
+    .from(".hero .cover", { scale: 1.15, duration: 2.2 }, 0)
+    .from(".center > *", { y: 30, opacity: 0, duration: 1.2, stagger: 0.1 }, 0.25)
+    .from(".nav > *", { opacity: 0, duration: 0.8 }, 0.7);
+  if (seen) { reveal.play(); return; }
+  try { sessionStorage.setItem("vale-intro", "1"); } catch {}
+
+  // Each stroke starts fully dashed out at its own length, then draws. Total about 2.3 s.
+  const lines = gsap.utils.toArray(".intro circle, .intro path");
+  lines.forEach((el) => { const len = el.getTotalLength(); gsap.set(el, { strokeDasharray: len, strokeDashoffset: len }); });
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: () => intro.remove() })
+    .to(lines, { strokeDashoffset: 0, duration: 1.1, stagger: 0.15 }, 0)
+    .from(".intro p", { opacity: 0, letterSpacing: "1em", duration: 0.9, ease: "power3.out" }, 0.6)
+    .to(intro, { yPercent: -100, duration: 0.9, ease: "expo.inOut" }, 1.4)
+    .add(() => reveal.play(), 1.6);
+  const onKey = (e) => { if (e.key === "Escape") skip(); };
+  const skip = () => { if (tl.progress() < 1) { tl.progress(1); reveal.play(); } removeEventListener("keydown", onKey); };
+  addEventListener("keydown", onKey);
+  document.querySelector(".skip").addEventListener("click", skip);
+});
+</script>
+</head>
+<body>
+<main>
+  <div class="intro" data-cover role="presentation">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56"/><path d="M-30 -26 L0 32 L30 -26"/><path d="M-40 -26 H-20 M20 -26 H40"/></svg>
+    <p aria-hidden="true">VALE HOUSE</p>
+    <button class="skip" type="button">Skip intro</button>
+  </div>
+  <section class="hero" aria-labelledby="t">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-sunset-ps.webp 828w, ../../assets/elevation-sunset-p.webp 1100w" sizes="100vw" width="828" height="1656">
+      <img class="cover" src="../../assets/elevation-sunset-l.webp" srcset="../../assets/elevation-sunset-l.webp 1170w, ../../assets/elevation-sunset.webp 2200w" sizes="100vw" alt="Vale House at sunset above a curving avenue" width="1170" height="1170" fetchpriority="high">
+    </picture>
+    <div class="shade"></div>
+    <header class="nav" data-enter><a href="#">Vale</a><a href="#notes">Enquire</a></header>
+    <div class="center" data-enter>
+      <small>Residences above the avenue</small>
+      <h1 id="t">Vale <em>House</em></h1>
+      <a class="btn btn--solid" href="#notes">Book a private visit</a>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,192 @@
+{
+  "url": "https://elyse-residence-dev.webflow.io",
+  "probed": "2026-12-21T06:34:29.566Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Elyse Residence",
+      "h1": {
+        "text": "Elyse",
+        "font": "\"Fragment Serif\" 300 124.8px/147.264px ls:normal uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": 255,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://cdn.prod.website-files.com/69372e47ab695bf5546b46ec%2F69610a0c261bf5a0d9012dd6_hero%203%20%281%29_mp4.mp4",
+          "natural": "1280x720",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata"
+        },
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://cdn.prod.website-files.com/69372e47ab695bf5546b46ec/69388fa01bc6655a709f40a4_Logo.svg",
+          "natural": "94x26",
+          "shown": "98x27",
+          "fit": "contain",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://cdn.prod.website-files.com/69372e47ab695bf5546b46ec/69388fa01bc6655a709f40a4_Logo.svg",
+          "natural": "94x26",
+          "shown": "98x27",
+          "fit": "contain",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [
+        {
+          "el": "video",
+          "bg": "url(\"https://cdn.prod.website-files.com/69372e47ab695bf5546b46ec%2F69610a0c261bf5a0d9012dd6_hero%203%20%281%29_poster.0000000.jpg\")",
+          "size": "cover"
+        }
+      ],
+      "ctas": [],
+      "firstText": [
+        "Welcome to Elyse Residence, where timeless design, wellness-focused living and cultural enrichment converge in order to create an unparalleled sanctuary of elegance and serenity."
+      ],
+      "libs": {
+        "gsap": true,
+        "scrollTrigger": true,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": true,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [],
+      "pageScreens": 15.7,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 1280,
+        "size": 51430,
+        "el": "h1.h1",
+        "url": ""
+      },
+      "cls": 0.004,
+      "frames": [
+        534,
+        1432,
+        5371,
+        5802,
+        6352,
+        6916,
+        7447,
+        7968,
+        9007
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Elyse Residence",
+      "h1": {
+        "text": "Elyse",
+        "font": "\"Fragment Serif\" 300 324px/324px ls:normal uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": 538,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://cdn.prod.website-files.com/69372e47ab695bf5546b46ec%2F69610a0c261bf5a0d9012dd6_hero%203%20%281%29_mp4.mp4",
+          "natural": "1280x720",
+          "shown": "1440x900",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata"
+        },
+        {
+          "tag": "img",
+          "cover": 0,
+          "src": "https://cdn.prod.website-files.com/69372e47ab695bf5546b46ec/69388fa01bc6655a709f40a4_Logo.svg",
+          "natural": "94x26",
+          "shown": "71x20",
+          "fit": "contain",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 0,
+          "src": "https://cdn.prod.website-files.com/69372e47ab695bf5546b46ec/69388fa01bc6655a709f40a4_Logo.svg",
+          "natural": "94x26",
+          "shown": "71x20",
+          "fit": "contain",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [
+        {
+          "el": "video",
+          "bg": "url(\"https://cdn.prod.website-files.com/69372e47ab695bf5546b46ec%2F69610a0c261bf5a0d9012dd6_hero%203%20%281%29_poster.0000000.jpg\")",
+          "size": "cover"
+        }
+      ],
+      "ctas": [
+        "Lumière Duplex",
+        "Crown Penthouse",
+        "Aurelia Suites",
+        "BOOK A VISIT"
+      ],
+      "firstText": [
+        "Welcome to Elyse Residence, where timeless design, wellness-focused living and cultural enrichment converge in order to create an unparalleled sanctuary of elegance and serenity."
+      ],
+      "libs": {
+        "gsap": true,
+        "scrollTrigger": true,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": true,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "Lumière Duplex",
+        "Crown Penthouse",
+        "Aurelia Suites",
+        "BOOK A VISIT"
+      ],
+      "pageScreens": 12.2,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 2168,
+        "size": 369602,
+        "el": "h1.h1",
+        "url": ""
+      },
+      "cls": 0.517,
+      "frames": [
+        1178,
+        2196,
+        9250,
+        10113,
+        10960,
+        11709,
+        12417,
+        13087,
+        13746
+      ],
+      "errors": []
+    }
+  }
+}

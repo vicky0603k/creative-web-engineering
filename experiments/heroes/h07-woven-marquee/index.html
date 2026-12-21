@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H07 · Woven marquee: the name runs over and under the image</title>
+<link rel="preload" as="image" media="(max-width: 767.98px)" imagesrcset="../../assets/elevation-golden-ps.webp 828w, ../../assets/elevation-golden-l.webp 1170w" imagesizes="(max-width: 767.98px) 64vw, 34vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 768px)" imagesrcset="../../assets/elevation-golden-ps.webp 828w, ../../assets/elevation-golden-l.webp 1170w" imagesizes="(max-width: 767.98px) 64vw, 34vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --paper: #efe6d8; --ink: #2a1d14; --rust: #9a4a26; --display: "Archivo", sans-serif; }
+  .hero { background: var(--paper); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; padding: max(18px, env(safe-area-inset-top)) 0 max(24px, env(safe-area-inset-bottom)); }
+  .nav, .foot { padding-inline: var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .nav { font: 500 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  /* Three layers: row A above the image, the image, row B under it. The rows overlap the image's top and
+     bottom edges, so the name reads as woven through the building. */
+  .weave { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; position: relative; } /* nowrap rows would widen an auto column to ~5900px and push the centred slot off screen */
+  .row { white-space: nowrap; font: 800 clamp(4rem, 13vw, 15rem)/.8 var(--display); font-stretch: 118%; letter-spacing: -.04em; text-transform: uppercase; display: flex; }
+  .row span { padding-right: .35em; flex: none; }
+  .row.a { position: relative; z-index: 2; margin-bottom: -.32em; color: var(--rust); }
+  .row.b { position: relative; z-index: 0; margin-top: -.32em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+  .slot { position: relative; z-index: 1; justify-self: center; margin: 0; width: min(34vw, 46svh); aspect-ratio: 3 / 4; overflow: clip; border-radius: 999px 999px 0 0; }
+  .slot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  h1 { font: 600 .78rem/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+  .foot p { max-width: 34ch; color: #6b5a4b; }
+  .btn--solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  @media (max-width: 767.98px) {
+    .row { font-size: 27vw; }
+    .slot { width: 64vw; }
+    .foot { flex-direction: column; align-items: stretch; } .foot .btn { width: 100%; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return; // static rows, no loop
+  gsap.registerPlugin(ScrollTrigger);
+  await hero.ready;
+  hero.disarm();
+  // Each row holds its text four times; moving by -50 % and repeating makes a seamless loop.
+  const loops = [".row.a", ".row.b"].map((sel, i) => gsap.fromTo(sel, { xPercent: i ? -50 : 0 }, { xPercent: i ? 0 : -50, ease: "none", duration: 28, repeat: -1 }));
+  gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(".slot", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.5, ease: "expo.inOut" }, 0)
+    .from(".slot img", { scale: 1.35, duration: 2.2 }, 0)
+    .from(".row.a span", { yPercent: -60, opacity: 0, duration: 1.4 }, 0.5)
+    .from(".row.b span", { yPercent: 60, opacity: 0, duration: 1.4 }, 0.6)
+    .from(".nav > *, .foot > *", { opacity: 0, y: 10, duration: 0.8, stagger: 0.06, ease: "power3.out" }, 1.1);
+  // Scroll velocity speeds the loops up and leans the letters; both ease back when scrolling stops.
+  const lean = gsap.quickTo(".row", "skewX", { duration: 0.5, ease: "power3.out" });
+  const settle = gsap.delayedCall(0.25, () => { loops.forEach((l) => gsap.to(l, { timeScale: 1, duration: 1.2, overwrite: true })); lean(0); }).pause();
+  ScrollTrigger.create({ onUpdate: (self) => {
+    const v = gsap.utils.clamp(-2000, 2000, self.getVelocity());
+    loops.forEach((l) => gsap.to(l, { timeScale: 1 + Math.abs(v) / 250, duration: 0.2, overwrite: true }));
+    lean(-v / 180);
+    settle.restart(true);
+  } });
+  // The loops never stop on their own: pause them while the hero is off screen.
+  ScrollTrigger.create({ trigger: ".hero", start: "top top", end: "bottom top", onToggle: (self) => loops.forEach((l) => self.isActive ? l.play() : l.pause()) });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <header class="nav" data-enter><a href="#">Vale</a><a href="#notes">Enquire</a></header>
+    <div class="weave">
+      <div class="row a" aria-hidden="true" data-enter><span>Vale House</span><span>Vale House</span><span>Vale House</span><span>Vale House</span></div>
+      <figure class="slot"><img src="../../assets/elevation-golden-l.webp" srcset="../../assets/elevation-golden-ps.webp 828w, ../../assets/elevation-golden-l.webp 1170w" sizes="(max-width: 767.98px) 64vw, 34vw" alt="Vale House in golden evening light, bronze balconies stacked up the tower" width="1170" height="1326" fetchpriority="high"></figure>
+      <div class="row b" aria-hidden="true" data-enter><span>Vale House</span><span>Vale House</span><span>Vale House</span><span>Vale House</span></div>
+    </div>
+    <div class="foot" data-enter>
+      <h1 id="t">Vale House · Residences above the avenue</h1>
+      <p>Three and four bedroom homes in a tower that turns bronze in the evening.</p>
+      <a class="btn btn--solid" href="#notes">Book a visit</a>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

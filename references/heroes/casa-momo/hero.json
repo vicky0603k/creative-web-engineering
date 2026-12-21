@@ -1,0 +1,218 @@
+{
+  "url": "https://www.casamomo.at/",
+  "probed": "2026-12-21T06:33:21.992Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Casa Momo • Boutique Apartments in Graz",
+      "h1": {
+        "text": "Casa Momo – Designer Apartments in Graz",
+        "font": "Inter 400 16px/19.2px ls:normal none",
+        "color": "rgb(0, 0, 0)",
+        "top": -1,
+        "inView": false
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://framerusercontent.com/images/x4IicPhsnObKO1ALlehYrlNJTXA.jpg?width=1080&height=1920&scale-down-to=1920",
+          "natural": "1080x1920",
+          "shown": "394x848",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://hn1voalbgqbviafn.public.blob.vercel-storage.com/Mobile-Casa-Momo-Teaser-Compressed-2.mp4",
+          "natural": "1080x1920",
+          "shown": "394x848",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "auto"
+        },
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://framerusercontent.com/images/AR2Rq8AO90zXACnVeViCZnmOhw.svg?width=216&height=27",
+          "natural": "216x27",
+          "shown": "160x20",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Book NowBBBooooookkk NNNooowww"
+      ],
+      "firstText": [
+        "Menu",
+        "M",
+        "e",
+        "n",
+        "u",
+        "C",
+        "l",
+        "o",
+        "s",
+        "A",
+        "S",
+        "O",
+        "Book Now",
+        "B",
+        "k",
+        "N",
+        "w",
+        "Boutique",
+        "Apartments",
+        "in",
+        "the",
+        "Historic",
+        "Center",
+        "of"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": true,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [],
+      "pageScreens": 18,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 3040,
+        "size": 4151,
+        "el": "span",
+        "url": ""
+      },
+      "cls": 0.001,
+      "frames": [
+        2305,
+        3171,
+        5257,
+        5373,
+        5500,
+        5634,
+        5773,
+        7012,
+        9014
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Casa Momo • Boutique Apartments in Graz",
+      "h1": {
+        "text": "Casa Momo – Designer Apartments in Graz",
+        "font": "Inter 400 16px/19.2px ls:normal none",
+        "color": "rgb(0, 0, 0)",
+        "top": -1,
+        "inView": false
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://framerusercontent.com/images/jHPR40TEGNdp27MUIjYyaJnHRGU.jpg?width=1920&height=1080&scale-down-to=1920",
+          "natural": "1920x1080",
+          "shown": "1444x904",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://hn1voalbgqbviafn.public.blob.vercel-storage.com/Casa-Momo-Teaser-Compressed-4.mp4",
+          "natural": "1920x1080",
+          "shown": "1444x904",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "auto"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "AboutAAAbbbooouuuttt",
+        "ContactCCCooonnntttaaacccttt",
+        "Book NowBBBooooookkk NNNooowww"
+      ],
+      "firstText": [
+        "Apartments",
+        "A",
+        "p",
+        "a",
+        "r",
+        "t",
+        "m",
+        "e",
+        "n",
+        "s",
+        "About",
+        "b",
+        "o",
+        "u",
+        "Contact",
+        "C",
+        "c",
+        "Book Now",
+        "B",
+        "k",
+        "N",
+        "w",
+        "S",
+        "M"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": true,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "ApartmentsAAApppaaarrrtttmmmeeennntttsss",
+        "AboutAAAbbbooouuuttt",
+        "ContactCCCooonnntttaaacccttt",
+        "Book NowBBBooooookkk   NNNooowww"
+      ],
+      "pageScreens": 21.5,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 3852,
+        "size": 48932,
+        "el": "span",
+        "url": ""
+      },
+      "cls": 0.024,
+      "frames": [
+        2832,
+        3927,
+        10644,
+        10735,
+        10798,
+        10865,
+        10931,
+        11000,
+        11072
+      ],
+      "errors": []
+    }
+  }
+}

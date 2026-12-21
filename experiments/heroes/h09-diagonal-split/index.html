@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H09 · Diagonal split: the house and its city, one evening</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" imagesrcset="../../assets/elevation-dusk-ps.webp 828w, ../../assets/elevation-dusk-p.webp 1026w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" imagesrcset="../../assets/elevation-dusk-l.webp 1170w, ../../assets/elevation-dusk.webp 2200w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --night: #0b1220; --fg: #f1ece4; --display: "Fraunces", serif; --tilt: 9vw; }
+  .hero { --s: .56; background: var(--night); color: var(--fg); }
+  /* Two full-bleed layers. The city layer is clipped by a polygon whose top and bottom x come from --s (split)
+     and --tilt (slant): moving the split is one custom property, not a re-crop of either image. */
+  .layer { position: absolute; inset: 0; }
+  .layer img { width: 100%; height: 100%; object-fit: cover; }
+  .house img { object-position: 30% 22%; }
+  .city { clip-path: polygon(calc(var(--s) * 100% + var(--tilt)) 0, 100% 0, 100% 100%, calc(var(--s) * 100% - var(--tilt)) 100%); }
+  .city::after, .house::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgb(6 10 18 / .7)); }
+  .nav { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  h1 { position: absolute; z-index: 2; inset: auto var(--gutter) max(30px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; gap: 24px; font: 300 clamp(2.4rem, 1rem + 3.4vw, 5.4rem)/.95 var(--display); letter-spacing: -.02em; pointer-events: none; }
+  h1 span { display: block; max-width: 8ch; }
+  h1 span:last-child { text-align: right; }
+  h1 em { font-style: italic; }
+  .tag { position: absolute; z-index: 2; top: 50%; font: 600 .68rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; opacity: .8; }
+  .tag.l { left: var(--gutter); } .tag.r { right: var(--gutter); }
+  .cta { position: absolute; z-index: 3; left: 50%; bottom: max(36px, env(safe-area-inset-bottom)); translate: -50% 0; }
+  .cta .btn--solid { background: var(--fg); color: var(--night); border-color: var(--fg); }
+  @media (max-width: 767.98px) {
+    /* Phone: the city is a box on the lower half (its own crop, so the wide aerial is not upscaled 2x to a
+       full portrait screen), with a slanted top edge. */
+    .city { top: 50%; clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); }
+    .house img { object-position: 50% 30%; }
+    h1 { inset: 12svh var(--gutter) auto; flex-direction: column; align-items: start; font-size: 11vw; }
+    h1 span:last-child { display: none; }
+    .tag { display: none; }
+    .cta { left: var(--gutter); right: var(--gutter); translate: none; }
+    .cta .btn { width: 100%; }
+    .city::after { background: linear-gradient(transparent 40%, rgb(6 10 18 / .8)); }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return;
+  await hero.ready;
+  hero.disarm();
+  const root = document.querySelector(".hero");
+  const tl = gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(".house img", { scale: 1.2, duration: 2.4 }, 0)
+    .from(".city img", { scale: 1.3, duration: 2.4 }, 0.2)
+    .from("h1 span", { y: 40, opacity: 0, duration: 1.2, stagger: 0.15 }, 0.6)
+    .from(".tag, .nav > *, .cta", { opacity: 0, duration: 0.8, stagger: 0.06, ease: "power2.out" }, 1);
+  if (hero.phone) { tl.from(".city", { yPercent: 100, duration: 1.4, ease: "expo.inOut" }, 0.1); return; }
+  tl.fromTo(root, { "--s": 1.1 }, { "--s": 0.56, duration: 1.6, ease: "expo.inOut" }, 0.1);
+  if (!hero.fine) return;
+  // Pointer pulls the divider toward the side being looked at, within limits; eases back on leave.
+  const split = gsap.quickTo(root, "--s", { duration: 0.9, ease: "power3.out" });
+  root.addEventListener("pointermove", (e) => split(gsap.utils.mapRange(0, innerWidth, 0.68, 0.42, e.clientX)));
+  root.addEventListener("pointerleave", () => split(0.56));
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <div class="layer house">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-dusk-ps.webp 828w, ../../assets/elevation-dusk-p.webp 1026w" sizes="100vw" width="828" height="1656">
+        <img src="../../assets/elevation-dusk-l.webp" srcset="../../assets/elevation-dusk-l.webp 1170w, ../../assets/elevation-dusk.webp 2200w" sizes="100vw" alt="Vale House at dusk, warm light in every balcony" width="1170" height="1092" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="layer city">
+      <img src="../../assets/gift-city-l.webp" srcset="../../assets/gift-city-l.webp 1170w, ../../assets/gift-city.webp 1872w" sizes="(max-width: 767.98px) 160vw, 100vw" alt="The business district at night, seen from the air" width="1170" height="790">
+    </div>
+    <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+    <span class="tag l" data-enter>The house</span><span class="tag r" data-enter>The city</span>
+    <h1 id="t" data-enter><span>Above the <em>avenue</em>,</span><span>beside the <em>city</em></span></h1>
+    <div class="cta" data-enter><a class="btn btn--solid" href="#notes">Book a visit</a></div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

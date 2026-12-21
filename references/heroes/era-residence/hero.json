@@ -1,0 +1,168 @@
+{
+  "url": "https://www.era-residence.com/",
+  "probed": "2026-12-21T06:29:55.735Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "ERA Residence — Contemporary Mediterranean Residences in Estepona",
+      "h1": {
+        "text": "Era Residence",
+        "font": "ambroise-francois-std 400 90px/82.5003px ls:-2.16px uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": 143,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://www.era-residence.com/_wf/6a068da7ad91b057365bf967/6a25da81dce540a251389928_era-residence_gated-community_day-p-800.webp",
+          "natural": "390x351",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "AcceptAccept",
+        "DeclineDecline",
+        "MenuMenu"
+      ],
+      "firstText": [
+        "A",
+        "c",
+        "e",
+        "p",
+        "t",
+        "D",
+        "l",
+        "i",
+        "n",
+        "E",
+        "r",
+        "a",
+        "R",
+        "s",
+        "d",
+        "o",
+        "u",
+        "V",
+        "w",
+        "v",
+        "b",
+        "m"
+      ],
+      "libs": {
+        "gsap": true,
+        "scrollTrigger": true,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": true,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [],
+      "pageScreens": 17.5,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 1156,
+        "size": 293040,
+        "el": "img.img",
+        "url": "https://www.era-residence.com/_wf/6a068da7ad91b057365bf967/6a2311bd477167bbc41c9c03_e22485744735d6f17214f25b6157e9b5_preloader_bg.svg"
+      },
+      "cls": 0.745,
+      "frames": [
+        748,
+        1291,
+        2241,
+        2328,
+        2604,
+        3607,
+        5012,
+        7001,
+        9100
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "ERA Residence — Contemporary Mediterranean Residences in Estepona",
+      "h1": {
+        "text": "Era Residence",
+        "font": "ambroise-francois-std 400 172.8px/151.2px ls:-4.1472px uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": 43,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://www.era-residence.com/_wf/6a068da7ad91b057365bf967/6a25da81dce540a251389928_era-residence_gated-community_day-p-1600.webp",
+          "natural": "1440x1296",
+          "shown": "1440x1296",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 92,
+          "src": "https://www.era-residence.com/_wf/6a068da7ad91b057365bf967/6a2311bd477167bbc41c9c03_e22485744735d6f17214f25b6157e9b5_preloader_bg.svg",
+          "natural": "1440x864",
+          "shown": "1397x857",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "AcceptAccept",
+        "DeclineDecline",
+        "Select an ApartmentSelect an Apartment",
+        "Book a callBook a call",
+        "ContactContact"
+      ],
+      "firstText": [],
+      "libs": {
+        "gsap": true,
+        "scrollTrigger": true,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": true,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [],
+      "pageScreens": 24.1,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 1700,
+        "size": 1194976,
+        "el": "img.img",
+        "url": "https://www.era-residence.com/_wf/6a068da7ad91b057365bf967/6a2311bd477167bbc41c9c03_e22485744735d6f17214f25b6157e9b5_preloader_bg.svg"
+      },
+      "cls": 0.015,
+      "frames": [
+        917,
+        1820,
+        2011,
+        2089,
+        2616,
+        3601,
+        5001,
+        7002,
+        9001
+      ],
+      "errors": []
+    }
+  }
+}

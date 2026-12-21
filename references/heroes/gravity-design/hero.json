@@ -1,0 +1,285 @@
+{
+  "url": "https://gravity-design.de/",
+  "probed": "2026-12-21T06:29:14.965Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "gravity — Gorden Koschel — strategy · concept · design",
+      "h1": {
+        "text": "gorden koschel",
+        "font": "MG12 700 48px/normal ls:6.72px none",
+        "color": "rgb(237, 235, 230)",
+        "top": 571,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "canvas",
+          "cover": 100,
+          "src": "",
+          "natural": "300x150",
+          "shown": "390x844",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 33,
+          "src": "https://gravity-design.de/orbit-images-opt/curacon_2025_01.webp",
+          "natural": "1600x1600",
+          "shown": "328x328",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 3,
+          "src": "https://gravity-design.de/orbit-images-opt/gewobag_2021_01.webp",
+          "natural": "1600x1600",
+          "shown": "328x328",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 3,
+          "src": "https://gravity-design.de/videos/gewobag-2021-loop.mp4",
+          "natural": "720x472",
+          "shown": "328x328",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "metadata"
+        },
+        {
+          "tag": "video",
+          "cover": 3,
+          "src": "https://gravity-design.de/videos/gewobag-2021-voll.mp4",
+          "natural": "",
+          "shown": "328x328",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "none"
+        }
+      ],
+      "bgs": [
+        {
+          "el": "div.om-tiefe",
+          "bg": "url(\"https://gravity-design.de/tiefe.png\")",
+          "size": "100% 100%"
+        }
+      ],
+      "ctas": [
+        "Kontakt",
+        "Impressum & Datenschutz"
+      ],
+      "firstText": [
+        "g",
+        "o",
+        "r",
+        "d",
+        "e",
+        "n",
+        "k",
+        "s",
+        "c",
+        "h",
+        "l",
+        "v",
+        "i",
+        "u",
+        "a",
+        "t",
+        "&",
+        "z",
+        "strategy · concept · design",
+        "Kontakt",
+        "gravity",
+        "Impressum & Datenschutz"
+      ],
+      "libs": {
+        "gsap": true,
+        "scrollTrigger": true,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 1,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "Kontakt"
+      ],
+      "pageScreens": 14.2,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 1168,
+        "size": 356,
+        "el": "text#coord-small",
+        "url": ""
+      },
+      "cls": 0,
+      "frames": [
+        871,
+        1284,
+        2257,
+        2423,
+        2664,
+        3605,
+        5012,
+        7003,
+        9008
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "gravity — Gorden Koschel — strategy · concept · design",
+      "h1": {
+        "text": "gorden koschel",
+        "font": "MG12 700 20px/normal ls:2.8px none",
+        "color": "rgb(237, 235, 230)",
+        "top": 647,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "canvas",
+          "cover": 100,
+          "src": "",
+          "natural": "1440x900",
+          "shown": "1440x900",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 11,
+          "src": "https://gravity-design.de/orbit-images-opt/gesco_2013_01.webp",
+          "natural": "2048x2048",
+          "shown": "384x384",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 10,
+          "src": "https://gravity-design.de/videos/adc-poster.jpg",
+          "natural": "1280x720",
+          "shown": "488x274",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 10,
+          "src": "https://gravity-design.de/videos/adc-loop.mp4",
+          "natural": "720x406",
+          "shown": "488x274",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "auto"
+        },
+        {
+          "tag": "video",
+          "cover": 10,
+          "src": "https://gravity-design.de/videos/adc.mp4",
+          "natural": "",
+          "shown": "488x274",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "none"
+        },
+        {
+          "tag": "img",
+          "cover": 7,
+          "src": "https://gravity-design.de/orbit-images-opt/curacon_2025_01.webp",
+          "natural": "1600x1600",
+          "shown": "300x300",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [
+        {
+          "el": "div.om-tiefe",
+          "bg": "url(\"https://gravity-design.de/tiefe.png\")",
+          "size": "100% 100%"
+        }
+      ],
+      "ctas": [
+        "Kontakt",
+        "Impressum & Datenschutz"
+      ],
+      "firstText": [
+        "g",
+        "o",
+        "r",
+        "d",
+        "e",
+        "n",
+        "k",
+        "s",
+        "c",
+        "h",
+        "l",
+        "v",
+        "i",
+        "u",
+        "a",
+        "t",
+        "&",
+        "z",
+        "strategy · concept · design",
+        "Kontakt",
+        "gravity",
+        "Human experience. Artificial intelligence.",
+        "— created with passion, experience & AI.",
+        "Impressum & Datenschutz"
+      ],
+      "libs": {
+        "gsap": true,
+        "scrollTrigger": true,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 1,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "Kontakt"
+      ],
+      "pageScreens": 13.5,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 1700,
+        "size": 356,
+        "el": "text#coord-small",
+        "url": ""
+      },
+      "cls": 0.012,
+      "frames": [
+        1340,
+        1807,
+        2468,
+        2645,
+        2806,
+        3606,
+        5008,
+        7002,
+        9002
+      ],
+      "errors": []
+    }
+  }
+}

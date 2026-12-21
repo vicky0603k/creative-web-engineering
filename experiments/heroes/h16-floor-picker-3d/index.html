@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H16 · Pick a level: a massing model you can choose a floor on</title>
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --paper: #ebe6dc; --ink: #1e2320; --muted: #595d56; --accent: #c4683c; --display: "Inter Tight", sans-serif; }
+  .hero { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: auto 1fr; padding: max(18px, env(safe-area-inset-top)) var(--gutter) max(24px, env(safe-area-inset-bottom)); column-gap: 32px; }
+  .nav { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; font: 500 .82rem/1 var(--sans); }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .copy { align-self: center; display: grid; gap: 22px; max-width: 30rem; }
+  .eyebrow { margin: 0; color: var(--muted); }
+  h1 { font: 600 clamp(2.6rem, 1rem + 3.8vw, 5.6rem)/.92 var(--display); letter-spacing: -.045em; }
+  .copy p { color: var(--muted); max-width: 34ch; }
+  .pick { display: grid; gap: 10px; padding: 18px 0; border-block: 1px solid #d3ccbf; }
+  .pick .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .pick label { font: 500 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .pick output { font: 600 2.4rem/1 var(--display); letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; text-transform: none; }
+  .pick input { width: 100%; accent-color: var(--accent); min-height: 44px; }
+  .btn--solid { justify-self: start; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  /* The view: a CSS stack of levels paints first and is the fallback; the 3D canvas replaces it when ready. */
+  .view { position: relative; min-height: 0; }
+  .stack { position: absolute; inset: 8% 22%; display: flex; flex-direction: column-reverse; gap: 3px; }
+  .stack i { flex: 1; background: #cfc7b8; border-radius: 1px; transition: background .2s, translate .3s; }
+  .stack i:nth-child(-n + 3) { margin-inline: -12%; }
+  .stack i.on { background: var(--accent); translate: 6% 0; }
+  .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; touch-action: pan-y; }
+  .view.gl canvas { opacity: 1; }
+  .view.gl .stack { opacity: 0; transition: opacity .4s; }
+  .hint { position: absolute; right: 0; bottom: 0; font: 500 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 767.98px) {
+    .hero { grid-template-columns: 1fr; grid-template-rows: auto 46svh auto; }
+    .view { grid-row: 2; }
+    .copy { grid-row: 3; gap: 14px; }
+    .copy p, .eyebrow { display: none; }
+    h1 { font-size: 11vw; }
+    .btn--solid { justify-self: stretch; }
+    .hint { display: none; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script type="module">
+const LEVELS = 24, PODIUM = 3;
+const view = document.querySelector(".view"), range = document.querySelector("#level"), out = document.querySelector("output");
+const bars = [...document.querySelectorAll(".stack i")];
+const listeners = new Set();
+// One source of truth for the chosen level: the native slider. 3D, bars and text all follow it.
+const select = (n) => {
+  n = Math.max(1, Math.min(LEVELS, n));
+  range.value = n; out.textContent = `Level ${n}`;
+  bars.forEach((b, i) => b.classList.toggle("on", i === n - 1));
+  listeners.forEach((f) => f(n));
+};
+range.addEventListener("input", () => select(+range.value));
+select(+range.value);
+
+// Module scripts run before DOMContentLoaded, after the deferred gsap and hero.js above.
+addEventListener("DOMContentLoaded", async () => {
+  if (!hero.reduced) {
+    await hero.ready;
+    hero.disarm();
+    gsap.timeline({ defaults: { ease: "expo.out" } })
+      .from(".stack i", { scaleX: 0, duration: 0.9, stagger: 0.025 }, 0)
+      .from("h1, .copy p, .pick, .copy .btn, .nav > *", { y: 16, opacity: 0, duration: 0.9, stagger: 0.06, ease: "power3.out" }, 0.2);
+  }
+  // Reduced motion keeps the flat stack: a turning model is motion the visitor did not ask for.
+  if (hero.reduced || !document.createElement("canvas").getContext("webgl2")) return;
+  const THREE = await import("../../vendor/three.min.mjs");
+  build(THREE);
+});
+
+function build(THREE) {
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  view.prepend(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+  camera.position.set(22, 15, 26);
+  camera.lookAt(0, 5.2, 0);
+  scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8172, 2.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(10, 20, 8); scene.add(sun);
+
+  // One instanced box for all levels: one draw call, and raycasting returns the level as instanceId.
+  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }), LEVELS);
+  const base = new THREE.Color(0xd8d0c2), pick = new THREE.Color(0xc4683c), m = new THREE.Matrix4();
+  const H = 0.42, GAP = 0.06;
+  const place = (i, lift) => {
+    const podium = i < PODIUM, w = podium ? 12 : 8, d = podium ? 9 : 6;
+    m.compose(new THREE.Vector3(lift, i * (H + GAP) + H / 2, 0), new THREE.Quaternion(), new THREE.Vector3(w, H, d));
+    mesh.setMatrixAt(i, m);
+  };
+  for (let i = 0; i < LEVELS; i++) { place(i, 0); mesh.setColorAt(i, base); }
+  const group = new THREE.Group();
+  group.add(mesh);
+  const tall = LEVELS * (H + GAP) + 1.2;
+  const core = new THREE.Mesh(new THREE.BoxGeometry(2.2, tall, 2.2), new THREE.MeshStandardMaterial({ color: 0xa79e8f, roughness: 1 }));
+  core.position.set(-2.6, tall / 2, -1.2);
+  group.add(core);
+  scene.add(group);
+
+  const state = { lift: 0 };
+  let current = 0;
+  const show = (n) => {
+    const i = n - 1;
+    if (current !== i) { place(current, 0); mesh.setColorAt(current, base); }
+    mesh.setColorAt(i, pick); current = i;
+    mesh.instanceColor.needsUpdate = true; mesh.instanceMatrix.needsUpdate = true;
+    gsap.fromTo(state, { lift: 0 }, { lift: 1.6, duration: 0.6, ease: "expo.out", overwrite: true, onUpdate: () => { place(current, state.lift); mesh.instanceMatrix.needsUpdate = true; } });
+  };
+  listeners.add(show);
+  show(+range.value);
+
+  const size = () => {
+    const w = view.clientWidth, h = view.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.zoom = Math.min(1, camera.aspect / 0.9); // portrait views: pull back so the tower fits
+    camera.updateProjectionMatrix();
+  };
+  size(); addEventListener("resize", size);
+
+  // Pointer: hover picks a level (fine pointers); a tap picks on touch. Page scroll stays free (pan-y).
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const hit = (e) => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const [first] = ray.intersectObject(mesh);
+    if (first && first.instanceId !== current) select(first.instanceId + 1);
+  };
+  if (hero.fine) canvas.addEventListener("pointermove", hit);
+  canvas.addEventListener("click", hit);
+
+  // Slow turn only while the hero is on screen; off screen the loop returns without drawing.
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(view);
+  renderer.setAnimationLoop((t) => {
+    if (!visible) return;
+    group.rotation.y = Math.sin(t / 9000) * 0.5 - 0.25;
+    renderer.render(scene, camera);
+  });
+  view.classList.add("gl");
+}
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+    <div class="copy" data-enter>
+      <p class="eyebrow">Massing model, not a render</p>
+      <h1 id="t">Choose your level</h1>
+      <p>Twenty-one residential levels above a three-level podium. Pick one to ask for its plans.</p>
+      <div class="pick">
+        <div class="row"><label for="level">Pick a level</label><output for="level">Level 14</output></div>
+        <input id="level" type="range" min="1" max="24" step="1" value="14">
+      </div>
+      <a class="btn btn--solid" href="#notes">Request plans for this level</a>
+    </div>
+    <div class="view" data-enter>
+      <div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="hint">Point at a level or use the slider</span>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

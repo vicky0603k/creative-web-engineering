@@ -39,6 +39,7 @@ Reject or flag when:
 - Never ship a desktop `<img>` hidden with `display: none` on phones and eager: it still downloads
   (06 fetched 599 KB it never showed). Make it `loading="lazy"` or use one `<img>` with srcset.
 - Hero/LCP: `fetchpriority="high"`, no `loading="lazy"`, preload if behind CSS. Everything below: `loading="lazy"`. Every image, the hero included: `decoding="async"` (without it 13 had two ~200 ms frames mid-scroll on every run).
+- Preload responsive images with `imagesrcset` + `imagesizes` copied from the `<img>`/`<source>`, never a lone `href`: at DPR 3 the browser picks another candidate and the preload is wasted (10 of 22 heroes had this).
 - `loading="lazy"` does not defer images inside a sticky stack, a slide strip or anything near the first
   screen: on throttled 4G every image in those loaded before `load` and shared the bandwidth. Give the
   first one `fetchpriority="high"`, the rest `fetchpriority="low"`, and lead a strip with a light image

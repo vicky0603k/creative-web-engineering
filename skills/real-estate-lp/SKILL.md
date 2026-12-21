@@ -12,7 +12,7 @@ project's real data (RERA, sizes, prices, possession). Never invent figures.
 
 | Section | Job | Strong patterns | Traps |
 |---|---|---|---|
-| Hero | Place + mood in 1 s; one CTA | Best render at dusk/golden hour full-bleed, 1-line promise, quiet CTA ("Enquire", "Brochure"). Lab 01 for the headline. | Auto-opening enquiry modal over the hero (Westin, measured); carousel heroes; 3 CTAs |
+| Hero | Place + mood in 1 s; one CTA | Best render at dusk/golden hour full-bleed, 1-line promise, quiet CTA ("Enquire", "Brochure"). Lab 01 for the headline; 22 tested hero patterns (intro, enquiry hero, floor picker, story bar...) in `hero-engineering`. | Auto-opening enquiry modal over the hero (Westin, measured); carousel heroes; 3 CTAs |
 | Introduction | Why this project exists | Large editorial statement + 3-4 real numbers (towers, storeys, homes, acres) | Counter animations on every number |
 | Signature | The remembered moment | Lab 03 hero-expand or lab 04 gallery: ONE per page | Two pinned spectacles back to back |
 | Residences | Unit types -> desire | Interior render + plan side by side; type, carpet area, price only if in data; "Download plan" real link | Plans as tiny JPGs; fake "Starting at" |

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H10 · Editorial split: text column, tall image, inset detail</title>
+<link rel="preload" as="image" media="(max-width: 767.98px)" imagesrcset="../../assets/elevation-day-ps.webp 828w, ../../assets/elevation-day-p.webp 1100w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 768px)" imagesrcset="../../assets/elevation-day-l.webp 1170w, ../../assets/elevation-day.webp 2000w" imagesizes="58vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --paper: #f7f4ee; --ink: #171614; --muted: #6e6a62; --line: #d9d3c8; --display: "Fraunces", serif; --gap: clamp(24px, 4vw, 72px); }
+  .hero { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: var(--gap); padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; }
+  .nav { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); font: 500 .8rem/1 var(--sans); }
+  .nav a { text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
+  .copy { align-self: center; display: grid; gap: 26px; padding-block: 5svh; }
+  .no { font: 400 .8rem/1 var(--sans); letter-spacing: .2em; color: var(--muted); }
+  h1 { font: 300 clamp(2.6rem, 1rem + 3.6vw, 5.6rem)/.98 var(--display); letter-spacing: -.025em; }
+  h1 em { font-style: italic; }
+  .copy p { max-width: 36ch; color: var(--muted); font-size: 1.05rem; }
+  .facts { display: flex; gap: 32px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .9rem; }
+  .facts b { display: block; font: 600 .68rem/1.8 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .btn--solid { justify-self: start; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  /* The main image stands on the bottom edge; its frame reveals upward while the image inside counter-moves,
+     so the picture seems to hold still while the window opens. The inset overhangs into the gutter, so it
+     lives beside the clipped frame, not inside it. */
+  .media { position: relative; align-self: end; height: calc(100svh - 72px); }
+  .main { height: 100%; overflow: clip; margin: 0; }
+  .main img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .inset { position: absolute; z-index: 2; left: calc(-1 * var(--gap) - 6vw); bottom: 7svh; width: min(24vw, 360px); margin: 0; background: var(--paper); padding: 8px 8px 12px; }
+  .inset img { width: 100%; aspect-ratio: 1170 / 558; object-fit: cover; }
+  .inset figcaption { margin-top: 8px; font: 500 .72rem/1.3 var(--sans); letter-spacing: .08em; color: var(--muted); }
+  @media (max-width: 767.98px) {
+    .hero { grid-template-columns: 1fr; grid-template-rows: auto auto auto; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+    .media { order: 1; height: 52svh; margin-inline: calc(-1 * var(--gutter)); }
+    .copy { order: 2; padding-block: 22px 0; gap: 16px; }
+    h1 { font-size: 10.5vw; }
+    .copy p, .facts { display: none; }
+    .btn--solid { justify-self: stretch; }
+    .inset { display: none; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/SplitText.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return;
+  gsap.registerPlugin(SplitText);
+  await hero.ready;
+  hero.disarm();
+  const split = SplitText.create("h1", { type: "lines", mask: "lines", linesClass: "ln" });
+  gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(".main", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.5, ease: "expo.inOut" }, 0)
+    .from(".main img", { yPercent: -18, scale: 1.25, duration: 1.9 }, 0)
+    .from(split.lines, { yPercent: 110, duration: 1.2, stagger: 0.09, ease: "power4.out" }, 0.55)
+    .from(".no, .copy p, .facts, .copy .btn", { y: 14, opacity: 0, duration: 0.9, stagger: 0.07, ease: "power3.out" }, 0.95)
+    .from(".inset", { clipPath: "inset(0% 100% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 1.05)
+    .from(".inset img", { scale: 1.3, duration: 1.6 }, 1.05)
+    .from(".nav", { opacity: 0, duration: 0.8 }, 1.2);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Residences · Enquire</a></header>
+    <div class="copy" data-enter>
+      <span class="no">N° 01 — The house</span>
+      <h1 id="t">Two towers of <em>terraces</em> and slow mornings</h1>
+      <p>Homes on the avenue, each with a deep terrace that faces the trees rather than the street.</p>
+      <div class="facts"><span><b>Homes</b>3 &amp; 4 bedrooms</span><span><b>Status</b>Enquiries open</span></div>
+      <a class="btn btn--solid" href="#notes">Book a visit</a>
+    </div>
+    <div class="media" data-enter>
+      <figure class="main">
+        <picture>
+          <source media="(max-width: 767.98px)" srcset="../../assets/elevation-day-ps.webp 828w, ../../assets/elevation-day-p.webp 1100w" sizes="100vw" width="828" height="1656">
+          <img src="../../assets/elevation-day-l.webp" srcset="../../assets/elevation-day-l.webp 1170w, ../../assets/elevation-day.webp 2000w" sizes="58vw" alt="Vale House by day: two slim towers of stacked terraces above a tree-lined avenue" width="1170" height="1288" fetchpriority="high">
+        </picture>
+      </figure>
+      <figure class="inset">
+        <img src="../../assets/amenity-lounge-l.webp" srcset="../../assets/amenity-lounge-s.webp 828w, ../../assets/amenity-lounge-l.webp 1170w" sizes="24vw" alt="The residents' lounge: a curved sofa, timber screens and a library wall" width="1170" height="558">
+        <figcaption>The residents' lounge</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

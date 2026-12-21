@@ -1,0 +1,316 @@
+{
+  "url": "https://neotowers.in/",
+  "probed": "2026-12-21T06:28:39.789Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "NEO Towers Hyderabad | Luxury 3 & 4 BHK Apartments in Kokapet",
+      "h1": {
+        "text": "The One Above All",
+        "font": "\"Myriad Pro\" 400 34px/35.7px ls:normal none",
+        "color": "rgb(243, 232, 227)",
+        "top": 621,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "canvas",
+          "cover": 100,
+          "src": "",
+          "natural": "487x1055",
+          "shown": "390x844",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://neotowers.in/media/hero/film.jpg",
+          "natural": "1920x1080",
+          "shown": "406x878",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://d1h95xhi1qvyry.cloudfront.net/media/hero/film-p1080.mp4?v=5",
+          "natural": "1080x1922",
+          "shown": "406x878",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "auto",
+          "poster": "https://neotowers.in/media/hero/film.jpg"
+        },
+        {
+          "tag": "img",
+          "cover": 86,
+          "src": "https://neotowers.in/media/m/view-sketch-sky-p-1080.webp",
+          "natural": "474x844",
+          "shown": "442x785",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 86,
+          "src": "https://neotowers.in/media/m/view-tower-neat-1080.webp",
+          "natural": "474x844",
+          "shown": "442x785",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 86,
+          "src": "https://neotowers.in/media/tour/neighbour/views/lake-sky-m.webp",
+          "natural": "1080x1920",
+          "shown": "442x785",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [
+        {
+          "el": "i.mn-shade",
+          "bg": "url(\"https://neotowers.in/media/tour/club/shade-tr.webp\")",
+          "size": "contain"
+        }
+      ],
+      "ctas": [
+        "Book a visit",
+        "Brochure",
+        "rera.telangana.gov.in",
+        "Watch the full story",
+        "About cookies",
+        "Accept essential",
+        "Accept all"
+      ],
+      "firstText": [
+        "Book a visit",
+        "Brochure",
+        "rera.telangana.gov.in",
+        "T",
+        "h",
+        "e",
+        "O",
+        "n",
+        "A",
+        "b",
+        "o",
+        "v",
+        "l",
+        "Why Neo",
+        "About cookies",
+        "Accept essential",
+        "Accept all"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 1,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "NeopolisKokapet",
+        "Book a visit",
+        "Brochure",
+        "Home",
+        "Life at Neo",
+        "Club Neo",
+        "Residences",
+        "Progress",
+        "Location",
+        "Blogs"
+      ],
+      "pageScreens": 17.4,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 992,
+        "size": 261884,
+        "el": "img.mz-tower",
+        "url": "https://neotowers.in/media/m/view-tower-neat-1080.webp"
+      },
+      "cls": 0.001,
+      "frames": [
+        711,
+        1578,
+        2319,
+        2994,
+        3633,
+        5001,
+        7002,
+        9002
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "NEO Towers Hyderabad | Luxury 3 & 4 BHK Apartments in Kokapet",
+      "h1": {
+        "text": "The One Above All",
+        "font": "\"Myriad Pro\" 400 60.48px/63.504px ls:normal none",
+        "color": "rgb(243, 232, 227)",
+        "top": 695,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "canvas",
+          "cover": 100,
+          "src": "",
+          "natural": "1440x900",
+          "shown": "1440x900",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://neotowers.in/media/hero/film.jpg",
+          "natural": "1920x1080",
+          "shown": "1498x936",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://d1h95xhi1qvyry.cloudfront.net/media/hero/film-2160.mp4?v=5",
+          "natural": "3840x2160",
+          "shown": "1498x936",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": false,
+          "preload": "auto",
+          "poster": "https://neotowers.in/media/hero/film.jpg"
+        },
+        {
+          "tag": "canvas",
+          "cover": 100,
+          "src": "",
+          "natural": "1440x900",
+          "shown": "1440x900",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "canvas",
+          "cover": 100,
+          "src": "",
+          "natural": "1440x900",
+          "shown": "1440x900",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 29,
+          "src": "https://neotowers.in/media/tour/neighbour/jac-tl.webp",
+          "natural": "864x542",
+          "shown": "864x543",
+          "fit": "fill",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "NeopolisKokapet",
+        "Life at Neo",
+        "Club Neo",
+        "Residences",
+        "Progress",
+        "Location",
+        "Blogs",
+        "Book a visit",
+        "Download brochure",
+        "rera.telangana.gov.in",
+        "Watch the full story",
+        "About cookies",
+        "Accept essential",
+        "Accept all"
+      ],
+      "firstText": [
+        "Life at Neo",
+        "Club Neo",
+        "Residences",
+        "Progress",
+        "Location",
+        "Blogs",
+        "Book a visit",
+        "Download brochure",
+        "rera.telangana.gov.in",
+        "T",
+        "h",
+        "e",
+        "O",
+        "n",
+        "A",
+        "b",
+        "o",
+        "v",
+        "l",
+        "Why Neo",
+        "About cookies",
+        "Accept essential",
+        "Accept all"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 1,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "NeopolisKokapet",
+        "Life at Neo",
+        "Club Neo",
+        "Residences",
+        "Progress",
+        "Location",
+        "Blogs",
+        "Book a visit",
+        "Download brochure",
+        "Life at Neo",
+        "The podium",
+        "Club Neo"
+      ],
+      "pageScreens": 27.7,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 3232,
+        "size": 31416,
+        "el": "h1.hx-headline",
+        "url": ""
+      },
+      "cls": 0.002,
+      "frames": [
+        3003,
+        3354,
+        3677,
+        3752,
+        3856,
+        3995,
+        5006,
+        7036,
+        9002
+      ],
+      "errors": []
+    }
+  }
+}

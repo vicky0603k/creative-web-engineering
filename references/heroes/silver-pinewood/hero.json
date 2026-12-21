@@ -1,0 +1,177 @@
+{
+  "url": "https://silver-pinewood.com/",
+  "probed": "2026-12-21T06:29:18.512Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Silver Pinewood Residences — a residential complex near a park",
+      "h1": {
+        "text": "Silver Pinewood Residences",
+        "font": "TTFors 500 30px/30px ls:-1.8px uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": -1,
+        "inView": false
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://silver-pinewood.com/media/cache/intro_background_xs/assets/images/media/landing/1.intro/background-xs.webp",
+          "natural": "720x1000",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "iframe",
+          "cover": 26,
+          "src": "",
+          "natural": "1x1",
+          "shown": "390x219",
+          "fit": "fill",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Contact Us",
+        "Menu",
+        "cookies",
+        "accept"
+      ],
+      "firstText": [
+        "Contact Us",
+        "Menu",
+        "accept"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": true,
+        "webglCanvases": 1,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [
+        "Contact Us",
+        "Menu"
+      ],
+      "pageScreens": 23.1,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 1300,
+        "size": 13683,
+        "el": "img.",
+        "url": "https://silver-pinewood.com/assets/images/common/logo-white.svg?v=1756979836"
+      },
+      "cls": 0.001,
+      "frames": [
+        974,
+        1481,
+        1976,
+        2280,
+        2603,
+        3642,
+        5004,
+        7004,
+        9017
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Silver Pinewood Residences — a residential complex near a park",
+      "h1": {
+        "text": "Silver Pinewood Residences",
+        "font": "TTFors 500 98px/90.0003px ls:-5.88px uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": -1,
+        "inView": false
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://silver-pinewood.com/media/cache/intro_background_xxl/assets/images/media/landing/1.intro/background%40xxxl.webp",
+          "natural": "2016x1260",
+          "shown": "1512x945",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "iframe",
+          "cover": 90,
+          "src": "",
+          "natural": "1x1",
+          "shown": "1440x810",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 19,
+          "src": "https://silver-pinewood.com/assets/images/common/logo-white.svg?v=1756979836",
+          "natural": "651x300",
+          "shown": "722x333",
+          "fit": "fill",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Contact Us",
+        "Menu",
+        "cookies",
+        "accept"
+      ],
+      "firstText": [
+        "Contact Us",
+        "Menu",
+        "accept"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": true,
+        "webglCanvases": 1,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [
+        "Contact Us",
+        "Menu"
+      ],
+      "pageScreens": 1,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 1648,
+        "size": 69664,
+        "el": "img.",
+        "url": "https://silver-pinewood.com/assets/images/common/logo-white.svg?v=1756979836"
+      },
+      "cls": 0.003,
+      "frames": [
+        1370,
+        1804,
+        2157,
+        2574,
+        2687,
+        3604,
+        5013,
+        7007,
+        9002
+      ],
+      "errors": []
+    }
+  }
+}

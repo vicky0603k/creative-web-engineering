@@ -1,0 +1,195 @@
+{
+  "url": "https://azure.sa/",
+  "probed": "2026-12-21T06:29:48.170Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Luxurious villas and exceptionally comfortable apartments for rent in modern gated compounds in Riyadh. Exclusive services, outstanding amenities, top locations for your stay in Saudi Arabia.",
+      "h1": {
+        "text": "Immerse yourself in thevibrant colours of life",
+        "font": "AZURESans 500 48px/45px ls:-1.92px none",
+        "color": "rgb(255, 255, 255)",
+        "top": 570,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://azure.sa/assets/images/media/landing/1.intro/poster-xs@xs.webp",
+          "natural": "720x1280",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://azure.sa/uploads/video/landing-mobile.mp4",
+          "natural": "720x1280",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata",
+          "poster": "https://azure.sa/assets/images/media/landing/1.intro/poster-xs@xs.webp"
+        },
+        {
+          "tag": "iframe",
+          "cover": 26,
+          "src": "",
+          "natural": "1x1",
+          "shown": "390x219",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 5,
+          "src": "https://azure.sa/assets/images/media/landing/4.compounds/map.svg",
+          "natural": "1159x1454",
+          "shown": "651x817",
+          "fit": "cover",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Book a tour",
+        "cookies",
+        "Accept"
+      ],
+      "firstText": [
+        "Book a tour",
+        "I",
+        "m",
+        "e",
+        "r",
+        "s",
+        "y",
+        "o",
+        "u",
+        "l",
+        "f",
+        "i",
+        "n",
+        "t",
+        "h",
+        "v",
+        "b",
+        "a",
+        "c",
+        "Compounds",
+        "This website uses",
+        "cookies",
+        "Accept"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": true,
+        "webglCanvases": 1,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [
+        "Book a tour"
+      ],
+      "pageScreens": 1,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 1900,
+        "size": 46092,
+        "el": "h1.text-h1-lg",
+        "url": ""
+      },
+      "cls": 0,
+      "frames": [
+        1217,
+        2187,
+        2724,
+        3269,
+        3751,
+        4347,
+        5005,
+        7016,
+        9014
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Just a moment...",
+      "h1": {
+        "text": "azure.sa",
+        "font": "system-ui 600 40px/50px ls:normal none",
+        "color": "rgb(49, 49, 49)",
+        "top": 128,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 0,
+          "src": "https://azure.sa/favicon.ico",
+          "natural": "48x48",
+          "shown": "32x32",
+          "fit": "fill",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Cloudflare",
+        "Privacy"
+      ],
+      "firstText": [
+        "azure.sa",
+        "Performing security verification",
+        "This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.",
+        "Cloudflare",
+        "Privacy"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [],
+      "pageScreens": 1,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 1042,
+        "size": 39645,
+        "el": "p#_767b8777b08b62df4e98b23c._e290f31746711c3572890103",
+        "url": ""
+      },
+      "cls": 0,
+      "frames": [
+        1461,
+        1592,
+        1963,
+        2073,
+        2604,
+        3601,
+        5006,
+        7004,
+        9016
+      ],
+      "errors": []
+    }
+  }
+}
