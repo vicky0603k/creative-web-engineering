@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>27 · Pinned horizontal story with inner reveals</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* Desktop: the section pins and vertical scroll drives a horizontal track (ease "none": required for
+     containerAnimation). Each panel's image wipe and text are their own ScrollTriggers measured against the
+     horizontal tween. Snap is on the pinning trigger (containerAnimation triggers cannot snap).
+     Phones: no pin. A native horizontal scroll-snap row the thumb drives; a CSS scroll timeline fills the bar. */
+  .story { position: relative; background: #1a1916; color: #efe9de; overflow: clip; }
+  .head { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gutter); font: 500 .75rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #b9b1a3; }
+  .bar { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 26px; height: 2px; background: rgb(255 255 255 / .18); }
+  .bar i { position: absolute; inset: 0; background: #efe9de; transform-origin: 0 50%; transform: scaleX(0); }
+  .row { display: flex; height: 100vh; height: 100svh; width: max-content; }
+  .panel { width: 100vw; height: 100%; flex: none; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 5vw; align-items: center; padding: 12vh var(--gutter) 10vh; }
+  .panel figure { margin: 0; height: 100%; overflow: clip; }
+  .panel figure img { width: 100%; height: 100%; object-fit: cover; }
+  .panel b { font: 500 .75rem/1 var(--sans); letter-spacing: .2em; color: #b9b1a3; }
+  .panel h2 { font-size: var(--step-h2); margin: 14px 0; }
+  .panel p { color: #b9b1a3; max-width: 36ch; }
+  @media (max-width: 767.98px) {
+    .row { width: auto; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; scroll-timeline: --row x; }
+    .row::-webkit-scrollbar { display: none; }
+    .panel { width: 88vw; scroll-snap-align: center; grid-template-columns: 1fr; grid-template-rows: 52svh auto; gap: 16px; padding: 64px 0 60px 6vw; align-items: start; }
+    .panel:last-child { padding-right: 6vw; width: 94vw; }
+    .panel h2 { font-size: 1.9rem; margin: 8px 0; }
+    @supports (animation-timeline: scroll()) { .bar i { animation: fill linear both; animation-timeline: --row; } }
+    @keyframes fill { to { transform: scaleX(1); } }
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const row = document.querySelector(".row"), bar = document.querySelector(".bar i"), panels = gsap.utils.toArray(".panel");
+  const n = panels.length, count = document.querySelector(".count");
+  const setCount = (p) => { count.textContent = `${Math.min(n, Math.round(p * (n - 1)) + 1)} / ${n}`; };
+  gsap.matchMedia().add({ phone: "(max-width: 767.98px)", wide: "(min-width: 768px)", reduced: "(prefers-reduced-motion: reduce)" }, ({ conditions: { phone, reduced } }) => {
+    if (phone) {
+      // Native swipe. The counter (and the bar where scroll timelines are missing) follow the row's own scroll.
+      const css = CSS.supports("animation-timeline: scroll()");
+      const onScroll = () => { const p = row.scrollLeft / (row.scrollWidth - row.clientWidth || 1); setCount(p); if (!css) bar.style.transform = `scaleX(${p})`; };
+      row.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+      return () => row.removeEventListener("scroll", onScroll);
+    }
+    if (reduced) { row.style.cssText = "flex-direction:column;width:auto;height:auto"; panels.forEach((p) => (p.style.height = "100svh")); return () => { row.style.cssText = ""; panels.forEach((p) => (p.style.height = "")); }; }
+    const move = gsap.to(row, {
+      x: () => -(row.scrollWidth - innerWidth), ease: "none",
+      scrollTrigger: { trigger: ".story", pin: true, start: "top top", end: () => "+=" + (row.scrollWidth - innerWidth), scrub: 0.6, invalidateOnRefresh: true,
+        snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.1 },
+        onUpdate: (self) => { bar.style.transform = `scaleX(${self.progress})`; setCount(self.progress); } },
+    });
+    panels.forEach((panel, i) => {
+      if (i === 0) return; // the first panel is already in view when the pin starts
+      gsap.timeline({ scrollTrigger: { trigger: panel, containerAnimation: move, start: "left 85%", end: "left 15%", scrub: true } })
+        .fromTo(panel.querySelector("figure"), { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", ease: "none" }, 0)
+        .fromTo(panel.querySelector("img"), { scale: 1.25, xPercent: 10 }, { scale: 1, xPercent: 0, ease: "none" }, 0)
+        .from(panel.querySelectorAll("b, h2, p"), { y: 30, autoAlpha: 0, stagger: 0.1, ease: "power2.out" }, 0.3);
+    });
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">27 · Horizontal · pin + containerAnimation</span>
+    <h1>Four renders, walked sideways.</h1>
+    <p>On desktop the section pins and your scroll walks it sideways; each panel wipes in as it arrives and the track snaps to panels when you stop. On a phone it is a native swipe row.</p>
+  </section>
+  <section class="story" aria-label="Four renders">
+    <div class="head"><span>Elevations</span><span class="count" aria-live="off">1 / 4</span></div>
+    <div class="row" tabindex="0" aria-label="Panels, scroll horizontally">
+      <article class="panel"><figure><img decoding="async" loading="lazy" src="../assets/elevation-golden-l.webp" width="1170" height="1326" alt="A bronze tower in golden light"></figure><div><b>01</b><h2>Golden hour</h2><p>The facade catches the last direct light of the day.</p></div></article>
+      <article class="panel"><figure><img decoding="async" loading="lazy" src="../assets/elevation-dusk-l.webp" width="1170" height="1092" alt="Towers at dusk with lit balconies"></figure><div><b>02</b><h2>Dusk</h2><p>Balconies light up one by one as the sky drops.</p></div></article>
+      <article class="panel"><figure><img decoding="async" loading="lazy" src="../assets/elevation-sky-l.webp" width="1170" height="1546" alt="A tower against a summer sky"></figure><div><b>03</b><h2>Midday</h2><p>Summer cloud stacked behind a white tower.</p></div></article>
+      <article class="panel"><figure><img decoding="async" loading="lazy" src="../assets/elevation-sunset-l.webp" width="1170" height="1170" alt="A tower at sunset over an avenue"></figure><div><b>04</b><h2>Sunset</h2><p>Warm light along the avenue below.</p></div></article>
+    </div>
+    <div class="bar" aria-hidden="true"><i></i></div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>Four panels is plenty: every panel adds a viewport of pinned scroll. The row is focusable, so arrow keys work on the phone version. Each render is a different project, presented as elevations, not as one building through the day.</p>
+  </section>
+</main>
+</body>
+</html>

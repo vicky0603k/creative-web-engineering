@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H20 · Enquiry hero: the facts and a call-back form in the first screen</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" imagesrcset="../../assets/elevation-golden-ps.webp 828w, ../../assets/elevation-golden-p.webp 1100w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" imagesrcset="../../assets/elevation-golden-l.webp 1170w, ../../assets/elevation-golden.webp 1941w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --fg: #fbf7f1; --ink: #1d1a17; --muted: #5f5850; --accent: #8a4b2a; --display: "Fraunces", serif; }
+  .hero { background: #44556e; color: var(--fg); display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); align-items: end; gap: 32px; padding: max(18px, env(safe-area-inset-top)) var(--gutter) max(28px, env(safe-area-inset-bottom)); }
+  .hero > picture { position: absolute; inset: 0; } /* else the picture takes the first grid cell */
+  .hero .cover { object-position: 45% 25%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(15 18 24 / .55), transparent 55%), linear-gradient(transparent 55%, rgb(15 18 24 / .55)); }
+  .nav { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .82rem/1 var(--sans); }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .copy { position: relative; z-index: 1; display: grid; gap: 22px; }
+  h1 { font: 300 clamp(2.8rem, 1rem + 4.8vw, 7rem)/.9 var(--display); letter-spacing: -.03em; max-width: 9ch; }
+  h1 em { font-style: italic; }
+  /* Facts a buyer scans first. Only what the project data supports: no prices, sizes or dates are invented. */
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; }
+  .facts div { display: grid; gap: 4px; }
+  .facts dt { font: 600 .66rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+  .facts dd { margin: 0; font-size: 1rem; }
+  .card { position: relative; z-index: 1; background: var(--fg); color: var(--ink); border-radius: 6px; padding: 22px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .45); }
+  .card form, .card .stack { display: grid; gap: 12px; }
+  .card h2 { font: 400 1.5rem/1.1 var(--display); }
+  .card p { font-size: .9rem; color: var(--muted); }
+  .field { display: grid; gap: 6px; }
+  .field label { font: 600 .72rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .field input { min-height: 48px; padding: 0 14px; border: 1px solid #cfc6ba; border-radius: 4px; font: inherit; font-size: 1rem; background: #fff; color: var(--ink); }
+  .field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .field input[aria-invalid="true"] { border-color: #b3261e; }
+  .err { min-height: 1em; font-size: .8rem; color: #b3261e; }
+  .consent { display: flex; gap: 10px; align-items: start; font-size: .82rem; color: var(--muted); }
+  .consent input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--accent); flex: none; }
+  .card .btn--solid { width: 100%; background: var(--accent); border-color: var(--accent); color: #fff; }
+  .done { display: none; }
+  .card.sent form { display: none; } .card.sent .done { display: grid; gap: 8px; }
+  @media (max-width: 899.98px) {
+    .hero { grid-template-columns: 1fr; align-content: end; min-height: auto; padding-top: 52svh; }
+    .shade { background: linear-gradient(transparent 25%, rgb(15 18 24 / .75) 55%, rgb(15 18 24 / .9)); }
+    .hero .cover { height: 70svh; bottom: auto; }
+    h1 { font-size: 13vw; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  // Validate at the boundary: the browser's constraint validation, with our own messages, announced inline.
+  const form = document.querySelector("form"), card = document.querySelector(".card");
+  const msg = { name: "Please tell us your name.", phone: "Enter a 10-digit mobile number.", consent: "Please agree so we may call you." };
+  const check = (input) => {
+    const err = document.getElementById(`${input.id}-err`), bad = !input.checkValidity();
+    input.setAttribute("aria-invalid", String(bad));
+    if (err) err.textContent = bad ? msg[input.id] : "";
+    return !bad;
+  };
+  form.querySelectorAll("input").forEach((i) => i.addEventListener("blur", () => check(i)));
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fields = [...form.querySelectorAll("input")];
+    if (!fields.map(check).every(Boolean)) { fields.find((i) => i.getAttribute("aria-invalid") === "true").focus(); return; }
+    // Lab: nothing is sent anywhere. A real build posts to the CRM endpoint here and shows "sent" only on success.
+    card.classList.add("sent");
+    card.querySelector(".done h2").focus();
+  });
+
+  if (hero.reduced) return;
+  await hero.ready;
+  hero.disarm();
+  gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(".hero .cover", { scale: 1.1, duration: 2.2 }, 0)
+    .from("h1", { yPercent: 25, opacity: 0, duration: 1.2 }, 0.3)
+    .from(".facts > div", { y: 14, opacity: 0, duration: 0.8, stagger: 0.07 }, 0.6)
+    .from(".card", { y: 40, opacity: 0, duration: 1.1 }, 0.7)
+    .from(".nav > *", { opacity: 0, duration: 0.8 }, 0.9);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-golden-ps.webp 828w, ../../assets/elevation-golden-p.webp 1100w" sizes="100vw" width="828" height="1656">
+      <img class="cover" src="../../assets/elevation-golden-l.webp" srcset="../../assets/elevation-golden-l.webp 1170w, ../../assets/elevation-golden.webp 1941w" sizes="100vw" alt="Vale House in golden evening light, bronze balconies stacked up the tower" width="1170" height="1326" fetchpriority="high">
+    </picture>
+    <div class="shade"></div>
+    <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Brochure</a></header>
+    <div class="copy" data-enter>
+      <h1 id="t">Homes in <em>bronze</em> and glass</h1>
+      <dl class="facts">
+        <div><dt>Homes</dt><dd>3 &amp; 4 bedrooms</dd></div>
+        <div><dt>Setting</dt><dd>Above the avenue</dd></div>
+        <div><dt>Status</dt><dd>Enquiries open</dd></div>
+      </dl>
+    </div>
+    <aside class="card" data-enter aria-labelledby="cb">
+      <form novalidate>
+        <h2 id="cb">Request a call back</h2>
+        <p>A sales advisor calls you. Lab form: nothing is sent.</p>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required minlength="2" aria-describedby="name-err"><span class="err" id="name-err" aria-live="polite"></span></div>
+        <div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" maxlength="10" aria-describedby="phone-err"><span class="err" id="phone-err" aria-live="polite"></span></div>
+        <label class="consent"><input id="consent" type="checkbox" required aria-describedby="consent-err"><span>I agree to be contacted about Vale House by phone or WhatsApp.</span></label>
+        <span class="err" id="consent-err" aria-live="polite"></span>
+        <button class="btn btn--solid" type="submit">Request a call</button>
+      </form>
+      <div class="done"><h2 tabindex="-1">Thank you</h2><p>In a real build an advisor would call you. This lab form sent nothing.</p></div>
+    </aside>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

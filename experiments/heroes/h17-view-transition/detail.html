@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H17 · Residences (the page the hero carries into)</title>
+<link rel="stylesheet" href="../shared/hero.css">
+<link rel="stylesheet" href="vt.css">
+<style>
+  :root { --paper: #f3f1ec; --ink: #1a2332; --muted: #616b78; --display: "Bodoni Moda", serif; }
+  body { background: var(--paper); color: var(--ink); }
+  .band { position: relative; height: 46svh; overflow: clip; }
+  .band img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+  .back { position: absolute; z-index: 2; left: var(--gutter); top: max(18px, env(safe-area-inset-top)); display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgb(255 255 255 / .9); color: var(--ink); text-decoration: none; font: 500 .9rem/1 var(--sans); }
+  .body { padding: 6svh var(--gutter) 10svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; }
+  h1 { font: 400 clamp(2.6rem, 1rem + 4vw, 5.6rem)/.9 var(--display); letter-spacing: -.02em; }
+  .body p { color: var(--muted); max-width: 42ch; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #d6d1c6; }
+  li { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid #d6d1c6; }
+  li span { color: var(--muted); }
+  @media (max-width: 767.98px) { .body { grid-template-columns: 1fr; } .band { height: 38svh; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="band">
+    <a class="back" href="./">← Back to the hero</a>
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-sky-ps.webp 828w, ../../assets/elevation-sky-p.webp 1100w" sizes="100vw" width="828" height="1656">
+      <img class="vt-house" src="../../assets/elevation-sky-l.webp" srcset="../../assets/elevation-sky-l.webp 1170w, ../../assets/elevation-sky.webp 1664w" sizes="100vw" alt="Vale House against a summer sky" width="1170" height="1546" fetchpriority="high">
+    </picture>
+  </header>
+  <section class="body" aria-labelledby="t">
+    <div>
+      <h1 id="t" class="vt-title">Vale House</h1>
+      <p>The hero's image and title travelled here: same elements, named for a View Transition on both pages. Without support, this page simply loads.</p>
+    </div>
+    <ul aria-label="Homes">
+      <li>Three bedrooms <span>Plans on request</span></li>
+      <li>Four bedrooms <span>Plans on request</span></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

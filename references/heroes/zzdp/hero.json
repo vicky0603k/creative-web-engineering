@@ -1,0 +1,210 @@
+{
+  "url": "https://www.zzdp.nl/",
+  "probed": "2026-12-21T06:33:49.105Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Al meer dan 70 jaar betekenisvolle architectuur · ZZDP",
+      "h1": {
+        "text": "ZZDP",
+        "font": "HelveticaNowDisplay 700 32px/48px ls:normal none",
+        "color": "rgb(101, 102, 87)",
+        "top": 347,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "iframe",
+          "cover": 31,
+          "src": "https://www.youtube.com/embed/55oWlgHCBzo?controls=0&modestbranding=1&rel=0&showinfo=0&loop=1&fs=0&hl=nl&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fwww.zz",
+          "natural": "640x360",
+          "shown": "468x263",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 31,
+          "src": "https://a.storyblok.com/f/289717489470719/2000x1334/dec99b8c4d/4tdk6035.jpg",
+          "natural": "2000x1334",
+          "shown": "468x263",
+          "fit": "contain",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Meer weten",
+        "AccepterenAccepteren",
+        "InstellingenInstellingen",
+        "Open",
+        "Home",
+        "Projecten",
+        "Over ons",
+        "Nieuws en inzichten",
+        "Vacatures",
+        "Contact",
+        "InstagramInstagram",
+        "LinkedInLinkedIn",
+        "zzdp@zzdp.nl"
+      ],
+      "firstText": [
+        "Meer weten",
+        "Accepteren",
+        "Instellingen",
+        "Open",
+        "Instagram",
+        "LinkedIn",
+        "ZZDP",
+        "Bij ZZDP geloven wij dat architectuur meer is dan de optelsom van structuur en esthetiek. Het is het resultaat van vakmanschap, nieuwsgierigheid en een begrip van de stedelijke context.",
+        "zzdp@zzdp.nl"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 0,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "Home",
+        "Projecten",
+        "Over ons",
+        "Nieuws en inzichten",
+        "Vacatures",
+        "Contact"
+      ],
+      "pageScreens": 17.9,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 6608,
+        "size": 85556,
+        "el": "img",
+        "url": "https://a.storyblok.com/f/289717489470719/2000x1334/dec99b8c4d/4tdk6035.jpg"
+      },
+      "cls": 0.156,
+      "frames": [
+        2311,
+        4035,
+        4131,
+        4214,
+        4281,
+        4369,
+        5002,
+        7001,
+        9010
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Al meer dan 70 jaar betekenisvolle architectuur · ZZDP",
+      "h1": {
+        "text": "ZZDP",
+        "font": "HelveticaNowDisplay 700 32px/48px ls:normal none",
+        "color": "rgb(101, 102, 87)",
+        "top": 592,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "iframe",
+          "cover": 48,
+          "src": "https://www.youtube.com/embed/55oWlgHCBzo?controls=0&modestbranding=1&rel=0&showinfo=0&loop=1&fs=0&hl=nl&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fwww.zz",
+          "natural": "640x360",
+          "shown": "1728x972",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 48,
+          "src": "https://a.storyblok.com/f/289717489470719/2000x1334/dec99b8c4d/4tdk6035.jpg",
+          "natural": "2000x1334",
+          "shown": "1728x972",
+          "fit": "contain",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Meer weten",
+        "AccepterenAccepteren",
+        "InstellingenInstellingen",
+        "Open",
+        "Home",
+        "Projecten",
+        "Over ons",
+        "Nieuws en inzichten",
+        "Vacatures",
+        "Contact",
+        "InstagramInstagram",
+        "LinkedInLinkedIn",
+        "Home"
+      ],
+      "firstText": [
+        "Meer weten",
+        "Accepteren",
+        "Instellingen",
+        "Open",
+        "Projecten",
+        "Over ons",
+        "Nieuws en inzichten",
+        "Vacatures",
+        "Contact",
+        "Instagram",
+        "LinkedIn",
+        "ZZDP",
+        "Home"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 0,
+        "next": true,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [
+        "Home",
+        "Projecten",
+        "Over ons",
+        "Nieuws en inzichten",
+        "Vacatures",
+        "Contact"
+      ],
+      "pageScreens": 20.6,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 4116,
+        "size": 410422,
+        "el": "img",
+        "url": "https://a.storyblok.com/f/289717489470719/2000x1334/dec99b8c4d/4tdk6035.jpg"
+      },
+      "cls": 0.029,
+      "frames": [
+        889,
+        1758,
+        1961,
+        2042,
+        2606,
+        3614,
+        5001,
+        7012,
+        9003
+      ],
+      "errors": []
+    }
+  }
+}

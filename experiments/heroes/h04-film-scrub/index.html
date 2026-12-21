@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H04 · Walk the facade: film steered by scroll</title>
+<link rel="preload" as="image" media="(max-width: 767.98px)" href="../../assets/facade-poster-m.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 768px)" href="../../assets/facade-band-poster.webp" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --bg: #0d0d0c; --fg: #eeeae2; --muted: #8d877c; --display: "Archivo", sans-serif; }
+  .track { position: relative; height: 320vh; background: var(--bg); color: var(--fg); }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; display: grid; grid-template-rows: auto auto 1fr auto; row-gap: clamp(12px, 2.4svh, 28px); padding: max(18px, env(safe-area-inset-top)) var(--gutter) max(22px, env(safe-area-inset-bottom)); }
+  .nav { display: flex; justify-content: space-between; align-items: center; font: 500 .78rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  /* The film frame keeps the file's ratio (920x534 crop) and grows to the full width with scroll. */
+  .frame { position: relative; align-self: center; justify-self: center; width: min(100%, 50svh * 1.72); aspect-ratio: 920 / 534; overflow: clip; transform-origin: 50% 50%; }
+  .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame video { opacity: 0; transition: opacity .4s; }
+  .frame video.on { opacity: 1; }
+  h1 { position: relative; z-index: 2; font: 700 clamp(2.4rem, 1rem + 4vw, 5.4rem)/.92 var(--display); font-stretch: 112%; letter-spacing: -.035em; text-transform: uppercase; }
+  .foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; }
+  .chapters { list-style: none; margin: 0; padding: 0; display: grid; }
+  .chapters li { grid-area: 1 / 1; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: baseline; opacity: 0; }
+  .chapters li:first-child { opacity: 1; }
+  .chapters b { font: 300 2.4rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--muted); }
+  .chapters span { font: 500 1rem/1.3 var(--sans); max-width: 30ch; }
+  .bar { grid-column: 1 / -1; height: 1px; background: #2c2a26; }
+  .bar i { display: block; height: 100%; background: var(--fg); transform-origin: 0 50%; transform: scaleX(0); }
+  .btn--solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  @media (max-width: 767.98px) {
+    .frame { width: 100%; aspect-ratio: 720 / 900; }
+    h1 { font-size: 13vw; }
+    .foot { grid-template-columns: 1fr; }
+    .foot .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { height: auto; } .stage { position: relative; }
+    .chapters { gap: 10px; } .chapters li { grid-area: auto; opacity: 1; } .bar { display: none; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return; // poster and all three chapters, static; the film is never downloaded
+  gsap.registerPlugin(ScrollTrigger);
+  const video = document.querySelector("video");
+  const save = navigator.connection?.saveData;
+  await hero.ready;
+  hero.disarm();
+  gsap.timeline({ defaults: { ease: "power3.out" } })
+    .from(".frame", { clipPath: "inset(50% 0% 50% 0%)", duration: 1.3, ease: "expo.inOut" }, 0)
+    .from("h1", { yPercent: 40, opacity: 0, duration: 1.1 }, 0.5)
+    .from(".nav > *, .foot", { opacity: 0, duration: 0.8, stagger: 0.08 }, 0.9);
+
+  const chapters = gsap.utils.toArray(".chapters li");
+  const tl = gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.4, invalidateOnRefresh: true } })
+    .to(".bar i", { scaleX: 1, ease: "none", duration: 1 }, 0)
+    .to(".frame", { scale: () => Math.max(1, innerWidth / document.querySelector(".frame").offsetWidth), ease: "power1.inOut", duration: 0.5 }, 0)
+    .to("h1", { yPercent: -30, opacity: 0, ease: "none", duration: 0.3 }, 0);
+  chapters.slice(1).forEach((li, i) => tl.to(chapters[i], { opacity: 0, duration: 0.04 }, (i + 1) / 3).fromTo(li, { opacity: 0 }, { opacity: 1, duration: 0.04 }, (i + 1) / 3 + 0.02));
+
+  if (save) return; // Save-Data: the poster stays; captions and frame still follow scroll
+  video.src = `../../assets/${hero.phone ? "facade-scrub-m" : "facade-band-i"}.mp4`; // both all-intra: one frame per seek
+  video.play().then(() => video.pause()).catch(() => {}); // iOS will not seek a video that never played
+  const start = () => {
+    video.classList.add("on");
+    ScrollTrigger.create({ trigger: ".track", start: "top top", end: "bottom bottom", onUpdate: (self) => {
+      const t = self.progress * (video.duration - 0.05);
+      if (Math.abs(video.currentTime - t) > 1 / 30) video.currentTime = t;
+    } });
+  };
+  if (video.readyState >= 2) start(); else video.addEventListener("loadeddata", start, { once: true });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="track" aria-label="Vale House">
+    <div class="stage">
+      <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+      <h1 data-enter>Walk the<br>facade</h1>
+      <div class="frame">
+        <picture>
+          <source media="(max-width: 767.98px)" srcset="../../assets/facade-poster-m.webp" width="720" height="900">
+          <img src="../../assets/facade-band-poster.webp" alt="Low view up Vale House's facade: stacked balconies with timber soffits" width="920" height="534" fetchpriority="high">
+        </picture>
+        <video muted playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="foot" data-enter>
+        <ol class="chapters" aria-label="Facade details">
+          <li><b>01</b><span>Timber soffits under every balcony, warm from the street.</span></li>
+          <li><b>02</b><span>Glass balustrades, so the view starts at the floor.</span></li>
+          <li><b>03</b><span>Planted edges between the homes and the avenue trees.</span></li>
+        </ol>
+        <a class="btn btn--solid" href="#notes">Book a visit</a>
+        <div class="bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

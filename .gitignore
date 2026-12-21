@@ -11,3 +11,9 @@ experiments/sweep*/
 references/websites/*/deep/load-*.png
 references/websites/*/deep/scroll/s-*.png
 references/websites/*/deep/scroll/e-*.png
+# hero-probe frames: large, regenerate with tools/hero-probe.mjs
+references/heroes/*/f-*.png
+references/heroes/*/sheet-*.png
+references/heroes/*/_sheet.html
+# scroll-probe raw frames: regenerate with tools/scroll-probe.mjs
+references/scroll/*/f/

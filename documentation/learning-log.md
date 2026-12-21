@@ -131,3 +131,32 @@ Full breakdown in `references/websites/neo-towers/BREAKDOWN.md`; evidence in `re
 
 **Not in our lab yet (candidates):** an arrival intro, a floor picker on a cut-out tower, a
 route-drawing map, a background-clip text window, phone story bars.
+
+## 2026-12-21 — Mission 04: Hero Playground (22 heroes, categories A-L)
+
+Playground `experiments/heroes/` (index, source viewer, catalog with technique/timeline/phone/cost per hero),
+review `experiments/heroes/REVIEW.md`, new skill `skills/hero-engineering`.
+
+**Tested:** `npm run test:lab -- --set heroes` 20/22 PASS on the full run; hero-probe LCP/CLS at 390 and 1440
+for all 22 (CLS ≤ 0.007, 0 console errors); a 154-run phone sweep (22 heroes × 320/360/375/390/393/414/430);
+contact sheets at 320 and 430 looked at; click tests for h17 navigation, h20 form, h21 controls, h22 end state,
+the playground filter, phone preview and source viewer (incl. a path-traversal attempt).
+
+**Worked / learned (each from a failure):**
+- Never start the LCP element fully hidden: h03 iris from 0 → LCP 2460 ms; from `circle(14%)` → 108 ms.
+  h14 stage wipe from a partial clip: phone LCP 2124 → 300 ms.
+- `<picture>` is a grid item: h20's copy and form swapped and the card ran 860 px across the tower.
+- A lone-`href` preload is wasted when DPR picks another srcset candidate (10 of 22 heroes); use `imagesrcset`.
+- opacity 0 still reaches screen readers: hidden alternates need `aria-hidden`/`inert` (h15, h21).
+- A story that auto-advances must also pause when scrolled out of view, not only on hidden tabs (h21).
+- `img.decode()` up front removed a 87-106 ms frame where a 2200 px image first faded in mid-scroll (h06).
+- Contact sheets caught what scripted checks missed: a frame over the brand, a 3-line button, a faint letter.
+
+**Failed / open:**
+- h06 still fails the motion-audit long-frame budget at 1440 (144 ms, 3 of 3 runs); my matched trace saw
+  0-68 ms. On hold. h14 shows a 116-156 ms frame in 2 of 4 runs.
+- h11's tower cut-out does not survive phone crops; h13's loupe needs 4K sources; h05 phone LCP 1.8-1.9 s.
+
+**Since:** 4x-CPU bench run: only h06, h14, h17 hold 60 fps; 12 heroes drop to p95 67-267 ms (entrances at DPR 3,
+inferred), now Conditional for phones. axe clean except h07's aria-hidden marquee. **Not done:** real devices. Scores in REVIEW.md are my
+judgement except loading, which is measured.

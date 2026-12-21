@@ -1,0 +1,271 @@
+{
+  "url": "https://pyzhevsky.estate/",
+  "probed": "2026-12-21T06:31:05.077Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Pyzhevsky — official website of a deluxe residence five minutes from the art gallery",
+      "h1": {
+        "text": "Pyzhevsky",
+        "font": "\"Halvar Breitschrift\" 400 30px/30px ls:normal uppercase",
+        "color": "rgb(247, 242, 232)",
+        "top": 99,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 60,
+          "src": "https://pyzhevsky.estate/assets/images/media/landing/2.facade/background@xs.webp?v=1793967937",
+          "natural": "720x940",
+          "shown": "390x509",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "canvas",
+          "cover": 42,
+          "src": "",
+          "natural": "195x178",
+          "shown": "390x358",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "iframe",
+          "cover": 26,
+          "src": "",
+          "natural": "1x1",
+          "shown": "390x219",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 7,
+          "src": "https://pyzhevsky.estate/assets/images/media/landing/1.intro/placeholder@xs.webp?v=1793967937",
+          "natural": "240x320",
+          "shown": "130x173",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 7,
+          "src": "https://pyzhevsky.estate/uploads/Intro_video_comp_240x320_optimized.mp4",
+          "natural": "240x320",
+          "shown": "130x173",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "3D area map",
+        "Accept"
+      ],
+      "firstText": [
+        "Pyzhevsky",
+        "A",
+        "d",
+        "e",
+        "l",
+        "u",
+        "x",
+        "p",
+        "r",
+        "o",
+        "j",
+        "c",
+        "t",
+        "i",
+        "n",
+        "h",
+        "s",
+        "q",
+        "a",
+        "Restrained, assured, timeless — they put the city on pause, so all that matters can quietly enter your life.",
+        "3D area map",
+        "This site uses cookies",
+        "Accept"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 10,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [
+        "3D area map",
+        "3D area map"
+      ],
+      "pageScreens": 1,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 3720,
+        "size": 198510,
+        "el": "img",
+        "url": "https://pyzhevsky.estate/assets/images/media/landing/2.facade/background@xs.webp?v=1793967937"
+      },
+      "cls": 0.005,
+      "frames": [
+        2594,
+        4702,
+        6453,
+        12511,
+        13465,
+        15719,
+        20930,
+        25556,
+        27681
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Pyzhevsky — official website of a deluxe residence five minutes from the art gallery",
+      "h1": {
+        "text": "Pyzhevsky",
+        "font": "\"Halvar Breitschrift\" 400 107px/140px ls:normal uppercase",
+        "color": "rgb(247, 242, 232)",
+        "top": 179,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "iframe",
+          "cover": 90,
+          "src": "",
+          "natural": "1x1",
+          "shown": "1440x810",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "canvas",
+          "cover": 58,
+          "src": "",
+          "natural": "479x389",
+          "shown": "960x780",
+          "fit": "fill",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 52,
+          "src": "https://pyzhevsky.estate/assets/images/media/landing/2.facade/background@xxl.webp?v=1793967937",
+          "natural": "2016x1232",
+          "shown": "1109x693",
+          "fit": "cover",
+          "pos": "50% 100%"
+        },
+        {
+          "tag": "img",
+          "cover": 6,
+          "src": "https://pyzhevsky.estate/assets/images/media/landing/1.intro/placeholder@xxl.webp?v=1793967937",
+          "natural": "336x448",
+          "shown": "240x320",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 6,
+          "src": "https://pyzhevsky.estate/uploads/Intro_video_comp_optimized.mp4",
+          "natural": "720x960",
+          "shown": "240x320",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata"
+        },
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://pyzhevsky.estate/assets/images/media/landing/map-banner/building@md.webp?v=1793967937",
+          "natural": "208x240",
+          "shown": "104x120",
+          "fit": "fill",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Select an apartment",
+        "3D area map",
+        "Accept"
+      ],
+      "firstText": [
+        "Pyzhevsky",
+        "A",
+        "d",
+        "e",
+        "l",
+        "u",
+        "x",
+        "p",
+        "r",
+        "o",
+        "j",
+        "c",
+        "t",
+        "i",
+        "n",
+        "h",
+        "s",
+        "q",
+        "a",
+        "Select an apartment",
+        "3D area map",
+        "This site uses cookies",
+        "Accept"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 10,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [
+        "Select an apartment",
+        "3D area map"
+      ],
+      "pageScreens": 1,
+      "scrollLocked": false,
+      "lcp": {
+        "t": 2800,
+        "size": 332706,
+        "el": "img",
+        "url": "https://pyzhevsky.estate/assets/images/media/landing/2.facade/background@xxl.webp?v=1793967937"
+      },
+      "cls": 0,
+      "frames": [
+        1392,
+        2235,
+        2459,
+        2605,
+        3606,
+        5000,
+        8290,
+        9248
+      ],
+      "errors": []
+    }
+  }
+}

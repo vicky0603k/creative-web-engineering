@@ -1,0 +1,225 @@
+{
+  "url": "https://sobha-privy-collection.com/",
+  "probed": "2026-12-21T06:30:04.433Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Sobha Privy Collection – Luxury Villas & Penthouses in Dubai",
+      "h1": {
+        "text": "The art of the sublime",
+        "font": "\"TT Ramillas\" 300 36px/40px ls:0.72px uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": 356,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://sobha-privy-collection.com/assets/images/media/landing/1.intro/background-xs.webp",
+          "natural": "608x1080",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://sobha-privy-collection.com/uploads/rubbons-xs.mp4",
+          "natural": "1080x1920",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata"
+        },
+        {
+          "tag": "img",
+          "cover": 6,
+          "src": "https://sobha-privy-collection.com/assets/images/media/landing/button-3d/image-xs.webp",
+          "natural": "320x220",
+          "shown": "175x120",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 6,
+          "src": "https://sobha-privy-collection.com/uploads/3d-map.mp4",
+          "natural": "1080x810",
+          "shown": "175x120",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Menu Close",
+        "3D Map",
+        "3d openthe map",
+        "cookies",
+        "Accept"
+      ],
+      "firstText": [
+        "The art",
+        "of the sublime",
+        "3d"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [
+        "Menu Close",
+        "3D Map"
+      ],
+      "pageScreens": 1,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 1972,
+        "size": 210560,
+        "el": "p.preloader__content__cover",
+        "url": ""
+      },
+      "cls": 0.005,
+      "frames": [
+        1096,
+        2074,
+        3650,
+        4913,
+        5018,
+        5113,
+        5215,
+        7007,
+        9056
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Sobha Privy Collection – Luxury Villas & Penthouses in Dubai",
+      "h1": {
+        "text": "The art of the sublime",
+        "font": "\"TT Ramillas\" 300 80px/85px ls:1.6px uppercase",
+        "color": "rgb(255, 255, 255)",
+        "top": 349,
+        "inView": true
+      },
+      "media": [
+        {
+          "tag": "img",
+          "cover": 100,
+          "src": "https://sobha-privy-collection.com/assets/images/media/landing/1.intro/background@xxl.webp",
+          "natural": "2016x1092",
+          "shown": "1440x900",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 100,
+          "src": "https://sobha-privy-collection.com/uploads/ribbons.mp4",
+          "natural": "2560x1440",
+          "shown": "1440x900",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata"
+        },
+        {
+          "tag": "img",
+          "cover": 3,
+          "src": "https://sobha-privy-collection.com/assets/images/media/landing/button-3d/image@xxl.webp",
+          "natural": "336x196",
+          "shown": "240x140",
+          "fit": "cover",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 3,
+          "src": "https://sobha-privy-collection.com/uploads/3d-map.mp4",
+          "natural": "1080x810",
+          "shown": "240x140",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "metadata"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Menu Close",
+        "3D Map",
+        "3d openthe map",
+        "cookies",
+        "Accept"
+      ],
+      "firstText": [
+        "Menu",
+        "The art",
+        "o",
+        "f",
+        "t",
+        "h",
+        "e",
+        "s",
+        "u",
+        "b",
+        "l",
+        "i",
+        "m",
+        "3d"
+      ],
+      "libs": {
+        "gsap": false,
+        "scrollTrigger": false,
+        "lenis": false,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": false,
+        "framer": false,
+        "swiper": false,
+        "barba": true
+      },
+      "nav": [
+        "Menu Close",
+        "3D Map"
+      ],
+      "pageScreens": 1,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 4284,
+        "size": 1078402,
+        "el": "p.preloader__content__cover",
+        "url": ""
+      },
+      "cls": 0.011,
+      "frames": [
+        3631,
+        4350,
+        5474,
+        5550,
+        5627,
+        5756,
+        6186,
+        7003,
+        9003
+      ],
+      "errors": []
+    }
+  }
+}

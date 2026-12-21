@@ -109,5 +109,6 @@ Use `visual-qa`: frames mid-scroll, `anim-probe` per effect, responsive sweep, 4
 
 ## Not in the lab yet
 
-Page transitions (View Transitions API), WebGL / shader image transitions, preloader with intro gate,
-SVG path drawing, Flip layout transitions, scroll-velocity marquee, custom cursor. Test before trusting.
+Built and tested in the hero lab since (see `hero-engineering`): View Transitions (h17), shader image transition (h15),
+intro gate with SVG stroke drawing (h19), scroll-velocity marquee (h07). Still not in any lab:
+Flip layout transitions, custom cursor. Test before trusting.

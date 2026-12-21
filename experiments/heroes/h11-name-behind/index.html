@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H11 · The name behind the tower: depth from one image</title>
+<link rel="preload" as="image" href="../../assets/elevation-golden.webp" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --fg: #fbf4ea; --display: "Archivo", sans-serif; }
+  .hero { background: #5b7fae; color: var(--fg); }
+  /* One SVG, one viewBox in the render's own pixels (1941x2200), "slice" = object-fit: cover. Layer order:
+     the render, the word, then the same render clipped to the tower and foreground trees. Because all three
+     share the viewBox, the cut-out stays on the building at every screen size, with no per-breakpoint mask. */
+  .stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .word { font: 800 520px/1 var(--display); font-stretch: 112%; letter-spacing: -20px; fill: var(--fg); }
+  .word.phone { display: none; font-size: 300px; }
+  .nav { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .foot { position: absolute; z-index: 3; inset: auto var(--gutter) max(28px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+  .foot p { max-width: 30ch; font-size: 1.05rem; text-shadow: 0 1px 12px rgb(20 30 50 / .5); }
+  .btn--solid { background: var(--fg); color: #1d2533; border-color: var(--fg); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .shade { position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgb(14 20 30 / .6)); pointer-events: none; }
+  @media (max-aspect-ratio: 3/4) {
+    /* Portrait crops of this render are ~96 % tower: no sky for the word to hide behind. The cut-out layer is
+       dropped and the word sits in front - a plain overlay title. Phones need a render with sky around the building. */
+    .word.desk, .front { display: none; } .word.phone { display: inline; }
+    .foot { flex-direction: column; align-items: stretch; } .foot .btn { width: 100%; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return;
+  gsap.registerPlugin(ScrollTrigger);
+  await hero.ready;
+  hero.disarm();
+  // The word rises from behind the building, then sinks back behind it as the page scrolls.
+  gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(".stage", { scale: 1.08, transformOrigin: "50% 30%", duration: 2.4 }, 0)
+    .from(".words", { y: 520, duration: 1.8 }, 0.3)
+    .from(".nav > *, .foot > *", { opacity: 0, y: 10, duration: 0.8, stagger: 0.07, ease: "power3.out" }, 1.1);
+  gsap.to(".drift", { y: 420, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.4 } });
+  if (!hero.fine) return;
+  // Pointer: the word slides a little against the building, which is what reads as depth.
+  const x = gsap.quickTo(".lean", "x", { duration: 1, ease: "power3.out" });
+  addEventListener("pointermove", (e) => x(gsap.utils.mapRange(0, innerWidth, 60, -60, e.clientX)));
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <svg class="stage" viewBox="0 0 1941 2200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <!-- Tower and foreground trees, traced on the render in fractions of the image box. -->
+        <clipPath id="front" clipPathUnits="objectBoundingBox">
+          <polygon points=".254,.237 .300,.209 .475,.064 .538,.050 .631,.108 .653,.114 .653,.265 .685,.303 .698,.794 1,.794 1,1 0,1 0,.794 .254,.794"/>
+        </clipPath>
+      </defs>
+      <image href="../../assets/elevation-golden.webp" width="1941" height="2200"/>
+      <g class="drift"><g class="lean"><g class="words" data-enter>
+        <text class="word desk" x="970" y="560" text-anchor="middle">VALE</text>
+        <text class="word phone" x="970" y="600" text-anchor="middle">VALE</text>
+      </g></g></g>
+      <image class="front" href="../../assets/elevation-golden.webp" width="1941" height="2200" clip-path="url(#front)"/>
+    </svg>
+    <div class="shade"></div>
+    <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+    <h1 id="t" class="sr">Vale House</h1>
+    <div class="foot" data-enter>
+      <p>A bronze tower above the avenue. Three and four bedroom residences.</p>
+      <a class="btn btn--solid" href="#notes">Book a visit</a>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H21 · Story bar: a phone-first hero told in three frames</title>
+<link rel="preload" as="image" imagesrcset="../../assets/elevation-sunset-ps.webp 828w, ../../assets/elevation-sunset-p.webp 1100w" imagesizes="(max-width: 767.98px) 100vw, 48svh" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --bg: #17131a; --fg: #f7f0ea; --muted: #a79ca3; --display: "Fraunces", serif; }
+  .hero { background: var(--bg); color: var(--fg); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(32px, 6vw, 96px); padding: max(18px, env(safe-area-inset-top)) var(--gutter) max(24px, env(safe-area-inset-bottom)); }
+  .copy { display: grid; gap: 22px; justify-items: start; max-width: 34rem; }
+  .copy small { font: 600 .7rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 300 clamp(2.8rem, 1rem + 4.4vw, 6.6rem)/.92 var(--display); letter-spacing: -.03em; }
+  h1 em { font-style: italic; }
+  .copy p { color: var(--muted); max-width: 36ch; }
+  .btn--solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  /* The story: frames stacked, one visible. Progress bars on top; the tap zones are real buttons. */
+  .story { position: relative; height: min(84svh, 860px); aspect-ratio: 9 / 16; overflow: clip; border-radius: 18px; background: #000; }
+  .frame { position: absolute; inset: 0; margin: 0; visibility: hidden; }
+  .frame.on { visibility: visible; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .45), transparent 20%, transparent 55%, rgb(0 0 0 / .7)); }
+  .frame figcaption { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 92px; font: 300 clamp(1.7rem, 1rem + 2vw, 2.4rem)/1.05 var(--display); }
+  .bars { position: absolute; z-index: 3; top: 12px; left: 12px; right: 12px; display: flex; gap: 5px; }
+  .bars i { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .35); overflow: hidden; }
+  .bars b { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+  .tap { position: absolute; z-index: 2; top: 0; bottom: 80px; width: 40%; background: none; border: 0; color: transparent; cursor: pointer; }
+  .tap.prev { left: 0; } .tap.next { right: 0; width: 60%; }
+  .tap:focus-visible { outline: 2px solid #fff; outline-offset: -6px; color: #fff; }
+  .story .ctl { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 10px; }
+  .story .ctl .btn { flex: 1; }
+  .pause { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1px solid rgb(255 255 255 / .5); background: rgb(0 0 0 / .3); color: #fff; font: 600 .8rem/1 var(--sans); cursor: pointer; }
+  .pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .nav { position: absolute; z-index: 4; top: 28px; left: 20px; right: 20px; display: flex; justify-content: space-between; font: 600 .74rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  /* Phone: the story is the hero, edge to edge. The copy block is not shown: the frames carry the message. */
+  @media (max-width: 767.98px) {
+    .hero { display: block; padding: 0; }
+    .copy { display: none; }
+    .story { height: 100svh; width: 100%; aspect-ratio: auto; border-radius: 0; }
+    .bars { top: max(10px, env(safe-area-inset-top)); }
+  }
+  .pause::before { content: "II" / ""; } .pause[aria-pressed="true"]::before { content: "▶" / ""; } /* empty alt: decoration, not part of the name */
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  const frames = [...document.querySelectorAll(".frame")], bars = [...document.querySelectorAll(".bars b")];
+  const pauseBtn = document.querySelector(".pause"), story = document.querySelector(".story");
+  const SECONDS = 5;
+  let i = 0, run = null, paused = hero.reduced; // reduced motion: no auto-advance, the visitor taps through
+  const go = (n) => {
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames[i].classList.remove("on"); frames[n].classList.add("on");
+    frames[i].inert = true; frames[n].inert = false; // hidden frames leave the tab order and the a11y tree
+    bars.forEach((b, k) => gsap.set(b, { scaleX: k < n ? 1 : 0 }));
+    i = n;
+    run?.kill();
+    // One pass, then it stops on the last frame: auto-motion never loops forever (WCAG 2.2.2).
+    run = gsap.to(bars[n], { scaleX: 1, duration: SECONDS, ease: "none", paused, onComplete: () => { if (i < frames.length - 1) go(i + 1); } });
+    if (!hero.reduced) gsap.fromTo(frames[n].querySelector("img"), { scale: 1.08 }, { scale: 1, duration: SECONDS + 1, ease: "power1.out" });
+  };
+  const setPaused = (p) => {
+    paused = p; p ? run?.pause() : run?.play();
+    pauseBtn.setAttribute("aria-pressed", String(p)); // glyph drawn in CSS from aria-pressed; the name is aria-label
+    pauseBtn.setAttribute("aria-label", p ? "Play story" : "Pause story");
+  };
+  document.querySelector(".prev").addEventListener("click", () => go(i - 1));
+  document.querySelector(".next").addEventListener("click", () => go(i + 1));
+  pauseBtn.addEventListener("click", () => setPaused(!paused));
+  // Hold to pause, as in every story player; release resumes unless the button paused it.
+  let held = false;
+  story.addEventListener("pointerdown", (e) => { if (e.target.closest(".ctl")) return; held = !paused; if (held) run?.pause(); });
+  addEventListener("pointerup", () => { if (held) { held = false; sync(); } });
+  story.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(i + 1); if (e.key === "ArrowLeft") go(i - 1); });
+  // Hidden tab or story scrolled away: hold the bar, so no frame plays where nobody can see it.
+  let inView = true;
+  const sync = () => (document.hidden || !inView || paused ? run?.pause() : run?.play());
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.5 }).observe(story);
+  go(0);
+  setPaused(paused);
+
+  if (hero.reduced) return;
+  await hero.ready;
+  hero.disarm();
+  gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(".story", { clipPath: "inset(12% 12% 12% 12% round 40px)", duration: 1.4, ease: "expo.inOut" }, 0)
+    .from(".copy > *", { y: 20, opacity: 0, duration: 1, stagger: 0.08 }, 0.4)
+    .from(".frame.on figcaption, .nav > *, .ctl", { opacity: 0, y: 10, duration: 0.8, stagger: 0.06 }, 0.8);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <div class="copy" data-enter>
+      <small>Designed for the phone first</small>
+      <h1 id="t">Vale House in <em>three</em> frames</h1>
+      <p>Tap through, or let it play once. Every frame is the same building at the same sunset: the tower, its terraces, its avenue.</p>
+      <a class="btn btn--solid" href="#notes">Book a visit</a>
+    </div>
+    <div class="story" role="region" aria-roledescription="story" aria-label="Vale House story, three frames">
+      <div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <figure class="frame on"><img src="../../assets/elevation-sunset-ps.webp" srcset="../../assets/elevation-sunset-ps.webp 828w, ../../assets/elevation-sunset-p.webp 1100w" sizes="(max-width: 767.98px) 100vw, 48svh" alt="Vale House at sunset above a curving avenue" width="828" height="1656" fetchpriority="high"><figcaption>A tower above the avenue</figcaption></figure>
+      <figure class="frame" inert><img src="../../assets/sunset-terraces.webp" alt="Stacked terraces with planting on every level, lit at sunset" width="800" height="1430" loading="lazy"><figcaption>A terrace on every level</figcaption></figure>
+      <figure class="frame" inert><img src="../../assets/sunset-avenue.webp" alt="The avenue below the house, car lights tracing curves at sunset" width="935" height="1670" loading="lazy"><figcaption>The avenue, from above</figcaption></figure>
+      <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+      <button class="tap prev" type="button">Previous frame</button>
+      <button class="tap next" type="button">Next frame</button>
+      <div class="ctl" data-enter><button class="pause" type="button" aria-pressed="false" aria-label="Pause story"></button><a class="btn btn--solid" href="#notes">Book a visit</a></div>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

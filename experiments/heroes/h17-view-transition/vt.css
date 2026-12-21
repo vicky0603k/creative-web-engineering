@@ -1,0 +1,11 @@
+/* Cross-document View Transitions: both pages opt in, and the shared elements carry the same name.
+   Browsers without support just navigate. Reduced motion: the pages swap with no animation. */
+@view-transition { navigation: auto; }
+.vt-house { view-transition-name: house; }
+.vt-title { view-transition-name: title; }
+::view-transition-group(house) { animation-duration: .7s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+::view-transition-group(title) { animation-duration: .6s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

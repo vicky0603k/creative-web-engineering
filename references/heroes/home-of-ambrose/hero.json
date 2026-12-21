@@ -1,0 +1,195 @@
+{
+  "url": "https://www.homeofambrose.com/",
+  "probed": "2026-12-21T06:33:49.297Z",
+  "widths": {
+    "390": {
+      "viewport": "390x844",
+      "title": "Home of Ambrose",
+      "h1": null,
+      "media": [
+        {
+          "tag": "img",
+          "cover": 4,
+          "src": "https://cdn.prod.website-files.com/678f5ddd427655c12bab525e/67976de15873a934167bd08a_Group%2054.avif",
+          "natural": "416x119",
+          "shown": "208x60",
+          "fit": "contain",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 3,
+          "src": "https://cdn.prod.website-files.com/678f5ddd427655c12bab525e/678f6603c3a125286ab71069_home_HOA.svg",
+          "natural": "1630x121",
+          "shown": "371x28",
+          "fit": "contain",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 2,
+          "src": "https://files.tryflowdrive.com/m7d7CHc7zz_n-C2-BA_1_(home_background_video)-(1080p).mp4",
+          "natural": "1920x1080",
+          "shown": "390x844",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "auto"
+        },
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://cdn.prod.website-files.com/678f5ddd427655c12bab525e/678f8c7a467f2e53207b5cd5_menu_logo-white.avif",
+          "natural": "601x45",
+          "shown": "194x14",
+          "fit": "contain",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "Menu",
+        "I accept",
+        "Settings",
+        "Close"
+      ],
+      "firstText": [
+        "Menu",
+        "I accept",
+        "Settings",
+        "Close"
+      ],
+      "libs": {
+        "gsap": true,
+        "scrollTrigger": true,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": true,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [],
+      "pageScreens": 9,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 35376,
+        "size": 9990,
+        "el": "img.load_logo",
+        "url": "https://cdn.prod.website-files.com/678f5ddd427655c12bab525e/678f6603c3a125286ab71069_home_HOA.svg"
+      },
+      "cls": 0,
+      "frames": [
+        1226,
+        3542,
+        4119,
+        4285,
+        4474,
+        4703,
+        5016,
+        7015,
+        9009
+      ],
+      "errors": []
+    },
+    "1440": {
+      "viewport": "1440x900",
+      "title": "Home of Ambrose",
+      "h1": null,
+      "media": [
+        {
+          "tag": "img",
+          "cover": 11,
+          "src": "https://cdn.prod.website-files.com/678f5ddd427655c12bab525e/678f6603c3a125286ab71069_home_HOA.svg",
+          "natural": "1630x121",
+          "shown": "1392x103",
+          "fit": "contain",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "video",
+          "cover": 2,
+          "src": "https://files.tryflowdrive.com/m7d7CHc7zz_n-C2-BA_1_(home_background_video)-(1080p).mp4",
+          "natural": "1920x1080",
+          "shown": "1440x900",
+          "fit": "cover",
+          "pos": "50% 50%",
+          "autoplay": true,
+          "preload": "auto"
+        },
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://cdn.prod.website-files.com/678f5ddd427655c12bab525e/67976de15873a934167bd08a_Group%2054.avif",
+          "natural": "416x119",
+          "shown": "208x60",
+          "fit": "contain",
+          "pos": "50% 50%"
+        },
+        {
+          "tag": "img",
+          "cover": 1,
+          "src": "https://cdn.prod.website-files.com/678f5ddd427655c12bab525e/678f8c7a467f2e53207b5cd5_menu_logo-white.avif",
+          "natural": "601x45",
+          "shown": "299x22",
+          "fit": "contain",
+          "pos": "50% 50%"
+        }
+      ],
+      "bgs": [],
+      "ctas": [
+        "READY TO LIVE IN",
+        "ORDER A HOME",
+        "FAQ",
+        "I accept",
+        "Settings",
+        "Close"
+      ],
+      "firstText": [
+        "READY TO LIVE IN",
+        "ORDER A HOME",
+        "FAQ",
+        "I accept",
+        "Settings",
+        "Close"
+      ],
+      "libs": {
+        "gsap": true,
+        "scrollTrigger": true,
+        "lenis": true,
+        "three": false,
+        "webglCanvases": 0,
+        "next": false,
+        "nuxt": false,
+        "webflow": true,
+        "framer": false,
+        "swiper": false,
+        "barba": false
+      },
+      "nav": [],
+      "pageScreens": 9,
+      "scrollLocked": true,
+      "lcp": {
+        "t": 35472,
+        "size": 143376,
+        "el": "img.load_logo",
+        "url": "https://cdn.prod.website-files.com/678f5ddd427655c12bab525e/678f6603c3a125286ab71069_home_HOA.svg"
+      },
+      "cls": 0,
+      "frames": [
+        1829,
+        11415,
+        16190,
+        16302,
+        16389,
+        16489,
+        16589,
+        16688
+      ],
+      "errors": []
+    }
+  }
+}

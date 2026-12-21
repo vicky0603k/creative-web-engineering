@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H08 · Arch window that opens to full bleed</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" imagesrcset="../../assets/elevation-sky-ps.webp 828w, ../../assets/elevation-sky-p.webp 1100w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" imagesrcset="../../assets/elevation-sky-l.webp 1170w, ../../assets/elevation-sky.webp 1664w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --paper: #e8e2d4; --ink: #1f2a22; --muted: #5d6658; --accent: #6f8064; --display: "Bodoni Moda", serif; }
+  .track { position: relative; height: 220vh; background: var(--paper); }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; color: var(--ink); }
+  /* The image is always full-bleed; the arch is a clip-path on it. One element, so opening to full bleed later
+     is the same property going to zero, not a second image. */
+  .stage .cover { clip-path: var(--arch); object-position: 42% 40%; }
+  .nav { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  h1 { position: absolute; z-index: 2; left: 0; right: 0; top: 11svh; text-align: center; font: 400 clamp(3rem, 1rem + 6.4vw, 8.4rem)/.9 var(--display); letter-spacing: -.02em; }
+  h1 i { font-style: italic; }
+  .side { position: absolute; z-index: 2; bottom: max(36px, env(safe-area-inset-bottom)); width: min(24vw, 300px); display: grid; gap: 14px; font-size: .95rem; color: var(--muted); }
+  .side.l { left: var(--gutter); } .side.r { right: var(--gutter); text-align: right; justify-items: end; }
+  .side b { font: 600 .7rem/1.6 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+  .side .btn--solid { background: var(--ink); border-color: var(--ink); }
+
+  @media (max-width: 767.98px) {
+    h1 { top: 9svh; font-size: 15vw; }
+    .side.r { display: none; }
+    .side.l { width: auto; right: var(--gutter); }
+    .side .btn { width: 100%; }
+    .side p, .side b { display: none; } /* the label sat over the arch's dark trees and vanished */
+  }
+  @media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; } }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script>
+  // Arch geometry in CSS before first paint (reduced motion and no-JS get the arch too): a tall rectangle with a
+  // semicircular top, centred, standing on the bottom edge. inset() + round gives the arch with no SVG.
+  (() => {
+    const set = () => {
+      const w = innerWidth, h = innerHeight, phone = w < 768;
+      const aw = phone ? w * 0.62 : Math.min(w * 0.3, h * 0.5), top = phone ? h * 0.3 : h * 0.3;
+      const side = (w - aw) / 2;
+      document.documentElement.style.setProperty("--arch", `inset(${top}px ${side}px 0px ${side}px round ${aw / 2}px ${aw / 2}px 0px 0px)`);
+    };
+    set(); addEventListener("resize", set);
+  })();
+</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../vendor/SplitText.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  await hero.ready;
+  hero.disarm();
+  const split = SplitText.create("h1", { type: "words,lines", mask: "lines", linesClass: "ln" });
+  const arch = () => getComputedStyle(document.documentElement).getPropertyValue("--arch").trim();
+  const sunk = () => arch().replace(/^inset\([\d.]+px/, `inset(${innerHeight}px`); // same arch, sunk below the fold
+
+  gsap.timeline({ defaults: { ease: "power3.out" } })
+    .fromTo(".stage .cover", { clipPath: sunk }, { clipPath: arch, duration: 1.6, ease: "expo.out", clearProps: "clipPath" }, 0)
+    .from(".stage .cover", { scale: 1.25, duration: 2.2, ease: "power2.out" }, 0)
+    .from(split.words, { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.07 }, 0.35)
+    .from(".side > *", { y: 12, opacity: 0, duration: 0.8, stagger: 0.06 }, 1)
+    .from(".nav > *", { opacity: 0, duration: 0.8, stagger: 0.08 }, 1.2);
+
+  // Scroll: the arch opens to full bleed; the title and side columns step back.
+  gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.5, invalidateOnRefresh: true } })
+    .fromTo(".stage .cover", { clipPath: arch }, { clipPath: "inset(0px 0px 0px 0px round 0px 0px 0px 0px)", ease: "none", immediateRender: false }, 0)
+    .to("h1", { yPercent: -60, opacity: 0, ease: "none" }, 0)
+    .to(".side", { opacity: 0, ease: "none", duration: 0.4 }, 0);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="track" aria-label="Vale House">
+    <div class="stage">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-sky-ps.webp 828w, ../../assets/elevation-sky-p.webp 1100w" sizes="100vw" width="1100" height="2200">
+        <img class="cover" src="../../assets/elevation-sky-l.webp" srcset="../../assets/elevation-sky-l.webp 1170w, ../../assets/elevation-sky.webp 1664w" sizes="100vw" alt="Vale House against a summer sky with towering clouds and palms in the foreground" width="1664" height="2200" fetchpriority="high">
+      </picture>
+      <header class="nav" data-enter><a href="#">Vale</a><a href="#notes">Enquire</a></header>
+      <h1 data-enter>A house of <i>open</i> sky</h1>
+      <div class="side l" data-enter><b>Vale House</b><p>Residences above the avenue, framed by the arch of their own entrance.</p><a class="btn btn--solid" href="#notes">Book a visit</a></div>
+      <div class="side r" data-enter><b>Homes</b><p>Three and four bedrooms</p><b>Enquiries</b><p>Open now</p></div>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

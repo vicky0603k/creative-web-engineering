@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H06 · The name as a window: scroll through the letters</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" href="../../assets/elevation-sunset-p.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" href="../../assets/elevation-sunset.webp" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --paper: #f1ebe2; --ink: #1d1815; --display: "Archivo", sans-serif; --img: url("../../assets/elevation-sunset.webp"); }
+  @media (max-aspect-ratio: 3/4) { :root { --img: url("../../assets/elevation-sunset-p.webp"); } }
+  .track { position: relative; height: 280vh; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; display: grid; place-items: center; background: var(--paper); }
+  .nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .82rem/1 var(--sans); }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* The word is filled with the render (background-clip: text). Scrolling scales it around a point inside the L's
+     stem until the image fills the screen; then the real <img> fades in so the final frame is sharp. */
+  h1 { margin: 0; font: 800 min(27vw, 62svh)/.8 var(--display); font-stretch: 125%; /* ~3.3em wide at 125 %: 27vw keeps the E on screen */ letter-spacing: -.03em; text-transform: uppercase; color: transparent; background: var(--img) 50% 45% / cover; -webkit-background-clip: text; background-clip: text; will-change: transform; }
+  .stage > picture { position: absolute; inset: 0; } /* in flow, <picture> (and its <source>) become grid rows and push the word to 2/3 height */
+  .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .cap { position: absolute; inset: auto var(--gutter) max(28px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; gap: 20px; z-index: 2; }
+  .cap p { max-width: 32ch; color: #5a5148; }
+  .hint { font: 600 .7rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #5a5148; }
+  .after { position: absolute; inset: auto var(--gutter) 12svh; z-index: 2; color: #fff; opacity: 0; }
+  .after h2 { font: 300 clamp(2rem, 1rem + 3vw, 4rem)/1 "Fraunces", serif; max-width: 16ch; }
+
+  @media (max-width: 767.98px) {
+    h1 { font-size: 35vw; font-stretch: 100%; background-size: 220% auto; background-position: 30% 40%; } /* cover showed a thin strip: the E fell on pale sky. shortcut: ~2.1x upscale at DPR 3, a 2200 px portrait crop would fix it */
+    .cap { flex-direction: column; align-items: stretch; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .full { display: none; } /* only shown at the end of the scroll zoom, which reduced motion skips */
+    .track { height: auto; }
+    .stage { position: relative; }
+    .after { display: none; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return;
+  gsap.registerPlugin(ScrollTrigger);
+  await hero.ready;
+  hero.disarm();
+  document.querySelector(".full").decode().catch(() => {}); // decoding it on first fade-in cost a 106 ms frame mid-scroll
+  const h1 = document.querySelector("h1");
+
+  // Entrance: the word rises and the render drifts into place inside it.
+  gsap.timeline({ defaults: { ease: "power3.out" } })
+    .from(h1, { yPercent: 18, opacity: 0, duration: 1.3 }, 0)
+    .from(h1, { backgroundPositionY: "70%", duration: 2.4, ease: "power2.out" }, 0) // y only: x comes from CSS per breakpoint
+    .from(".cap > *, .nav > *", { y: 12, opacity: 0, duration: 0.8, stagger: 0.06 }, 0.8);
+
+  // Zoom origin: a point inside the L's vertical stem, measured with a Range so it survives font and width changes.
+  const origin = () => {
+    // The DOM text is "Vale"; the capitals come from text-transform, so search case-insensitively.
+    const text = h1.firstChild, i = text.textContent.toLowerCase().indexOf("l");
+    const range = document.createRange(); range.setStart(text, i); range.setEnd(text, i + 1);
+    const r = range.getBoundingClientRect(), b = h1.getBoundingClientRect();
+    return `${r.left - b.left + r.width * 0.2}px ${r.top - b.top + r.height * 0.55}px`;
+  };
+  gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true } })
+    .set(h1, { transformOrigin: origin }, 0)
+    .to(".cap, .nav", { opacity: 0, duration: 0.15 }, 0)
+    .to(h1, { scale: 46, ease: "power3.in", duration: 0.8 }, 0)
+    .to(".full", { opacity: 1, duration: 0.12 }, 0.7)
+    .to(".after", { opacity: 1, duration: 0.15 }, 0.82);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="track" aria-label="Vale House">
+    <div class="stage">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-sunset-p.webp" width="1100" height="2200">
+        <img class="full" src="../../assets/elevation-sunset.webp" alt="Vale House at sunset above a curving avenue" width="2200" height="2200">
+      </picture>
+      <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+      <h1 data-enter>Vale</h1>
+      <div class="cap" data-enter>
+        <p>Residences above the avenue, seen through their own name.</p>
+        <span class="hint">Scroll</span>
+      </div>
+      <div class="after"><h2>Step inside the evening.</h2></div>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

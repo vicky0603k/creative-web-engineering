@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H22 · The hero becomes the first card of the next section</title>
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" imagesrcset="../../assets/elevation-day-ps.webp 828w, ../../assets/elevation-day-p.webp 1100w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" imagesrcset="../../assets/elevation-day-l.webp 1170w, ../../assets/elevation-day.webp 2000w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../shared/hero.css">
+<style>
+  :root { --paper: #f2efe8; --ink: #1b1c1e; --muted: #6c6a65; --display: "Inter Tight", sans-serif; }
+  .track { position: relative; height: 260vh; background: var(--paper); color: var(--ink); }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+  /* The next section is laid out in its final place from the start. The hero image is one absolutely placed
+     box that shrinks from full screen into the first card's slot; because the box itself resizes, object-fit
+     re-crops all the way and lands on exactly the card's own crop - no swap, no jump. */
+  .next { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; gap: 3svh; padding: 12svh var(--gutter) 6svh; }
+  .next h2 { font: 600 clamp(2rem, 1rem + 2.6vw, 3.8rem)/.95 var(--display); letter-spacing: -.04em; }
+  .cards { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; min-height: 0; }
+  .card { position: relative; margin: 0; display: grid; grid-template-rows: 1fr auto; gap: 10px; min-height: 0; }
+  .card .slot { border-radius: 6px; overflow: clip; background: #ddd7cc; min-height: 0; }
+  .card img { width: 100%; height: 100%; object-fit: cover; }
+  .card figcaption { font: 500 .9rem/1.3 var(--sans); color: var(--muted); }
+  .card figcaption b { display: block; color: var(--ink); font-weight: 600; }
+  .big { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; overflow: clip; }
+  .big img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .over { position: absolute; z-index: 3; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: max(18px, env(safe-area-inset-top)) var(--gutter) max(26px, env(safe-area-inset-bottom)); color: #fff; pointer-events: none; }
+  .over a { pointer-events: auto; }
+  .over::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(10 14 20 / .35), transparent 25%, transparent 55%, rgb(10 14 20 / .6)); }
+  .nav { display: flex; justify-content: space-between; align-items: center; font: 500 .82rem/1 var(--sans); }
+  .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  h1 { grid-row: 3; font: 600 clamp(3rem, 1rem + 6vw, 8.6rem)/.88 var(--display); letter-spacing: -.05em; max-width: 8ch; }
+  .hint { position: absolute; right: var(--gutter); bottom: max(30px, env(safe-area-inset-bottom)); font: 500 .74rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+  @media (max-width: 767.98px) {
+    .next { padding-top: 9svh; }
+    .cards { grid-template-columns: 1fr 1fr; grid-template-rows: 1.5fr 1fr; }
+    .first { grid-column: 1 / -1; }
+    h1 { font-size: 15vw; }
+    .hint { display: none; }
+  }
+  /* Reduced motion: a normal hero, then the cards as a normal section below it. */
+  @media (prefers-reduced-motion: reduce) {
+    .track { height: auto; }
+    .stage { position: relative; height: auto; display: flex; flex-direction: column; }
+    .big { position: relative; height: 100svh; }
+    .over { height: 100svh; }
+    .next { position: relative; order: 2; min-height: 100svh; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hero-armed");</script>
+<script src="../../vendor/gsap.min.js" defer></script>
+<script src="../../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../shared/hero.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", async () => {
+  if (hero.reduced) return;
+  gsap.registerPlugin(ScrollTrigger);
+  await hero.ready;
+  hero.disarm();
+  gsap.timeline({ defaults: { ease: "expo.out" } })
+    .from(".big img", { scale: 1.15, duration: 2.2 }, 0)
+    .from("h1", { yPercent: 30, opacity: 0, duration: 1.2 }, 0.3)
+    .from(".nav > *, .hint", { opacity: 0, duration: 0.8, stagger: 0.07 }, 0.8);
+
+  // Target: the first card's image slot, measured relative to the stage. Function values + invalidateOnRefresh
+  // re-measure on resize, so the landing spot follows the layout.
+  const stage = document.querySelector(".stage"), slot = document.querySelector(".first .slot");
+  const rect = () => { const s = stage.getBoundingClientRect(), r = slot.getBoundingClientRect(); return { left: r.left - s.left, top: r.top - s.top, width: r.width, height: r.height }; };
+  gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.5, invalidateOnRefresh: true } })
+    .to(".over", { opacity: 0, duration: 0.25, ease: "none" }, 0)
+    .to(".big", { left: () => rect().left, top: () => rect().top, width: () => rect().width, height: () => rect().height, borderRadius: 6, duration: 0.7, ease: "power2.inOut" }, 0.05)
+    .from(".next h2", { y: 30, opacity: 0, duration: 0.3 }, 0.45)
+    .from(".card:not(.first)", { y: 60, opacity: 0, duration: 0.35, stagger: 0.08 }, 0.5)
+    .from(".first figcaption", { opacity: 0, duration: 0.2 }, 0.7);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="track" aria-label="Vale House">
+    <div class="stage">
+      <div class="next">
+        <h2>Inside Vale House</h2>
+        <div class="cards">
+          <figure class="card first"><div class="slot"></div><figcaption><b>The house</b>Two towers of terraces</figcaption></figure>
+          <figure class="card"><div class="slot"><img src="../../assets/amenity-lounge-l.webp" srcset="../../assets/amenity-lounge-s.webp 828w, ../../assets/amenity-lounge-l.webp 1170w" sizes="(max-width: 767.98px) 50vw, 28vw" alt="The residents' lounge with a curved sofa and timber screens" width="1170" height="558" loading="lazy"></div><figcaption><b>The lounge</b>Timber screens, a library wall</figcaption></figure>
+          <figure class="card"><div class="slot"><img src="../../assets/gift-city-s.webp" srcset="../../assets/gift-city-s.webp 828w, ../../assets/gift-city-l.webp 1170w" sizes="(max-width: 767.98px) 50vw, 28vw" alt="The business district at night, seen from the air" width="828" height="560" loading="lazy"></div><figcaption><b>The city</b>The district at night</figcaption></figure>
+        </div>
+      </div>
+      <div class="big">
+        <picture>
+          <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-day-ps.webp 828w, ../../assets/elevation-day-p.webp 1100w" sizes="100vw" width="828" height="1656">
+          <img src="../../assets/elevation-day-l.webp" srcset="../../assets/elevation-day-l.webp 1170w, ../../assets/elevation-day.webp 2000w" sizes="100vw" alt="Vale House by day: two slim towers of stacked terraces above a tree-lined avenue" width="1170" height="1288" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="over">
+        <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+        <h1 data-enter>Two towers, one avenue</h1>
+        <span class="hint" data-enter>Scroll</span>
+      </div>
+    </div>
+  </section>
+  <section class="notes" id="notes"></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>25 · Columns that scroll in opposite directions</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* A gallery whose columns travel against each other while the page scrolls. Native scroll moves the
+     section; GSAP adds a counter-offset per column (yPercent, transform only). The grid is a normal grid,
+     so without JS it is simply a gallery. */
+  .gallery { padding: 6vh var(--gutter) 30vh; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); overflow: clip; }
+  .col { display: grid; gap: clamp(12px, 2vw, 28px); align-content: start; will-change: transform; }
+  .col:nth-child(2) { margin-top: 18vh; }  /* start staggered so the motion reads at once */
+  figure { margin: 0; }
+  figure img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; height: auto; }
+  figcaption { font: 500 .72rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: 10px; }
+  @media (max-width: 767.98px) {
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col:nth-child(3) { display: none; }   /* two columns on phones: a third would be 100 px wide */
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  if (lab.reduced) return;
+  gsap.matchMedia().add({ phone: "(max-width: 767.98px)", wide: "(min-width: 768px)" }, ({ conditions: { phone } }) => {
+    const amp = phone ? 8 : 18; // % of the column's own height
+    gsap.utils.toArray(".col").forEach((col, i) => {
+      const dir = i % 2 ? -1 : 1; // middle column against the outer two
+      gsap.fromTo(col, { yPercent: -amp * dir }, { yPercent: amp * dir, ease: "none",
+        scrollTrigger: { trigger: ".gallery", start: "top bottom", end: "bottom top", scrub: 0.4 } });
+    });
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">25 · Parallax · opposite columns</span>
+    <h1>Nine renders, three columns, two directions.</h1>
+    <p>The middle column rises while the outer columns sink. Scroll back and they trade places again. On phones: two columns and half the travel.</p>
+  </section>
+  <section class="gallery" aria-label="Renders">
+    <div class="col">
+      <figure><img decoding="async" loading="lazy" src="../assets/elevation-day-s.webp" width="828" height="911" alt="A tower by day"><figcaption>Day</figcaption></figure>
+      <figure><img decoding="async" loading="lazy" src="../assets/amenity-lounge-s.webp" width="828" height="394" alt="A residents' lounge with a curved sofa"><figcaption>Lounge</figcaption></figure>
+      <figure><img decoding="async" loading="lazy" src="../assets/sunset-terraces.webp" width="800" height="1430" alt="Stacked terraces with planting at sunset"><figcaption>Terraces</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure><img decoding="async" loading="lazy" src="../assets/elevation-dusk-s.webp" width="828" height="773" alt="Towers at dusk"><figcaption>Dusk</figcaption></figure>
+      <figure><img decoding="async" loading="lazy" src="../assets/gift-city-s.webp" width="828" height="560" alt="A business district at night from the air"><figcaption>District</figcaption></figure>
+      <figure><img decoding="async" loading="lazy" src="../assets/elevation-golden-s.webp" width="828" height="938" alt="A bronze tower in golden light"><figcaption>Golden hour</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure><img decoding="async" loading="lazy" src="../assets/elevation-sky-s.webp" width="828" height="1094" alt="A tower against a summer sky"><figcaption>Sky</figcaption></figure>
+      <figure><img decoding="async" loading="lazy" src="../assets/sunset-avenue.webp" width="935" height="1670" alt="An avenue at sunset with car light trails"><figcaption>Avenue</figcaption></figure>
+      <figure><img decoding="async" loading="lazy" src="../assets/elevation-sunset-s.webp" width="828" height="828" alt="A tower at sunset"><figcaption>Sunset</figcaption></figure>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>Each image is a different project render: a gallery, not one building from nine angles. Transform only, three ScrollTriggers. Keep the travel small: past ~20 % the columns drift away from their captions' reading order.</p>
+  </section>
+</main>
+</body>
+</html>
