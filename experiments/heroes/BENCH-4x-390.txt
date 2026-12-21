@@ -22,3 +22,30 @@ p50   p95    max    >50ms  LoAF(max)    LCP    url
 16.7  66.6   117    5      3(151)       2428   http://localhost:5195/heroes/h20-enquiry-hero/
 16.7  83.3   317    6      7(930)       3772   http://localhost:5195/heroes/h21-story-bar/
 16.7  33.4   67     1      4(74)        2584   http://localhost:5195/heroes/h22-hero-to-card/
+
+## 2026-12-21 clean re-run (nothing else running) — supersedes the table above
+CPU 4x · 390px · median of 3 runs · frame ms (60 fps = 16.7)
+p50   p95    max    >50ms  LoAF(max)    LCP    url
+16.7  16.8   17     0      0(0)         760    http://localhost:5195/heroes/h01-curtain/
+16.7  16.7   17     0      0(0)         1388   http://localhost:5195/heroes/h02-grade-in/
+16.7  16.7   17     0      0(0)         452    http://localhost:5195/heroes/h03-video-iris/
+16.7  16.8   17     0      0(0)         380    http://localhost:5195/heroes/h04-film-scrub/
+16.7  16.7   17     0      0(0)         1192   http://localhost:5195/heroes/h05-variable-type/
+16.7  16.7   17     0      0(0)         820    http://localhost:5195/heroes/h06-text-window/
+16.7  16.7   17     0      0(0)         408    http://localhost:5195/heroes/h07-woven-marquee/
+16.7  16.8   17     0      0(0)         528    http://localhost:5195/heroes/h08-arch-window/
+16.7  16.8   17     0      0(0)         452    http://localhost:5195/heroes/h09-diagonal-split/
+16.7  16.8   17     0      0(0)         1520   http://localhost:5195/heroes/h10-editorial-split/
+16.7  16.8   17     0      0(0)         564    http://localhost:5195/heroes/h11-name-behind/
+16.7  16.7   17     0      0(0)         844    http://localhost:5195/heroes/h12-floating-set/
+16.7  16.7   17     0      0(0)         888    http://localhost:5195/heroes/h13-facade-loupe/
+16.7  16.7   17     0      0(0)         752    http://localhost:5195/heroes/h14-index-stage/
+16.7  16.7   17     0      0(0)         980    http://localhost:5195/heroes/h15-look-out-gl/
+16.7  50.0   50     1      0(0)         1332   http://localhost:5195/heroes/h16-floor-picker-3d/
+16.7  16.7   17     0      0(0)         772    http://localhost:5195/heroes/h17-view-transition/
+16.7  16.8   17     0      0(0)         360    http://localhost:5195/heroes/h18-quiet-luxury/
+16.7  16.7   17     0      0(0)         460    http://localhost:5195/heroes/h19-arrival-intro/
+16.7  16.7   17     0      0(0)         620    http://localhost:5195/heroes/h20-enquiry-hero/
+16.7  16.7   17     0      0(0)         500    http://localhost:5195/heroes/h21-story-bar/
+16.7  16.8   17     0      0(0)         528    http://localhost:5195/heroes/h22-hero-to-card/
+After fixes: h16 p95 16.7 (0 >50 ms), h06 p95 16.7.

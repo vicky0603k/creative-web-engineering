@@ -87,8 +87,11 @@ render as another; reject generic stock amenity images.
 ## Limits
 
 - Costs in `catalog.json` are unthrottled local lab numbers, not field data or real phones.
-- 4x CPU at DPR 3: only h06, h14, h17 hold 60 fps; 12 heroes drop to p95 67-267 ms, most likely full-screen
-  image scaling during the entrance (inferred, not traced). Bench a hero this way before shipping it to phones.
+- 4x CPU at DPR 3 (clean re-run): all 22 hold p95 16.7-16.8 ms. An earlier run that showed 12 heroes at 67-267 ms
+  did not reproduce (machine load, inferred): bench with nothing else running, and re-run before trusting a bad number.
+- A WebGL hero must not draw every frame on phones: h16's idle turn cost p95 50 ms at 4x; draw on change only.
+- `background-clip: text` repaints its whole image: a 2200 px fill cost a 101-157 ms frame at 1440 (h06); 1600 px is enough.
+- A faded fallback layer over a canvas still takes the taps: give it `pointer-events: none` (h16).
 - h13's loupe needs 4K sources to stay sharp at 2x. h16 ships three.js (195 KB gz) after the entrance.
 - View Transitions (h17) need both pages same-origin and a supporting browser; otherwise a plain navigation.
 

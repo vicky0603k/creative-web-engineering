@@ -39,4 +39,4 @@ All numbers come from local Chromium runs (Playwright). There were no real devic
 - Sweep: 1 px overflow at 375x667 on every lab page, including labs from before this mission. It didn't reproduce in isolation.
 - Not done: real phones, Safari and Firefox, screen-reader passes, INP and memory measurements, a JS-disabled run.
 - Effects not built: fade through a colour, horizontal construction timeline, full-page snap (avoided on purpose).
-- Leftovers from earlier missions: `references/neo-towers-analysis.md` (Mission 03); 12 heroes Conditional for phones and h06 on Hold (Mission 04).
+- Leftovers from earlier missions: `references/neo-towers-analysis.md` (Mission 03); 12 heroes Conditional for phones and h06 on Hold (Mission 04). **Resolved later the same day:** the 12-hero result did not reproduce on a clean re-bench; h06 and h16 were traced and fixed (`experiments/heroes/REVIEW.md`).

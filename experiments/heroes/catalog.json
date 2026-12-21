@@ -1,446 +1,446 @@
 [
-  {
-    "slug": "h01-curtain",
-    "cat": "A",
-    "catName": "Cinematic image",
-    "title": "Cinematic curtain opening",
-    "technique": "Two dark panels part from the centre while the render settles from 1.25x; the wordmark rises out of a line mask; facts, CTA and nav follow in that order.",
-    "stack": "GSAP timeline + SplitText (lines, mask)",
-    "timeline": [
-      "0.00 s curtains part (1.3 s, expo.inOut) + image scale 1.25 → 1 (2.6 s, power2.out)",
-      "0.60 s bottom shade fades in",
-      "0.75 s wordmark lines rise from their mask (1.1 s, power4.out, 0.09 s stagger)",
-      "1.25 s facts fade up",
-      "1.45 s brochure CTA",
-      "1.55 s nav: mark, links, Book a visit",
-      "≈ 2.6 s settled"
-    ],
-    "desktop": "Full-bleed dusk render; one-line Bodoni wordmark crossing the bottom-left; tracked facts and CTA right-aligned against it.",
-    "phone": "Same image re-centred (object-position 52 %); wordmark breaks to two lines at 24vw; one fact; full-width CTA above the safe area; nav links hidden.",
-    "reduced": "No curtain, no movement: the settled frame from the first paint.",
-    "useWhen": "A single strong render or photograph and a short, confident project name.",
-    "perf": "Local lab, unthrottled Chromium: LCP 308 ms at 390 px, 580 ms at 1440 px; CLS 0; no console errors."
-  },
-  {
-    "slug": "h02-grade-in",
-    "cat": "A",
-    "catName": "Cinematic image",
-    "title": "Grade-in: grey to colour, words flanking the tower",
-    "technique": "The render arrives desaturated, blurred and dark, and grades into colour while it settles; the two words track in from wide letter-spacing and blur, flanking the tower so the building reads as the third word. A 28 s Ken Burns drift follows.",
-    "stack": "CSS only (keyframes + filter + letter-spacing). No JavaScript.",
-    "timeline": [
-      "0.0 s image: grayscale(1) blur(14px) brightness(.7) scale 1.1 → none (2.4 s)",
-      "0.9 s \"Quiet\" tracks in (.35em → -.03em, blur 10 → 0, 1.6 s)",
-      "1.05 s \"light\" tracks in",
-      "1.7 s caption + CTA rise",
-      "2.0 s nav",
-      "2.4 s → 30 s slow drift (scale 1.06, alternate)"
-    ],
-    "desktop": "Full-bleed render cropped to the upper tower; italic words left and right of the tower at mid-height; side shading for legibility over the pale sky.",
-    "phone": "Portrait crop (-p file, 1.02x); the words move above the crown and below the podium; full-width CTA.",
-    "reduced": "All animations removed: the graded image and words from the first paint.",
-    "useWhen": "A render with strong colour and a slim tower; when the page must work with JavaScript off.",
-    "perf": "Local lab, unthrottled Chromium: LCP 1444 ms at 390 px, 1532 ms at 1440 px; CLS 0.002 / 0.007; no console errors. LCP waits for the CSS grade-in: the cost of a JS-free entrance."
-  },
-  {
-    "slug": "h03-video-iris",
-    "cat": "B",
-    "catName": "Video",
-    "title": "Film in a cinematic band, opened by an iris",
-    "technique": "An editorial layout around a 1.72:1 film band (920x534, cropped from a 1280x534 source to remove a burned-in script logo; full-bleed would upscale it ~1.6x). The poster <img> is the LCP; an iris (clip-path circle) opens it and the video fades in once it plays. Pause control; Save-Data and reduced motion get the poster only.",
-    "stack": "GSAP timeline + <video> (muted, playsinline, loop, preload none)",
-    "timeline": [
-      "0.0 s iris circle(14%) → circle(72%) (1.5 s expo.inOut) + poster scale 1.2 → 1",
-      "0.5 s headline rises",
-      "0.9 s video starts loading; fades in on \"playing\"",
-      "1.1 s facts",
-      "1.3 s CTA",
-      "1.4 s nav"
-    ],
-    "desktop": "Headline top-left, film band at its native 1.72:1, facts and CTA beneath.",
-    "phone": "Separate 720x900 portrait encode and a matching poster made from its first frame; band 4:5; facts in a row; full-width CTA.",
-    "reduced": "Poster only; no iris, no autoplay.",
-    "useWhen": "There is real footage. Design the frame around the file, never stretch the file to the frame.",
-    "perf": "Local lab, unthrottled Chromium: LCP 120 ms at 390 px, 1032 ms at 1440 px; CLS 0; no console errors. Iris starts at circle(14%): starting at 0 made LCP 2460 ms."
-  },
-  {
-    "slug": "h04-film-scrub",
-    "cat": "B",
-    "catName": "Video",
-    "title": "Scroll-scrubbed film that grows to full width",
-    "technique": "The film sits in its native 1.72:1 band; scrolling scrubs currentTime through an all-intra encode while the band scales to the full width and three chapter captions hand over at thirds. A progress bar shows where you are.",
-    "stack": "GSAP + ScrollTrigger (scrub) + <video> currentTime; all-intra encode (-g 1) so every seek is a keyframe",
-    "timeline": [
-      "0.0 s band opens from a centre line (clip-path inset 50 % → 0, 1.3 s expo.inOut)",
-      "0.5 s title rises",
-      "0.9 s nav and footer",
-      "Scroll: video time 0 → end, band scale → full width, title lifts away",
-      "Scroll 1/3 and 2/3: chapter captions cross-fade; progress bar fills"
-    ],
-    "desktop": "Title in flow above the band, captions beneath, 320vh scroll track.",
-    "phone": "Separate 720x900 portrait encode with the burned-in logo cropped out; iOS gets a play-then-pause unlock before the first seek.",
-    "reduced": "Poster only, no track. Save-Data also keeps the poster.",
-    "useWhen": "Footage that reads as a walk-through (facade, approach); the user controls the pace.",
-    "perf": "Local lab, unthrottled Chromium: LCP 100 ms at 390 px, 584 ms at 1440 px; CLS 0; no console errors. The scrub file is 2.6 MB: all-intra costs size."
-  },
-  {
-    "slug": "h05-variable-type",
-    "cat": "C",
-    "catName": "Typography",
-    "title": "Variable-width wordmark",
-    "technique": "Archivo variable (wdth 62-125, wght 100-900): the lines expand from condensed and light; characters rise; an image pill opens before the word. Desktop: pointer x trades width between the two lines. Phones: the lines compress as the hero scrolls away (CSS view timeline).",
-    "stack": "GSAP + SplitText (chars) + registered custom properties (@property --wd, --wg); CSS view() on phones",
-    "timeline": [
-      "0.0 s lines wdth 62 % → 100 %, wght 200 → 620 (1.6 s expo.out, 0.12 s stagger)",
-      "0.0 s chars rise (1 s, 0.04 s stagger)",
-      "0.6 s phone image card clip-reveal",
-      "0.7 s pill opens (clip-path inset) + image scale 1.4 → 1",
-      "1.1 s caption, CTA, nav"
-    ],
-    "desktop": "Two left-aligned lines, image pill before the first word; pointer-driven width.",
-    "phone": "Recomposed: name at the top, the pill replaced by a tall image card that fills the middle band, CTA at the bottom; width tied to scroll instead of hover.",
-    "reduced": "Static at wdth 100 %.",
-    "useWhen": "A brand whose name is the idea, and a variable font with a real width axis.",
-    "perf": "Local lab, unthrottled Chromium (2 runs): LCP 1800-1912 ms at 390 px, 388-684 ms at 1440 px; CLS up to 0.007; no console errors. Phone LCP is the caption, which enters at 1.1 s: the slowest phone LCP after the intro hero. Width animates per line, never per character: left-aligned lines keep their start positions, so the reflow does not count as layout shift."
-  },
-  {
-    "slug": "h06-text-window",
-    "cat": "D",
-    "catName": "Image masking",
-    "title": "The name as a window",
-    "technique": "The word is filled with the render (background-clip: text). Scrolling scales it around a point inside the L stem (measured with a Range) until the image fills the screen, then the real <img> fades in so the final frame is sharp.",
-    "stack": "GSAP + ScrollTrigger (scrub), CSS sticky stage, background-clip: text",
-    "timeline": [
-      "Entrance 0.0 s: word rises (1.3 s); the render drifts inside the letters (background-position, 2.4 s)",
-      "0.8 s caption + nav",
-      "Scroll 0 → 80 %: scale 1 → 46 around the L stem",
-      "70 %: full image fades in",
-      "82 %: closing line"
-    ],
-    "desktop": "Huge expanded Archivo on paper; caption and scroll hint at the bottom.",
-    "phone": "Width axis at 100 % so the word fits; portrait image inside the letters.",
-    "reduced": "No sticky track and no zoom: the filled word as a static hero.",
-    "useWhen": "A short name with heavy letters; the image must read through thick strokes.",
-    "perf": "Local lab, unthrottled Chromium: LCP 380 ms at 390 px, 1000 ms at 1440 px; CLS 0; no console errors. Fails the motion-audit long-frame budget at 1440 (144 ms, 3 of 3 runs) during the 46x zoom of the clipped word; my own matched trace saw 0-68 ms, so it is rendering cost that varies by run. Pre-decoding the full image removed a separate 87-106 ms frame. Phone fill: ~2.1x upscale at DPR 3."
-  },
-  {
-    "slug": "h07-woven-marquee",
-    "cat": "C",
-    "catName": "Typography",
-    "title": "Name woven over and under an arch",
-    "technique": "Two marquee rows of the name run in opposite directions; the filled row passes in front of the arched image and the outlined row behind it, so the type weaves through the picture. Scroll speed pushes the loops faster and skews them; they settle back.",
-    "stack": "GSAP loops (xPercent -50, repeat -1) + quickTo skew + delayedCall settle; loops pause off screen",
-    "timeline": [
-      "0.0 s arch slot opens from below (clip-path, 1.5 s expo.inOut) + image scale 1.35 → 1",
-      "0.5 s filled row drops in",
-      "0.6 s outlined row rises in",
-      "1.1 s nav and footer",
-      "Always: 28 s loops; scroll velocity → timeScale and skew, then a 1.2 s settle"
-    ],
-    "desktop": "Arch centred; rows at about 1/3 and 2/3 of its height.",
-    "phone": "Same composition, smaller type; grid column minmax(0, 1fr) so the nowrap rows cannot widen the page.",
-    "reduced": "Rows static; no loops, no skew.",
-    "useWhen": "A short name and an image with a strong silhouette; playful rather than solemn brands.",
-    "perf": "Local lab, unthrottled Chromium: LCP 120 ms at 390 px, 600 ms at 1440 px; CLS 0; no console errors."
-  },
-  {
-    "slug": "h08-arch-window",
-    "cat": "D",
-    "catName": "Image masking",
-    "title": "Arch window that opens to full bleed",
-    "technique": "The render is full-bleed but clipped to an arch (inset() with a round top: no SVG). It rises from below the fold on load; scrolling opens the same clip-path to zero, so the arch becomes the full screen.",
-    "stack": "GSAP + ScrollTrigger + SplitText; clip-path inset(... round ...); arch geometry set before first paint",
-    "timeline": [
-      "0.0 s arch rises from below the fold (1.6 s expo.out) + image scale 1.25 → 1",
-      "0.35 s title words rise from line masks",
-      "1.0 s side columns",
-      "1.2 s nav",
-      "Scroll: arch → full bleed; title lifts and fades"
-    ],
-    "desktop": "Centred title above a slim arch; description + CTA left, facts right.",
-    "phone": "Arch 62 % wide; title in two lines; CTA only (in v1 the label sat over the dark trees in the arch and could not be read).",
-    "reduced": "The arch, static; no sticky track.",
-    "useWhen": "Architecture with arches or a calm, classical brand; paper-toned palettes.",
-    "perf": "Local lab, unthrottled Chromium: LCP 128 ms at 390 px, 320 ms at 1440 px; CLS 0; no console errors."
-  },
-  {
-    "slug": "h09-diagonal-split",
-    "cat": "E",
-    "catName": "Split-screen",
-    "title": "Diagonal split: the house and its city",
-    "technique": "The house and a night aerial of the business district share the screen across a slanted edge. The edge is one custom property (--s) inside a clip-path polygon: the entrance sweeps it in and the pointer leans it left or right.",
-    "stack": "GSAP tweening a CSS custom property; clip-path polygon with calc()",
-    "timeline": [
-      "0.0 s house image scale 1.2 → 1 (2.4 s)",
-      "0.1 s edge sweeps --s 1.1 → 0.56 (1.6 s expo.inOut)",
-      "0.2 s city image scale 1.3 → 1",
-      "0.6 s title words rise",
-      "1.0 s tag, nav, CTA",
-      "Pointer: --s follows x between 0.68 and 0.42"
-    ],
-    "desktop": "House left, city right, the title across the seam.",
-    "phone": "City becomes a lower band with a slanted top; no pointer.",
-    "reduced": "Static split at 0.56.",
-    "useWhen": "Two images that genuinely belong together (place and context), not two random shots.",
-    "perf": "Local lab, unthrottled Chromium: LCP 152 ms at 390 px, 692 ms at 1440 px; CLS 0; no console errors."
-  },
-  {
-    "slug": "h10-editorial-split",
-    "cat": "E",
-    "catName": "Split-screen",
-    "title": "Editorial split with an overhanging inset",
-    "technique": "Magazine grid: text column left, a tall clipped render right, and a small interior inset hanging into the gutter. Lines rise from masks; the main image reveals with a counter-move so the picture appears to stay still while the window opens.",
-    "stack": "GSAP + SplitText (lines, masked); clip-path inset reveals",
-    "timeline": [
-      "0.0 s main image reveals upward (1.5 s) while the image moves against it",
-      "0.55 s title lines rise (0.09 s stagger)",
-      "0.95 s number, copy, facts, CTA",
-      "1.05 s inset wipes in from the left",
-      "1.2 s nav"
-    ],
-    "desktop": "5fr / 7fr grid, the inset overlapping the gutter.",
-    "phone": "Image first, then the text; inset smaller.",
-    "reduced": "Static layout.",
-    "useWhen": "Text-led brands with good copy; when the page should feel like print.",
-    "perf": "Local lab, unthrottled Chromium: LCP 1068 ms at 390 px, 1996 ms at 1440 px; CLS 0; no console errors. LCP is the main render behind its reveal: the slowest of the image-led heroes here."
-  },
-  {
-    "slug": "h11-name-behind",
-    "cat": "F",
-    "catName": "Parallax",
-    "title": "The name behind the tower",
-    "technique": "One SVG holds the render, then the word, then the same render again clipped to the tower's outline, so the tower stands in front of its own name. The SVG viewBox is the image's pixel size, so the cut-out stays aligned at every width. Scroll and pointer move only the word.",
-    "stack": "Inline SVG (image + text + clipPath objectBoundingBox polygon) + GSAP ScrollTrigger + quickTo",
-    "timeline": [
-      "0.0 s whole stage settles from scale 1.08 (2.4 s)",
-      "0.3 s word rises 520 units from behind the podium (1.8 s)",
-      "1.1 s nav and footer",
-      "Scroll: word drifts down 420 units",
-      "Pointer: word shifts ±60 units"
-    ],
-    "desktop": "Sky around the tower lets the word pass behind it.",
-    "phone": "Portrait crops leave no sky beside the tower, so the cut-out is switched off and the word sits in front. The effect does not survive tall-tower phone crops.",
-    "reduced": "Static layering.",
-    "useWhen": "A render with clear sky around the building and an outline you can trace once.",
-    "perf": "Local lab, unthrottled Chromium: LCP 416 ms at 390 px, 636 ms at 1440 px; CLS 0; no console errors. Phone shows the word in front: the cut-out needs sky beside the tower."
-  },
-  {
-    "slug": "h12-floating-set",
-    "cat": "F",
-    "catName": "Parallax",
-    "title": "Floating set of three frames",
-    "technique": "Three frames (interior, house, city) at different depths: each enters, scrolls and follows the pointer by its own depth factor, so the set reads as layered space without WebGL.",
-    "stack": "GSAP + ScrollTrigger (scrub per frame) + quickTo pointer drift on the inner image",
-    "timeline": [
-      "0.0 s frames rise by depth with a small rotation (1.8 s, 0.14 s stagger); images scale 1.3 → 1.08 headroom",
-      "0.5 s title lines rise",
-      "1.0 s side copy and nav",
-      "Scroll: each frame yPercent -60 × depth",
-      "Pointer: inner images drift by depth"
-    ],
-    "desktop": "House centre, lounge left-low, city right-high.",
-    "phone": "Lounge brought in front of the house (z-index) and lower; pointer off.",
-    "reduced": "Static set.",
-    "useWhen": "A small set of strong images; when one image alone does not tell the story.",
-    "perf": "Local lab, unthrottled Chromium: LCP 608 ms at 390 px, 572 ms at 1440 px; CLS 0; no console errors."
-  },
-  {
-    "slug": "h13-facade-loupe",
-    "cat": "G",
-    "catName": "Interactive mouse",
-    "title": "Facade loupe",
-    "technique": "A round loupe shows the render at 2x where the pointer is. It is a real button: it follows the mouse, is dragged on touch, and moves with the arrow keys (Shift for bigger steps). The magnified image is the same currentSrc positioned with cover maths.",
-    "stack": "GSAP ticker paint + pointer, touch and key handlers; no canvas",
-    "timeline": [
-      "0.0 s render settles from scale 1.12 and blur 10 px (2 s)",
-      "0.4 s title rises",
-      "0.9 s loupe pops in (back.out)",
-      "1.0 s copy, CTA, nav",
-      "Interaction: loupe follows pointer / drag / arrow keys"
-    ],
-    "desktop": "Day render full-bleed, loupe over the facade.",
-    "phone": "Drag the loupe; it starts over the facade.",
-    "reduced": "Loupe present but moves without easing.",
-    "useWhen": "Material detail is the selling point and the source is large enough.",
-    "perf": "Local lab, unthrottled Chromium: LCP 896 ms at 390 px, 868 ms at 1440 px; CLS 0; no console errors. At 2x the loupe magnifies past the 2000 px render's native resolution; a sharp loupe needs 4K sources."
-  },
-  {
-    "slug": "h14-index-stage",
-    "cat": "G",
-    "catName": "Interactive mouse",
-    "title": "Index that drives the stage",
-    "technique": "A three-line index (house, lounge, city). Hovering or focusing a line wipes its image onto the stage from below; the CTA is a magnetic disc.",
-    "stack": "GSAP clip-path wipes with z-index stacking; magnetic CTA from the motion lab",
-    "timeline": [
-      "0.0 s stage opens from a partial wipe (inset 62 % → 0, 1.4 s); first image scale 1.3 → 1",
-      "0.4 s index lines rise",
-      "0.8 s numbers, labels, title, nav",
-      "Hover/focus: chosen image wipes up (0.9 s expo.out)"
-    ],
-    "desktop": "Index left, stage right, disc CTA bottom-right.",
-    "phone": "Thumbnails inline with the index; tap to switch.",
-    "reduced": "Images switch instantly.",
-    "useWhen": "Two to five chapters that deserve equal weight.",
-    "perf": "Local lab, unthrottled Chromium: LCP 300 ms at 390 px, 452 ms at 1440 px; CLS 0; no console errors. Phone LCP was 2124 ms while the stage started fully clipped. Lounge upscales at DPR 2. motion-audit long frame (116-156 ms) in 2 of 4 runs: intermittent."
-  },
-  {
-    "slug": "h15-look-out-gl",
-    "cat": "H",
-    "catName": "WebGL/3D",
-    "title": "Look out: house to city with a displacement shader",
-    "technique": "A toggle swaps the house for the city. With WebGL a noise-displacement shader melts one into the other; without it the same two <img> elements cross-fade in CSS. GL starts only on the first click, so the entrance never waits for it.",
-    "stack": "Raw WebGL1 (one fragment shader, cover() UV maths) + GSAP; CSS fallback",
-    "timeline": [
-      "0.0 s house scale 1.12 → 1 (2.4 s)",
-      "0.4 s title rises",
-      "0.9 s CTAs and nav",
-      "Click: GL initialises, then progress 0 → 1 (1.6 s power2.inOut)"
-    ],
-    "desktop": "Full-bleed house; toggle beside the CTA.",
-    "phone": "Same; DPR capped.",
-    "reduced": "CSS cross-fade, no shader.",
-    "useWhen": "A real reason to move between two views; not as decoration.",
-    "perf": "Local lab, unthrottled Chromium: LCP 1672 ms at 390 px, 896 ms at 1440 px; CLS 0; no console errors. Phone LCP is the title, which enters at 0.4 s. City image 1.34x upscaled on phones when shown. Canvas must be sized after it is displayed."
-  },
-  {
-    "slug": "h16-floor-picker-3d",
-    "cat": "H",
-    "catName": "WebGL/3D",
-    "title": "3D floor picker",
-    "technique": "A native range input picks the level; a three.js instanced tower lifts the chosen slab and a CSS bar stack mirrors it. The input is the source of truth, so the picker works without WebGL, by keyboard and by screen reader.",
-    "stack": "three.js 0.188 (InstancedMesh, Raycaster), loaded by dynamic import only when WebGL2 is available; GSAP",
-    "timeline": [
-      "0.0 s CSS level bars grow (0.025 s stagger)",
-      "0.2 s title, copy, picker, CTA, nav",
-      "When three.js loads: tower renders; slow rotation while visible",
-      "Select: slab lifts 1.6 units (0.6 s expo.out)"
-    ],
-    "desktop": "Copy and range left, tower right.",
-    "phone": "Tower above the picker; DPR ≤ 1.5.",
-    "reduced": "No 3D import; bars only.",
-    "useWhen": "Choosing a level is the task; the 3D helps orientation. Not as decoration.",
-    "perf": "Local lab, unthrottled Chromium: LCP 560 ms at 390 px, 792 ms at 1440 px; CLS 0; no console errors. three.js is 195 KB gzipped, loaded after the entrance."
-  },
-  {
-    "slug": "h17-view-transition",
-    "cat": "L",
-    "catName": "Scroll-transition",
-    "title": "Hero that carries into the next page",
-    "technique": "Cross-document View Transition: the hero image and title share view-transition-name with the header of the residences page, so following the link morphs them into place. Both pages opt in with @view-transition; without support it is a normal navigation.",
-    "stack": "CSS @view-transition + view-transition-name; GSAP entrance only",
-    "timeline": [
-      "0.0 s image scale 1.12 → 1 (2.2 s)",
-      "0.3 s title rises",
-      "0.8 s CTA and nav",
-      "Navigate: image group 0.7 s, title 0.6 s, page 0.35 s",
-      "Back navigation skips the entrance"
-    ],
-    "desktop": "Full-bleed sky render; title bottom-left, CTA bottom-right.",
-    "phone": "Title and full-width CTA stacked.",
-    "reduced": "Transition animations removed; pages swap.",
-    "useWhen": "Multi-page sites where the hero leads into a detail page.",
-    "perf": "Local lab, unthrottled Chromium: LCP 616 ms at 390 px, 932 ms at 1440 px; CLS 0; no console errors. Mid-morph the white and ink titles cross-fade and ghost for a moment.",
-    "files": [
-      "index.html",
-      "vt.css",
-      "detail.html"
-    ]
-  },
-  {
-    "slug": "h18-quiet-luxury",
-    "cat": "I",
-    "catName": "Minimal luxury",
-    "title": "Quiet luxury",
-    "technique": "Ivory page, a small tall render, a hairline drawn across, the letterspaced mark settling, a Bodoni italic line and a text-link CTA. Restraint: the slowest, smallest motion in the set.",
-    "stack": "GSAP (three tweens) + one CSS keyframe on the image",
-    "timeline": [
-      "0.0 s hairline draws (scaleX, 1.8 s)",
-      "0.0 s image settles from scale 1.06, opacity .6 (CSS)",
-      "0.9 s mark tracks in from 1.2 em letter-spacing",
-      "1.4 s nav, title, meta, CTA fade (1.6 s each)"
-    ],
-    "desktop": "Image centred, text around it with lots of space.",
-    "phone": "Image 62vw wide, text below.",
-    "reduced": "Static.",
-    "useWhen": "Few homes, a high price and a brand that should whisper.",
-    "perf": "Local lab, unthrottled Chromium: LCP 108 ms at 390 px, 664 ms at 1440 px; CLS 0; no console errors."
-  },
-  {
-    "slug": "h19-arrival-intro",
-    "cat": "J",
-    "catName": "Real-estate",
-    "title": "Arrival intro, once per visit",
-    "technique": "A short monogram draw (SVG stroke) on an ink panel that lifts to reveal the hero. It plays once per session, can be skipped with a button or Esc, and is never a loader: the page is ready beneath it.",
-    "stack": "GSAP stroke-dashoffset draw + sessionStorage",
-    "timeline": [
-      "0.0 s circle and V draw (1.1 s, 0.15 s stagger)",
-      "0.6 s name tracks in",
-      "1.4 s panel lifts (0.9 s expo.inOut)",
-      "1.6 s hero image settles, title and nav rise"
-    ],
-    "desktop": "Sunset full-bleed, centred title.",
-    "phone": "Same.",
-    "reduced": "No intro.",
-    "useWhen": "Launch campaigns where a moment of ceremony is worth 1.4 s, never on every page view.",
-    "perf": "Local lab, unthrottled Chromium: LCP 2076 ms at 390 px, 2060 ms at 1440 px; CLS 0; no console errors. The intro delays text LCP by about 2 s: a measured cost."
-  },
-  {
-    "slug": "h20-enquiry-hero",
-    "cat": "J",
-    "catName": "Real-estate",
-    "title": "Hero with the enquiry built in",
-    "technique": "The call-back form is part of the hero: name, mobile and consent, with inline errors announced live, focus moved to the first invalid field, and a thank-you panel that takes focus. Lab form: nothing is sent.",
-    "stack": "GSAP entrance; native constraint validation (novalidate + checkValidity) with custom messages",
-    "timeline": [
-      "0.0 s image scale 1.1 → 1 (2.2 s)",
-      "0.3 s title rises",
-      "0.6 s facts",
-      "0.7 s form card rises",
-      "0.9 s nav"
-    ],
-    "desktop": "Title and facts bottom-left, 400 px card right, tower between them.",
-    "phone": "Image band above; title, facts and card stacked below 900 px.",
-    "reduced": "Static.",
-    "useWhen": "Lead generation is the page's job; the form must not hide behind a button.",
-    "perf": "Local lab, unthrottled Chromium: LCP 160 ms at 390 px, 964 ms at 1440 px; CLS 0; no console errors. Tested: empty submit shows 3 errors and focuses Name; a 5-digit mobile is rejected; valid input shows the thank-you panel with focus."
-  },
-  {
-    "slug": "h21-story-bar",
-    "cat": "K",
-    "catName": "Mobile-first",
-    "title": "Story player",
-    "technique": "Three full-screen frames with progress bars, like a phone story: tap or arrows to move, hold to pause, a pause button. Auto-advance stops on the last frame and pauses when the tab is hidden.",
-    "stack": "GSAP (bar tweens + slow image settle); pointer, key and visibilitychange handlers",
-    "timeline": [
-      "0.0 s story opens from a rounded inset (1.4 s)",
-      "0.4 s copy",
-      "0.8 s caption, nav, controls",
-      "Each frame: 5 s bar; image scale 1.08 → 1",
-      "Last frame: stops"
-    ],
-    "desktop": "9:16 story card beside the copy.",
-    "phone": "Full screen.",
-    "reduced": "No auto-advance; frames change only on input.",
-    "useWhen": "Phone-first campaigns with three to five images that make a sequence.",
-    "perf": "Local lab, unthrottled Chromium: LCP 140 ms at 390 px, 316 ms at 1440 px; CLS 0; no console errors. Tested: next moves to frame 2, pause holds the bar. Detail crops upscale about 1.6x at DPR 3."
-  },
-  {
-    "slug": "h22-hero-to-card",
-    "cat": "L",
-    "catName": "Scroll-transition",
-    "title": "Hero closes into the first card",
-    "technique": "Scrolling shrinks the full-bleed hero into the first slot of the section below, so the hero becomes card one of 'Inside Vale House' and the other cards arrive beside it.",
-    "stack": "GSAP + ScrollTrigger (scrub); left/top/width/height to the slot's measured rect, recomputed on refresh",
-    "timeline": [
-      "0.0 s image scale 1.15 → 1",
-      "0.3 s title rises",
-      "0.8 s nav and scroll hint",
-      "Scroll: overlay fades, hero moves into slot 1, heading and other cards enter"
-    ],
-    "desktop": "Three-card row at the end.",
-    "phone": "Cards stack; the hero lands in the first.",
-    "reduced": "No track: hero then cards in a column.",
-    "useWhen": "The hero image is also the first item of the next section.",
-    "perf": "Local lab, unthrottled Chromium: LCP 132 ms at 390 px, 460 ms at 1440 px; CLS 0; no console errors. End state measured: the hero lands on the slot with 0 px error at 1440 and 390."
-  }
+ {
+  "slug": "h01-curtain",
+  "cat": "A",
+  "catName": "Cinematic image",
+  "title": "Cinematic curtain opening",
+  "technique": "Two dark panels part from the centre while the render settles from 1.25x; the wordmark rises out of a line mask; facts, CTA and nav follow in that order.",
+  "stack": "GSAP timeline + SplitText (lines, mask)",
+  "timeline": [
+   "0.00 s curtains part (1.3 s, expo.inOut) + image scale 1.25 → 1 (2.6 s, power2.out)",
+   "0.60 s bottom shade fades in",
+   "0.75 s wordmark lines rise from their mask (1.1 s, power4.out, 0.09 s stagger)",
+   "1.25 s facts fade up",
+   "1.45 s brochure CTA",
+   "1.55 s nav: mark, links, Book a visit",
+   "≈ 2.6 s settled"
+  ],
+  "desktop": "Full-bleed dusk render; one-line Bodoni wordmark crossing the bottom-left; tracked facts and CTA right-aligned against it.",
+  "phone": "Same image re-centred (object-position 52 %); wordmark breaks to two lines at 24vw; one fact; full-width CTA above the safe area; nav links hidden.",
+  "reduced": "No curtain, no movement: the settled frame from the first paint.",
+  "useWhen": "A single strong render or photograph and a short, confident project name.",
+  "perf": "Local lab, unthrottled Chromium: LCP 308 ms at 390 px, 580 ms at 1440 px; CLS 0; no console errors."
+ },
+ {
+  "slug": "h02-grade-in",
+  "cat": "A",
+  "catName": "Cinematic image",
+  "title": "Grade-in: grey to colour, words flanking the tower",
+  "technique": "The render arrives desaturated, blurred and dark, and grades into colour while it settles; the two words track in from wide letter-spacing and blur, flanking the tower so the building reads as the third word. A 28 s Ken Burns drift follows.",
+  "stack": "CSS only (keyframes + filter + letter-spacing). No JavaScript.",
+  "timeline": [
+   "0.0 s image: grayscale(1) blur(14px) brightness(.7) scale 1.1 → none (2.4 s)",
+   "0.9 s \"Quiet\" tracks in (.35em → -.03em, blur 10 → 0, 1.6 s)",
+   "1.05 s \"light\" tracks in",
+   "1.7 s caption + CTA rise",
+   "2.0 s nav",
+   "2.4 s → 30 s slow drift (scale 1.06, alternate)"
+  ],
+  "desktop": "Full-bleed render cropped to the upper tower; italic words left and right of the tower at mid-height; side shading for legibility over the pale sky.",
+  "phone": "Portrait crop (-p file, 1.02x); the words move above the crown and below the podium; full-width CTA.",
+  "reduced": "All animations removed: the graded image and words from the first paint.",
+  "useWhen": "A render with strong colour and a slim tower; when the page must work with JavaScript off.",
+  "perf": "Local lab, unthrottled Chromium: LCP 1444 ms at 390 px, 1532 ms at 1440 px; CLS 0.002 / 0.007; no console errors. LCP waits for the CSS grade-in: the cost of a JS-free entrance."
+ },
+ {
+  "slug": "h03-video-iris",
+  "cat": "B",
+  "catName": "Video",
+  "title": "Film in a cinematic band, opened by an iris",
+  "technique": "An editorial layout around a 1.72:1 film band (920x534, cropped from a 1280x534 source to remove a burned-in script logo; full-bleed would upscale it ~1.6x). The poster <img> is the LCP; an iris (clip-path circle) opens it and the video fades in once it plays. Pause control; Save-Data and reduced motion get the poster only.",
+  "stack": "GSAP timeline + <video> (muted, playsinline, loop, preload none)",
+  "timeline": [
+   "0.0 s iris circle(14%) → circle(72%) (1.5 s expo.inOut) + poster scale 1.2 → 1",
+   "0.5 s headline rises",
+   "0.9 s video starts loading; fades in on \"playing\"",
+   "1.1 s facts",
+   "1.3 s CTA",
+   "1.4 s nav"
+  ],
+  "desktop": "Headline top-left, film band at its native 1.72:1, facts and CTA beneath.",
+  "phone": "Separate 720x900 portrait encode and a matching poster made from its first frame; band 4:5; facts in a row; full-width CTA.",
+  "reduced": "Poster only; no iris, no autoplay.",
+  "useWhen": "There is real footage. Design the frame around the file, never stretch the file to the frame.",
+  "perf": "Local lab, unthrottled Chromium: LCP 120 ms at 390 px, 1032 ms at 1440 px; CLS 0; no console errors. Iris starts at circle(14%): starting at 0 made LCP 2460 ms."
+ },
+ {
+  "slug": "h04-film-scrub",
+  "cat": "B",
+  "catName": "Video",
+  "title": "Scroll-scrubbed film that grows to full width",
+  "technique": "The film sits in its native 1.72:1 band; scrolling scrubs currentTime through an all-intra encode while the band scales to the full width and three chapter captions hand over at thirds. A progress bar shows where you are.",
+  "stack": "GSAP + ScrollTrigger (scrub) + <video> currentTime; all-intra encode (-g 1) so every seek is a keyframe",
+  "timeline": [
+   "0.0 s band opens from a centre line (clip-path inset 50 % → 0, 1.3 s expo.inOut)",
+   "0.5 s title rises",
+   "0.9 s nav and footer",
+   "Scroll: video time 0 → end, band scale → full width, title lifts away",
+   "Scroll 1/3 and 2/3: chapter captions cross-fade; progress bar fills"
+  ],
+  "desktop": "Title in flow above the band, captions beneath, 320vh scroll track.",
+  "phone": "Separate 720x900 portrait encode with the burned-in logo cropped out; iOS gets a play-then-pause unlock before the first seek.",
+  "reduced": "Poster only, no track. Save-Data also keeps the poster.",
+  "useWhen": "Footage that reads as a walk-through (facade, approach); the user controls the pace.",
+  "perf": "Local lab, unthrottled Chromium: LCP 100 ms at 390 px, 584 ms at 1440 px; CLS 0; no console errors. The scrub file is 2.6 MB: all-intra costs size."
+ },
+ {
+  "slug": "h05-variable-type",
+  "cat": "C",
+  "catName": "Typography",
+  "title": "Variable-width wordmark",
+  "technique": "Archivo variable (wdth 62-125, wght 100-900): the lines expand from condensed and light; characters rise; an image pill opens before the word. Desktop: pointer x trades width between the two lines. Phones: the lines compress as the hero scrolls away (CSS view timeline).",
+  "stack": "GSAP + SplitText (chars) + registered custom properties (@property --wd, --wg); CSS view() on phones",
+  "timeline": [
+   "0.0 s lines wdth 62 % → 100 %, wght 200 → 620 (1.6 s expo.out, 0.12 s stagger)",
+   "0.0 s chars rise (1 s, 0.04 s stagger)",
+   "0.6 s phone image card clip-reveal",
+   "0.7 s pill opens (clip-path inset) + image scale 1.4 → 1",
+   "1.1 s caption, CTA, nav"
+  ],
+  "desktop": "Two left-aligned lines, image pill before the first word; pointer-driven width.",
+  "phone": "Recomposed: name at the top, the pill replaced by a tall image card that fills the middle band, CTA at the bottom; width tied to scroll instead of hover.",
+  "reduced": "Static at wdth 100 %.",
+  "useWhen": "A brand whose name is the idea, and a variable font with a real width axis.",
+  "perf": "Local lab, unthrottled Chromium (2 runs): LCP 1800-1912 ms at 390 px, 388-684 ms at 1440 px; CLS up to 0.007; no console errors. Phone LCP is the caption, which enters at 1.1 s: the slowest phone LCP after the intro hero. Width animates per line, never per character: left-aligned lines keep their start positions, so the reflow does not count as layout shift."
+ },
+ {
+  "slug": "h06-text-window",
+  "cat": "D",
+  "catName": "Image masking",
+  "title": "The name as a window",
+  "technique": "The word is filled with the render (background-clip: text). Scrolling scales it around a point inside the L stem (measured with a Range) until the image fills the screen, then the real <img> fades in so the final frame is sharp.",
+  "stack": "GSAP + ScrollTrigger (scrub), CSS sticky stage, background-clip: text",
+  "timeline": [
+   "Entrance 0.0 s: word rises (1.3 s); the render drifts inside the letters (background-position, 2.4 s)",
+   "0.8 s caption + nav",
+   "Scroll 0 → 80 %: scale 1 → 46 around the L stem",
+   "70 %: full image fades in",
+   "82 %: closing line"
+  ],
+  "desktop": "Huge expanded Archivo on paper; caption and scroll hint at the bottom.",
+  "phone": "Width axis at 100 % so the word fits; portrait image inside the letters.",
+  "reduced": "No sticky track and no zoom: the filled word as a static hero.",
+  "useWhen": "A short name with heavy letters; the image must read through thick strokes.",
+  "perf": "Local lab, unthrottled Chromium: LCP 380 ms at 390 px, 1000 ms at 1440 px; CLS 0; no console errors. The 144 ms frame at 1440 was the 2200 px render painted through background-clip: text just after load (A/B traced: gone without the image, unchanged without decode()); the fill is now 1600 px: 69-79 ms, test:lab PASS. 4x CPU 390: p95 16.7 ms. Phone fill still ~2.1x upscale at DPR 3: source limit, needs a >= 2200 px wide portrait render."
+ },
+ {
+  "slug": "h07-woven-marquee",
+  "cat": "C",
+  "catName": "Typography",
+  "title": "Name woven over and under an arch",
+  "technique": "Two marquee rows of the name run in opposite directions; the filled row passes in front of the arched image and the outlined row behind it, so the type weaves through the picture. Scroll speed pushes the loops faster and skews them; they settle back.",
+  "stack": "GSAP loops (xPercent -50, repeat -1) + quickTo skew + delayedCall settle; loops pause off screen",
+  "timeline": [
+   "0.0 s arch slot opens from below (clip-path, 1.5 s expo.inOut) + image scale 1.35 → 1",
+   "0.5 s filled row drops in",
+   "0.6 s outlined row rises in",
+   "1.1 s nav and footer",
+   "Always: 28 s loops; scroll velocity → timeScale and skew, then a 1.2 s settle"
+  ],
+  "desktop": "Arch centred; rows at about 1/3 and 2/3 of its height.",
+  "phone": "Same composition, smaller type; grid column minmax(0, 1fr) so the nowrap rows cannot widen the page.",
+  "reduced": "Rows static; no loops, no skew.",
+  "useWhen": "A short name and an image with a strong silhouette; playful rather than solemn brands.",
+  "perf": "Local lab, unthrottled Chromium: LCP 120 ms at 390 px, 600 ms at 1440 px; CLS 0; no console errors."
+ },
+ {
+  "slug": "h08-arch-window",
+  "cat": "D",
+  "catName": "Image masking",
+  "title": "Arch window that opens to full bleed",
+  "technique": "The render is full-bleed but clipped to an arch (inset() with a round top: no SVG). It rises from below the fold on load; scrolling opens the same clip-path to zero, so the arch becomes the full screen.",
+  "stack": "GSAP + ScrollTrigger + SplitText; clip-path inset(... round ...); arch geometry set before first paint",
+  "timeline": [
+   "0.0 s arch rises from below the fold (1.6 s expo.out) + image scale 1.25 → 1",
+   "0.35 s title words rise from line masks",
+   "1.0 s side columns",
+   "1.2 s nav",
+   "Scroll: arch → full bleed; title lifts and fades"
+  ],
+  "desktop": "Centred title above a slim arch; description + CTA left, facts right.",
+  "phone": "Arch 62 % wide; title in two lines; CTA only (in v1 the label sat over the dark trees in the arch and could not be read).",
+  "reduced": "The arch, static; no sticky track.",
+  "useWhen": "Architecture with arches or a calm, classical brand; paper-toned palettes.",
+  "perf": "Local lab, unthrottled Chromium: LCP 128 ms at 390 px, 320 ms at 1440 px; CLS 0; no console errors."
+ },
+ {
+  "slug": "h09-diagonal-split",
+  "cat": "E",
+  "catName": "Split-screen",
+  "title": "Diagonal split: the house and its city",
+  "technique": "The house and a night aerial of the business district share the screen across a slanted edge. The edge is one custom property (--s) inside a clip-path polygon: the entrance sweeps it in and the pointer leans it left or right.",
+  "stack": "GSAP tweening a CSS custom property; clip-path polygon with calc()",
+  "timeline": [
+   "0.0 s house image scale 1.2 → 1 (2.4 s)",
+   "0.1 s edge sweeps --s 1.1 → 0.56 (1.6 s expo.inOut)",
+   "0.2 s city image scale 1.3 → 1",
+   "0.6 s title words rise",
+   "1.0 s tag, nav, CTA",
+   "Pointer: --s follows x between 0.68 and 0.42"
+  ],
+  "desktop": "House left, city right, the title across the seam.",
+  "phone": "City becomes a lower band with a slanted top; no pointer.",
+  "reduced": "Static split at 0.56.",
+  "useWhen": "Two images that genuinely belong together (place and context), not two random shots.",
+  "perf": "Local lab, unthrottled Chromium: LCP 152 ms at 390 px, 692 ms at 1440 px; CLS 0; no console errors."
+ },
+ {
+  "slug": "h10-editorial-split",
+  "cat": "E",
+  "catName": "Split-screen",
+  "title": "Editorial split with an overhanging inset",
+  "technique": "Magazine grid: text column left, a tall clipped render right, and a small interior inset hanging into the gutter. Lines rise from masks; the main image reveals with a counter-move so the picture appears to stay still while the window opens.",
+  "stack": "GSAP + SplitText (lines, masked); clip-path inset reveals",
+  "timeline": [
+   "0.0 s main image reveals upward (1.5 s) while the image moves against it",
+   "0.55 s title lines rise (0.09 s stagger)",
+   "0.95 s number, copy, facts, CTA",
+   "1.05 s inset wipes in from the left",
+   "1.2 s nav"
+  ],
+  "desktop": "5fr / 7fr grid, the inset overlapping the gutter.",
+  "phone": "Image first, then the text; inset smaller.",
+  "reduced": "Static layout.",
+  "useWhen": "Text-led brands with good copy; when the page should feel like print.",
+  "perf": "Local lab, unthrottled Chromium: LCP 1068 ms at 390 px, 1996 ms at 1440 px; CLS 0; no console errors. LCP is the main render behind its reveal: the slowest of the image-led heroes here."
+ },
+ {
+  "slug": "h11-name-behind",
+  "cat": "F",
+  "catName": "Parallax",
+  "title": "The name behind the tower",
+  "technique": "One SVG holds the render, then the word, then the same render again clipped to the tower's outline, so the tower stands in front of its own name. The SVG viewBox is the image's pixel size, so the cut-out stays aligned at every width. Scroll and pointer move only the word.",
+  "stack": "Inline SVG (image + text + clipPath objectBoundingBox polygon) + GSAP ScrollTrigger + quickTo",
+  "timeline": [
+   "0.0 s whole stage settles from scale 1.08 (2.4 s)",
+   "0.3 s word rises 520 units from behind the podium (1.8 s)",
+   "1.1 s nav and footer",
+   "Scroll: word drifts down 420 units",
+   "Pointer: word shifts ±60 units"
+  ],
+  "desktop": "Sky around the tower lets the word pass behind it.",
+  "phone": "Portrait crops leave no sky beside the tower, so the cut-out is switched off and the word sits in front. The effect does not survive tall-tower phone crops.",
+  "reduced": "Static layering.",
+  "useWhen": "A render with clear sky around the building and an outline you can trace once.",
+  "perf": "Local lab, unthrottled Chromium: LCP 416 ms at 390 px, 636 ms at 1440 px; CLS 0; no console errors. Phone shows the word in front: the cut-out needs sky beside the tower."
+ },
+ {
+  "slug": "h12-floating-set",
+  "cat": "F",
+  "catName": "Parallax",
+  "title": "Floating set of three frames",
+  "technique": "Three frames (interior, house, city) at different depths: each enters, scrolls and follows the pointer by its own depth factor, so the set reads as layered space without WebGL.",
+  "stack": "GSAP + ScrollTrigger (scrub per frame) + quickTo pointer drift on the inner image",
+  "timeline": [
+   "0.0 s frames rise by depth with a small rotation (1.8 s, 0.14 s stagger); images scale 1.3 → 1.08 headroom",
+   "0.5 s title lines rise",
+   "1.0 s side copy and nav",
+   "Scroll: each frame yPercent -60 × depth",
+   "Pointer: inner images drift by depth"
+  ],
+  "desktop": "House centre, lounge left-low, city right-high.",
+  "phone": "Lounge brought in front of the house (z-index) and lower; pointer off.",
+  "reduced": "Static set.",
+  "useWhen": "A small set of strong images; when one image alone does not tell the story.",
+  "perf": "Local lab, unthrottled Chromium: LCP 608 ms at 390 px, 572 ms at 1440 px; CLS 0; no console errors."
+ },
+ {
+  "slug": "h13-facade-loupe",
+  "cat": "G",
+  "catName": "Interactive mouse",
+  "title": "Facade loupe",
+  "technique": "A round loupe shows the render at 2x where the pointer is. It is a real button: it follows the mouse, is dragged on touch, and moves with the arrow keys (Shift for bigger steps). The magnified image is the same currentSrc positioned with cover maths.",
+  "stack": "GSAP ticker paint + pointer, touch and key handlers; no canvas",
+  "timeline": [
+   "0.0 s render settles from scale 1.12 and blur 10 px (2 s)",
+   "0.4 s title rises",
+   "0.9 s loupe pops in (back.out)",
+   "1.0 s copy, CTA, nav",
+   "Interaction: loupe follows pointer / drag / arrow keys"
+  ],
+  "desktop": "Day render full-bleed, loupe over the facade.",
+  "phone": "Drag the loupe; it starts over the facade.",
+  "reduced": "Loupe present but moves without easing.",
+  "useWhen": "Material detail is the selling point and the source is large enough.",
+  "perf": "Local lab, unthrottled Chromium: LCP 896 ms at 390 px, 868 ms at 1440 px; CLS 0; no console errors. At 2x the loupe magnifies past the 2000 px render's native resolution; a sharp loupe needs 4K sources."
+ },
+ {
+  "slug": "h14-index-stage",
+  "cat": "G",
+  "catName": "Interactive mouse",
+  "title": "Index that drives the stage",
+  "technique": "A three-line index (house, lounge, city). Hovering or focusing a line wipes its image onto the stage from below; the CTA is a magnetic disc.",
+  "stack": "GSAP clip-path wipes with z-index stacking; magnetic CTA from the motion lab",
+  "timeline": [
+   "0.0 s stage opens from a partial wipe (inset 62 % → 0, 1.4 s); first image scale 1.3 → 1",
+   "0.4 s index lines rise",
+   "0.8 s numbers, labels, title, nav",
+   "Hover/focus: chosen image wipes up (0.9 s expo.out)"
+  ],
+  "desktop": "Index left, stage right, disc CTA bottom-right.",
+  "phone": "Thumbnails inline with the index; tap to switch.",
+  "reduced": "Images switch instantly.",
+  "useWhen": "Two to five chapters that deserve equal weight.",
+  "perf": "Local lab, unthrottled Chromium: LCP 300 ms at 390 px, 452 ms at 1440 px; CLS 0; no console errors. Phone LCP was 2124 ms while the stage started fully clipped. Lounge upscales at DPR 2. motion-audit long frame (116-156 ms) in 2 of 4 runs: intermittent."
+ },
+ {
+  "slug": "h15-look-out-gl",
+  "cat": "H",
+  "catName": "WebGL/3D",
+  "title": "Look out: house to city with a displacement shader",
+  "technique": "A toggle swaps the house for the city. With WebGL a noise-displacement shader melts one into the other; without it the same two <img> elements cross-fade in CSS. GL starts only on the first click, so the entrance never waits for it.",
+  "stack": "Raw WebGL1 (one fragment shader, cover() UV maths) + GSAP; CSS fallback",
+  "timeline": [
+   "0.0 s house scale 1.12 → 1 (2.4 s)",
+   "0.4 s title rises",
+   "0.9 s CTAs and nav",
+   "Click: GL initialises, then progress 0 → 1 (1.6 s power2.inOut)"
+  ],
+  "desktop": "Full-bleed house; toggle beside the CTA.",
+  "phone": "Same; DPR capped.",
+  "reduced": "CSS cross-fade, no shader.",
+  "useWhen": "A real reason to move between two views; not as decoration.",
+  "perf": "Local lab, unthrottled Chromium: LCP 1672 ms at 390 px, 896 ms at 1440 px; CLS 0; no console errors. Phone LCP is the title, which enters at 0.4 s. City image 1.34x upscaled on phones when shown. Canvas must be sized after it is displayed."
+ },
+ {
+  "slug": "h16-floor-picker-3d",
+  "cat": "H",
+  "catName": "WebGL/3D",
+  "title": "3D floor picker",
+  "technique": "A native range input picks the level; a three.js instanced tower lifts the chosen slab and a CSS bar stack mirrors it. The input is the source of truth, so the picker works without WebGL, by keyboard and by screen reader.",
+  "stack": "three.js 0.188 (InstancedMesh, Raycaster), loaded by dynamic import only when WebGL2 is available; GSAP",
+  "timeline": [
+   "0.0 s CSS level bars grow (0.025 s stagger)",
+   "0.2 s title, copy, picker, CTA, nav",
+   "When three.js loads: tower renders; slow rotation while visible",
+   "Select: slab lifts 1.6 units (0.6 s expo.out)"
+  ],
+  "desktop": "Copy and range left, tower right.",
+  "phone": "Tower above the picker; DPR ≤ 1.5.",
+  "reduced": "No 3D import; bars only.",
+  "useWhen": "Choosing a level is the task; the 3D helps orientation. Not as decoration.",
+  "perf": "Local lab, unthrottled Chromium: LCP 560 ms at 390 px, 792 ms at 1440 px; CLS 0; no console errors. three.js is 195 KB gzipped, loaded after the entrance. Phones draw on demand (no idle turn): 4x CPU 390 p95 50 -> 16.7 ms. Fixed: the faded CSS fallback stack sat over the canvas and blocked 3D tap/hover picking."
+ },
+ {
+  "slug": "h17-view-transition",
+  "cat": "L",
+  "catName": "Scroll-transition",
+  "title": "Hero that carries into the next page",
+  "technique": "Cross-document View Transition: the hero image and title share view-transition-name with the header of the residences page, so following the link morphs them into place. Both pages opt in with @view-transition; without support it is a normal navigation.",
+  "stack": "CSS @view-transition + view-transition-name; GSAP entrance only",
+  "timeline": [
+   "0.0 s image scale 1.12 → 1 (2.2 s)",
+   "0.3 s title rises",
+   "0.8 s CTA and nav",
+   "Navigate: image group 0.7 s, title 0.6 s, page 0.35 s",
+   "Back navigation skips the entrance"
+  ],
+  "desktop": "Full-bleed sky render; title bottom-left, CTA bottom-right.",
+  "phone": "Title and full-width CTA stacked.",
+  "reduced": "Transition animations removed; pages swap.",
+  "useWhen": "Multi-page sites where the hero leads into a detail page.",
+  "perf": "Local lab, unthrottled Chromium: LCP 616 ms at 390 px, 932 ms at 1440 px; CLS 0; no console errors. Mid-morph the white and ink titles cross-fade and ghost for a moment.",
+  "files": [
+   "index.html",
+   "vt.css",
+   "detail.html"
+  ]
+ },
+ {
+  "slug": "h18-quiet-luxury",
+  "cat": "I",
+  "catName": "Minimal luxury",
+  "title": "Quiet luxury",
+  "technique": "Ivory page, a small tall render, a hairline drawn across, the letterspaced mark settling, a Bodoni italic line and a text-link CTA. Restraint: the slowest, smallest motion in the set.",
+  "stack": "GSAP (three tweens) + one CSS keyframe on the image",
+  "timeline": [
+   "0.0 s hairline draws (scaleX, 1.8 s)",
+   "0.0 s image settles from scale 1.06, opacity .6 (CSS)",
+   "0.9 s mark tracks in from 1.2 em letter-spacing",
+   "1.4 s nav, title, meta, CTA fade (1.6 s each)"
+  ],
+  "desktop": "Image centred, text around it with lots of space.",
+  "phone": "Image 62vw wide, text below.",
+  "reduced": "Static.",
+  "useWhen": "Few homes, a high price and a brand that should whisper.",
+  "perf": "Local lab, unthrottled Chromium: LCP 108 ms at 390 px, 664 ms at 1440 px; CLS 0; no console errors."
+ },
+ {
+  "slug": "h19-arrival-intro",
+  "cat": "J",
+  "catName": "Real-estate",
+  "title": "Arrival intro, once per visit",
+  "technique": "A short monogram draw (SVG stroke) on an ink panel that lifts to reveal the hero. It plays once per session, can be skipped with a button or Esc, and is never a loader: the page is ready beneath it.",
+  "stack": "GSAP stroke-dashoffset draw + sessionStorage",
+  "timeline": [
+   "0.0 s circle and V draw (1.1 s, 0.15 s stagger)",
+   "0.6 s name tracks in",
+   "1.4 s panel lifts (0.9 s expo.inOut)",
+   "1.6 s hero image settles, title and nav rise"
+  ],
+  "desktop": "Sunset full-bleed, centred title.",
+  "phone": "Same.",
+  "reduced": "No intro.",
+  "useWhen": "Launch campaigns where a moment of ceremony is worth 1.4 s, never on every page view.",
+  "perf": "Local lab, unthrottled Chromium: LCP 2076 ms at 390 px, 2060 ms at 1440 px; CLS 0; no console errors. The intro delays text LCP by about 2 s: a measured cost."
+ },
+ {
+  "slug": "h20-enquiry-hero",
+  "cat": "J",
+  "catName": "Real-estate",
+  "title": "Hero with the enquiry built in",
+  "technique": "The call-back form is part of the hero: name, mobile and consent, with inline errors announced live, focus moved to the first invalid field, and a thank-you panel that takes focus. Lab form: nothing is sent.",
+  "stack": "GSAP entrance; native constraint validation (novalidate + checkValidity) with custom messages",
+  "timeline": [
+   "0.0 s image scale 1.1 → 1 (2.2 s)",
+   "0.3 s title rises",
+   "0.6 s facts",
+   "0.7 s form card rises",
+   "0.9 s nav"
+  ],
+  "desktop": "Title and facts bottom-left, 400 px card right, tower between them.",
+  "phone": "Image band above; title, facts and card stacked below 900 px.",
+  "reduced": "Static.",
+  "useWhen": "Lead generation is the page's job; the form must not hide behind a button.",
+  "perf": "Local lab, unthrottled Chromium: LCP 160 ms at 390 px, 964 ms at 1440 px; CLS 0; no console errors. Tested: empty submit shows 3 errors and focuses Name; a 5-digit mobile is rejected; valid input shows the thank-you panel with focus."
+ },
+ {
+  "slug": "h21-story-bar",
+  "cat": "K",
+  "catName": "Mobile-first",
+  "title": "Story player",
+  "technique": "Three full-screen frames with progress bars, like a phone story: tap or arrows to move, hold to pause, a pause button. Auto-advance stops on the last frame and pauses when the tab is hidden.",
+  "stack": "GSAP (bar tweens + slow image settle); pointer, key and visibilitychange handlers",
+  "timeline": [
+   "0.0 s story opens from a rounded inset (1.4 s)",
+   "0.4 s copy",
+   "0.8 s caption, nav, controls",
+   "Each frame: 5 s bar; image scale 1.08 → 1",
+   "Last frame: stops"
+  ],
+  "desktop": "9:16 story card beside the copy.",
+  "phone": "Full screen.",
+  "reduced": "No auto-advance; frames change only on input.",
+  "useWhen": "Phone-first campaigns with three to five images that make a sequence.",
+  "perf": "Local lab, unthrottled Chromium: LCP 140 ms at 390 px, 316 ms at 1440 px; CLS 0; no console errors. Tested: next moves to frame 2, pause holds the bar. Detail crops upscale about 1.6x at DPR 3."
+ },
+ {
+  "slug": "h22-hero-to-card",
+  "cat": "L",
+  "catName": "Scroll-transition",
+  "title": "Hero closes into the first card",
+  "technique": "Scrolling shrinks the full-bleed hero into the first slot of the section below, so the hero becomes card one of 'Inside Vale House' and the other cards arrive beside it.",
+  "stack": "GSAP + ScrollTrigger (scrub); left/top/width/height to the slot's measured rect, recomputed on refresh",
+  "timeline": [
+   "0.0 s image scale 1.15 → 1",
+   "0.3 s title rises",
+   "0.8 s nav and scroll hint",
+   "Scroll: overlay fades, hero moves into slot 1, heading and other cards enter"
+  ],
+  "desktop": "Three-card row at the end.",
+  "phone": "Cards stack; the hero lands in the first.",
+  "reduced": "No track: hero then cards in a column.",
+  "useWhen": "The hero image is also the first item of the next section.",
+  "perf": "Local lab, unthrottled Chromium: LCP 132 ms at 390 px, 460 ms at 1440 px; CLS 0; no console errors. End state measured: the hero lands on the slot with 0 px error at 1440 and 390."
+ }
 ]

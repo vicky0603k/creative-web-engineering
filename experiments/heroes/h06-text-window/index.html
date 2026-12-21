@@ -5,15 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>H06 · The name as a window: scroll through the letters</title>
 <link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" href="../../assets/elevation-sunset-p.webp" fetchpriority="high">
-<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" href="../../assets/elevation-sunset.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-aspect-ratio: 3.001/4)" href="../../assets/elevation-sunset-1600.webp" fetchpriority="high">
 <link rel="stylesheet" href="../shared/hero.css">
 <style>
-  :root { --paper: #f1ebe2; --ink: #1d1815; --display: "Archivo", sans-serif; --img: url("../../assets/elevation-sunset.webp"); }
+  :root { --paper: #f1ebe2; --ink: #1d1815; --display: "Archivo", sans-serif; --img: url("../../assets/elevation-sunset-1600.webp"); }
+  /* Text fill is 1600 px, not the 2200 render: painting the 4.8 MP image through background-clip: text cost one
+     101-157 ms frame after load at 1440 (A/B traced); 1600 px costs 61-79 ms. The sharp 2200 <img> still ends the zoom. */
   @media (max-aspect-ratio: 3/4) { :root { --img: url("../../assets/elevation-sunset-p.webp"); } }
   .track { position: relative; height: 280vh; }
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; display: grid; place-items: center; background: var(--paper); }
   .nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) var(--gutter) 0; font: 500 .82rem/1 var(--sans); }
   .nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav .cta { padding: 0 20px; border-radius: 99px; background: var(--ink); color: var(--paper); } /* the first screen needs a visible next step */
 
   /* The word is filled with the render (background-clip: text). Scrolling scales it around a point inside the L's
      stem until the image fills the screen; then the real <img> fades in so the final frame is sharp. */
@@ -27,7 +30,7 @@
   .after h2 { font: 300 clamp(2rem, 1rem + 3vw, 4rem)/1 "Fraunces", serif; max-width: 16ch; }
 
   @media (max-width: 767.98px) {
-    h1 { font-size: 35vw; font-stretch: 100%; background-size: 220% auto; background-position: 30% 40%; } /* cover showed a thin strip: the E fell on pale sky. shortcut: ~2.1x upscale at DPR 3, a 2200 px portrait crop would fix it */
+    h1 { font-size: 35vw; font-stretch: 100%; background-size: 220% auto; background-position: 30% 40%; } /* cover showed a thin strip: the E fell on pale sky. shortcut: ~2.1x upscale at DPR 3 (source limit: the portrait crop is 1100 px wide). The 2200 square at 220 % put the E on sky and cost a 232 ms frame at 4x CPU; a >= 2200 px wide portrait render from the client fixes it */
     .cap { flex-direction: column; align-items: stretch; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -81,7 +84,7 @@ addEventListener("DOMContentLoaded", async () => {
         <source media="(max-aspect-ratio: 3/4)" srcset="../../assets/elevation-sunset-p.webp" width="1100" height="2200">
         <img class="full" src="../../assets/elevation-sunset.webp" alt="Vale House at sunset above a curving avenue" width="2200" height="2200">
       </picture>
-      <header class="nav" data-enter><a href="#">Vale House</a><a href="#notes">Enquire</a></header>
+      <header class="nav" data-enter><a href="#">Vale House</a><a class="cta" href="#notes">Enquire</a></header>
       <h1 data-enter>Vale</h1>
       <div class="cap" data-enter>
         <p>Residences above the avenue, seen through their own name.</p>

@@ -203,3 +203,18 @@ Wrote `references/neo-towers-analysis.md` from existing evidence only (BREAKDOWN
 sections with verified/observed/inferred status, patterns, phone, measured costs (desktop scroll p95 483 ms, LoAF 7.1 s,
 344 MB video for a full scroll), our tested equivalent for each idea, and 8 ways to build a better original. No new
 capture of the site was made; sections we never captured (a separate callback form) are marked as not seen.
+
+## 2026-12-21 — Hero fixes: h06, h16, and the phone bench that did not reproduce
+
+**Tested:** clean 4x CPU re-bench of all 22 heroes (DPR 3, nothing else running); LoAF traces with timing and
+script/render split; A/B runs for h06 (image blocked, decode stubbed, fill at 1280/1600/2200); phone fill options
+screenshotted; tap, hover and slider tests on h16; test:lab on h06 and h16 (PASS).
+
+**Learned:**
+- The earlier bench was wrong: 21 of 22 heroes hold 16.7-16.8 ms. Same tool, same settings; LCPs 2-6x slower in the
+  bad run point at machine load. Lesson: never run benches alongside other browser jobs, re-run a surprising number.
+- h06's long frame was not the zoom and not `decode()`: it was the 2200 px render painted through `background-clip: text`.
+- h16's idle WebGL turn cost frames on phones; on-demand drawing fixed it.
+- A tap test found that h16's 3D picking had never worked: a faded fallback layer covered the canvas.
+
+**Open:** h06 phone fill (~2.1x upscale) needs a larger portrait render; no real devices.

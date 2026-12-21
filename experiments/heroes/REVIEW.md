@@ -16,7 +16,7 @@ Columns: 1 first impression · 2 originality · 3 image quality · 4 composition
 | h03 video iris | 7 | 7 | 6 | 8 | 8 | 8 | 8 | 8 | 7 | 7 | 8 | 7 | 7.4 | Approved · 920 px film is small; CTA below the fold at 320×568 |
 | h04 film scrub | 7 | 7 | 6 | 7 | 7 | 8 | 7 | 7 | 6 | 7 | 9 | 7 | 7.1 | Approved · 2.6 MB all-intra file; CTA only after the track |
 | h05 variable type | 8 | 8 | 7 | 8 | 9 | 8 | 8 | 7 | 8 | 7 | 6 | 7 | 7.6 | Approved · phone LCP 1.8-1.9 s (caption enters late) |
-| h06 text window | 8 | 8 | 7 | 7 | 9 | 8 | 7 | 7 | 5 | 7 | 7 | 7 | 7.3 | **Hold** · fails motion-audit long frame (144 ms, 1440); no CTA in the first screen; phone fill ~2.1x |
+| h06 text window | 8 | 8 | 7 | 7 | 9 | 8 | 7 | 7 | 5 | 7 | 7 | 7 | 7.3 | **Approved** desktop · **Conditional** phones (2026-12-21 fix: long frame traced to the 2200 px text fill, now 1600 px, test:lab PASS; Enquire is now a visible button; phone fill still ~2.1x, needs a ≥ 2200 px portrait render) |
 | h07 woven marquee | 8 | 9 | 7 | 8 | 8 | 8 | 8 | 7 | 7 | 7 | 9 | 7 | 7.8 | Approved · CTA at the fold edge on 320×568 |
 | h08 arch window | 8 | 7 | 8 | 8 | 8 | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 7.9 | Approved |
 | h09 diagonal split | 7 | 7 | 7 | 7 | 7 | 7 | 8 | 7 | 8 | 7 | 9 | 7 | 7.3 | Approved · seam crosses busy detail on phones |
@@ -67,3 +67,18 @@ group are Conditional for phones**: their desktop verdicts above stand.
 0 page errors. Fixed: notes-panel contrast on 6 heroes (it inherited each hero's own `--muted`), h16 and h18
 muted text, h21 pause button name. Remaining: h07 contrast on the outlined marquee row, which is
 `aria-hidden` decoration (axe still measures it): accepted, recorded.
+
+## Re-bench and fixes (2026-12-21, later)
+
+**The 4x CPU result above did not reproduce.** A clean re-run (same tool, same settings, nothing else running) gave
+p95 16.7-16.8 ms and 0 frames over 50 ms for 21 of 22 heroes; LCPs were 2-6x faster too (h01 4548 → 760 ms). The
+first run was most likely slowed by other load on the machine (inferred, not proven). The "drop badly" list and the
+"Conditional for phones" verdicts built on it are withdrawn; table in `BENCH-4x-390.txt`.
+
+What was real, traced and fixed:
+- **h16:** p95 50 ms at 4x on phones. The three.js loop drew every frame for the slow turn. Touch devices now draw only on change: p95 16.7 ms.
+  Also found by a tap test: the faded CSS fallback stack sat over the canvas, so 3D tap and hover picking never fired. It is fixed with `pointer-events: none`.
+- **h06:** the 1440 long frame (101-157 ms) was the 2200 px render painted through `background-clip: text` after load. Stubbing `decode()` did not
+  remove it; blocking the image did. A 1600 px fill costs 69-79 ms (budget 100). test:lab PASS for both.
+
+Still open: h06's phone fill (source limit); no real-device runs.
