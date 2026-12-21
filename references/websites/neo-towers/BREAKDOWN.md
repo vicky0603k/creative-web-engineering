@@ -1,5 +1,7 @@
 # Neo Towers (neotowers.in): full breakdown, preloader to footer
 
+Analysis, benchmark verdicts and how we would do better: `references/neo-towers-analysis.md`.
+
 Studied 2026-12-21 in headless Chromium at 1440x900 and 390x844 (phone emulation). Evidence is in
 `deep/`: load sheets, scroll sheets (`deep/scroll/sheet-1..5.png`, `sheet-390.png`), `media-*.json`,
 `dom-hero.txt` (hero DOM + CSS + keyframes), `sections.json`. "Inferred" marks anything I did not see

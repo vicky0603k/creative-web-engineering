@@ -29,7 +29,7 @@ desktop horizontal/sticky effect has a designed mobile version (see `motion-lab`
 ## Lessons from analysed sites (evidence in workspace `references/websites/`)
 
 - **The Westin Residences Gurugram** (Next.js, no animation libs, Freight Display + Graphik): lifestyle *photography* with real people carries luxury better than any effect; serif display at 60 px with generous leading; rounded framed images. Avoid: enquiry modal blocking the hero on load; 2 images upscaled beyond their natural width.
-- **Neo Towers** (Next.js + Lenis, Myriad Pro, 17 sections, 32 viewports long): strongest Indian reference for storytelling - clip-path path() hero mask, sticky stages per chapter, map with road distances, testimonial video, construction-progress strip, FAQ. Avoid: content stays invisible with reduced motion (dozens of nodes measured), CLS 1.01 from a pinned section, sound/music buttons, page length.
+- **Neo Towers** (Next.js + Lenis, Myriad Pro, 17 sections, 32 viewports long): strongest Indian reference for storytelling - clip-path path() hero mask, sticky stages per chapter, map with road distances, testimonial video, construction-progress strip, FAQ. Avoid: content stays invisible with reduced motion (dozens of nodes measured), CLS 1.01 from a pinned section, sound/music buttons, page length. Full benchmark and "how to beat it": `references/neo-towers-analysis.md`.
   Full study (2026-12-21): `references/websites/neo-towers/BREAKDOWN.md`. Lessons: (1) the story runs
   on **time of day** (dusk hero → day → night → night footer) and **one natural motif** (jacaranda in the
   renders, as cut-out branches and as petals); (2) renders are 12 s CGI loops with posters, and phones get

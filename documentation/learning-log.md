@@ -196,3 +196,10 @@ index search, source viewer, desktop/phone compare; prev/next, source link and a
   shared files. Not reproduced in an isolated check. Tool or emulation issue suspected, not proven.
 - Not done: real phones, Safari/Firefox, screen readers, a JS-disabled run.
 - Full report: `documentation/mission-05-report.md`.
+
+## 2026-12-21 — Mission 03 leftover: Neo Towers analysis
+
+Wrote `references/neo-towers-analysis.md` from existing evidence only (BREAKDOWN, scroll probe, hero frames): 19
+sections with verified/observed/inferred status, patterns, phone, measured costs (desktop scroll p95 483 ms, LoAF 7.1 s,
+344 MB video for a full scroll), our tested equivalent for each idea, and 8 ways to build a better original. No new
+capture of the site was made; sections we never captured (a separate callback form) are marked as not seen.
