@@ -1,0 +1,267 @@
+{
+  "url": "https://farmtogether.com",
+  "probedAt": "2026-12-19T05:14:08.581Z",
+  "desktop": {
+    "loadMs": 16021,
+    "errors": [],
+    "title": "FarmTogether - Invest in US Farmland",
+    "pageHeightVh": 8.9,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": true,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": true
+    },
+    "fonts": {
+      "h1": "\"PT Serif\", sans-serif 500 24px/30px ls:normal",
+      "h2": "\"Barlow Condensed\", \"Barlow Condensed Fallback\", sans-serif 400 50px/60px ls:normal",
+      "p": "\"PT Serif\", sans-serif 400 16px/24px ls:normal",
+      "body": "\"PT Serif\", \"PT Serif Fallback\" 400 10px/10px ls:normal",
+      "nav": "\"PT Serif\", \"PT Serif Fallback\" 400 10px/10px ls:normal"
+    },
+    "fontFaces": [
+      "swiper-icons 400",
+      "PT Serif 400",
+      "Barlow Condensed 400"
+    ],
+    "headings": [
+      "Customize your cookie preferences",
+      "Invest in US Farmland",
+      "Why Farmland?",
+      "Diversify Beyond Stocks & Bonds",
+      "What Sets FarmTogether Apart",
+      "Featured Products",
+      "1031 Exchanges in Farmland",
+      "Past Offerings",
+      "Resources",
+      "Research",
+      "Frequently Asked Questions",
+      "Questions? We’re Here to Help!"
+    ],
+    "sections": 1,
+    "sticky": [],
+    "fixed": [
+      "div#silktide-wrapper",
+      "button#silktide-cookie-icon.bottomLeft",
+      "div#silktide-banner",
+      "div.css-1iewcsm",
+      "div#products.MuiPopover-root.MuiMenu-root",
+      "div.MuiBackdrop-root.MuiBackdrop-invisible",
+      "div#company.MuiPopover-root.MuiMenu-root",
+      "div.MuiBackdrop-root.MuiBackdrop-invisible",
+      "div#resources.MuiPopover-root.MuiMenu-root",
+      "div.MuiBackdrop-root.MuiBackdrop-invisible"
+    ],
+    "clipPath": [],
+    "mixBlend": [
+      "source "
+    ],
+    "objectFit": [
+      "cover 50% 50%",
+      "contain 50% 50%"
+    ],
+    "images": {
+      "count": 54,
+      "lazy": 49,
+      "srcset": 54,
+      "formats": [
+        ".jpg",
+        ".png"
+      ],
+      "upscaled": []
+    },
+    "videos": [
+      {
+        "src": "/cdn-cms.farmtogether.com/assets/images/34b28eee-8c4c-4455-91e2-f797c52f73ae.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      }
+    ],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://farmtogether.com/_next/static/chunks/1xtr4gov59r0v.js",
+      "https://farmtogether.com/_next/static/chunks/2b44oob35ff0h.js",
+      "https://farmtogether.com/_next/static/chunks/16j3l-bcpphqv.js",
+      "https://farmtogether.com/_next/static/chunks/2iq4oi1apxlcp.js",
+      "https://farmtogether.com/_next/static/chunks/3-0n857ve_-31.js",
+      "https://farmtogether.com/_next/static/chunks/2buplcsgyxcht.js",
+      "https://farmtogether.com/_next/static/chunks/3m4f8sli47v2r.js",
+      "https://farmtogether.com/_next/static/chunks/2ekokau3u7y0t.js",
+      "https://farmtogether.com/_next/static/chunks/3ac3aawe_3fis.js",
+      "https://farmtogether.com/_next/static/chunks/2fxtsusp2_gly.js",
+      "https://farmtogether.com/_next/static/chunks/2yuw8u31x62m9.js",
+      "https://farmtogether.com/_next/static/chunks/3tr4kpzbj_nim.js",
+      "https://farmtogether.com/_next/static/chunks/turbopack-27u243h3tbor7.js",
+      "https://farmtogether.com/_next/static/chunks/0y_xna8v5wwey.js",
+      "https://farmtogether.com/_next/static/chunks/08cdh2fbt_k38.js",
+      "https://farmtogether.com/_next/static/chunks/365j9ebtpzo4k.js",
+      "https://farmtogether.com/_next/static/chunks/3xtzgg4c7zr5k.js",
+      "https://farmtogether.com/_next/static/chunks/0qtisybhut36-.js",
+      "https://farmtogether.com/_next/static/chunks/0-8dqozgiphzp.js",
+      "https://farmtogether.com/_next/static/chunks/1fyjq4t9uk0rl.js",
+      "https://farmtogether.com/_next/static/chunks/1gt_1v3cugs_7.js",
+      "https://farmtogether.com/_next/static/chunks/3g7-seunrp_1o.js",
+      "https://farmtogether.com/_next/static/chunks/2bq4a687bcl6k.js",
+      "https://farmtogether.com/_next/static/chunks/2u7efx362thlr.js",
+      "https://farmtogether.com/_next/static/chunks/441a3-romdfqy.js",
+      "https://farmtogether.com/_next/static/IWCp-81dd8ZaBcRnO7qsj/_buildManifest.js",
+      "https://farmtogether.com/_next/static/IWCp-81dd8ZaBcRnO7qsj/_ssgManifest.js",
+      "https://farmtogether.com/_next/static/IWCp-81dd8ZaBcRnO7qsj/_clientMiddlewareManifest.js",
+      "https://farmtogether.com/_next/static/chunks/259cyqdngee4d.js",
+      "https://farmtogether.com/_next/static/chunks/2emj69oq9ojgf.js",
+      "https://farmtogether.com/_next/static/chunks/3tpq7kx1m33cj.js",
+      "https://farmtogether.com/_next/static/chunks/0d568f3igubg1.js",
+      "https://farmtogether.com/_next/static/chunks/17_fr-x3sj0e1.js",
+      "https://farmtogether.com/_next/static/chunks/0vtn8b87lj9ph.js",
+      "https://farmtogether.com/_next/static/chunks/2pngkdmj-n_ox.js",
+      "https://farmtogether.com/_next/static/chunks/0yh0m7ndretwf.js",
+      "https://farmtogether.com/_next/static/chunks/2vgf7mr-61-v5.js",
+      "https://farmtogether.com/_next/static/chunks/11egsb36ofss0.js",
+      "https://farmtogether.com/_next/static/chunks/228g-cb2lf829.js",
+      "https://farmtogether.com/_next/static/chunks/0bm2d6v4pb5es.js"
+    ]
+  },
+  "mobile": {
+    "loadMs": 15904,
+    "errors": [],
+    "title": "FarmTogether - Invest in US Farmland",
+    "pageHeightVh": 15.6,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": true,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": true
+    },
+    "fonts": {
+      "h1": "\"PT Serif\", sans-serif 500 24px/30px ls:normal",
+      "h2": "\"Barlow Condensed\", \"Barlow Condensed Fallback\", sans-serif 400 50px/60px ls:normal",
+      "p": "\"PT Serif\", sans-serif 400 16px/24px ls:normal",
+      "body": "\"PT Serif\", \"PT Serif Fallback\" 400 10px/10px ls:normal",
+      "nav": "\"PT Serif\", \"PT Serif Fallback\" 400 10px/10px ls:normal"
+    },
+    "fontFaces": [
+      "swiper-icons 400",
+      "PT Serif 400",
+      "Barlow Condensed 400"
+    ],
+    "headings": [
+      "Customize your cookie preferences",
+      "Invest in US Farmland",
+      "Why Farmland?",
+      "Diversify Beyond Stocks & Bonds",
+      "What Sets FarmTogether Apart",
+      "Featured Products",
+      "1031 Exchanges in Farmland",
+      "Past Offerings",
+      "Resources",
+      "Research",
+      "Frequently Asked Questions",
+      "Questions? We’re Here to Help!"
+    ],
+    "sections": 1,
+    "sticky": [
+      "div.MuiBox-root.css-jiqe6n",
+      "div.MuiBox-root.css-jiqe6n"
+    ],
+    "fixed": [
+      "div#silktide-wrapper",
+      "button#silktide-cookie-icon.bottomLeft",
+      "div#silktide-banner",
+      "div.css-1iewcsm"
+    ],
+    "clipPath": [],
+    "mixBlend": [
+      "source "
+    ],
+    "objectFit": [
+      "cover 50% 50%",
+      "contain 50% 50%"
+    ],
+    "images": {
+      "count": 54,
+      "lazy": 49,
+      "srcset": 54,
+      "formats": [
+        ".jpg",
+        ".png"
+      ],
+      "upscaled": []
+    },
+    "videos": [
+      {
+        "src": "/cdn-cms.farmtogether.com/assets/images/34b28eee-8c4c-4455-91e2-f797c52f73ae.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      }
+    ],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://farmtogether.com/_next/static/chunks/1xtr4gov59r0v.js",
+      "https://farmtogether.com/_next/static/chunks/2b44oob35ff0h.js",
+      "https://farmtogether.com/_next/static/chunks/16j3l-bcpphqv.js",
+      "https://farmtogether.com/_next/static/chunks/2iq4oi1apxlcp.js",
+      "https://farmtogether.com/_next/static/chunks/3-0n857ve_-31.js",
+      "https://farmtogether.com/_next/static/chunks/2buplcsgyxcht.js",
+      "https://farmtogether.com/_next/static/chunks/3m4f8sli47v2r.js",
+      "https://farmtogether.com/_next/static/chunks/2ekokau3u7y0t.js",
+      "https://farmtogether.com/_next/static/chunks/3ac3aawe_3fis.js",
+      "https://farmtogether.com/_next/static/chunks/2fxtsusp2_gly.js",
+      "https://farmtogether.com/_next/static/chunks/2yuw8u31x62m9.js",
+      "https://farmtogether.com/_next/static/chunks/3tr4kpzbj_nim.js",
+      "https://farmtogether.com/_next/static/chunks/turbopack-27u243h3tbor7.js",
+      "https://farmtogether.com/_next/static/chunks/0y_xna8v5wwey.js",
+      "https://farmtogether.com/_next/static/chunks/08cdh2fbt_k38.js",
+      "https://farmtogether.com/_next/static/chunks/365j9ebtpzo4k.js",
+      "https://farmtogether.com/_next/static/chunks/3xtzgg4c7zr5k.js",
+      "https://farmtogether.com/_next/static/chunks/0qtisybhut36-.js",
+      "https://farmtogether.com/_next/static/chunks/0-8dqozgiphzp.js",
+      "https://farmtogether.com/_next/static/chunks/1fyjq4t9uk0rl.js",
+      "https://farmtogether.com/_next/static/chunks/1gt_1v3cugs_7.js",
+      "https://farmtogether.com/_next/static/chunks/3g7-seunrp_1o.js",
+      "https://farmtogether.com/_next/static/chunks/2bq4a687bcl6k.js",
+      "https://farmtogether.com/_next/static/chunks/2u7efx362thlr.js",
+      "https://farmtogether.com/_next/static/chunks/441a3-romdfqy.js",
+      "https://farmtogether.com/_next/static/IWCp-81dd8ZaBcRnO7qsj/_buildManifest.js",
+      "https://farmtogether.com/_next/static/IWCp-81dd8ZaBcRnO7qsj/_ssgManifest.js",
+      "https://farmtogether.com/_next/static/IWCp-81dd8ZaBcRnO7qsj/_clientMiddlewareManifest.js",
+      "https://farmtogether.com/_next/static/chunks/259cyqdngee4d.js",
+      "https://farmtogether.com/_next/static/chunks/2emj69oq9ojgf.js",
+      "https://farmtogether.com/_next/static/chunks/3tpq7kx1m33cj.js",
+      "https://farmtogether.com/_next/static/chunks/0d568f3igubg1.js",
+      "https://farmtogether.com/_next/static/chunks/17_fr-x3sj0e1.js",
+      "https://farmtogether.com/_next/static/chunks/0vtn8b87lj9ph.js",
+      "https://farmtogether.com/_next/static/chunks/2pngkdmj-n_ox.js",
+      "https://farmtogether.com/_next/static/chunks/0yh0m7ndretwf.js",
+      "https://farmtogether.com/_next/static/chunks/2vgf7mr-61-v5.js",
+      "https://farmtogether.com/_next/static/chunks/11egsb36ofss0.js",
+      "https://farmtogether.com/_next/static/chunks/228g-cb2lf829.js",
+      "https://farmtogether.com/_next/static/chunks/0bm2d6v4pb5es.js"
+    ]
+  }
+}

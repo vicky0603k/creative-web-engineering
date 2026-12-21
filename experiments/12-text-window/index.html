@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 · Text window: zoom through a word into the image</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .track { height: 340vh; height: 340svh; }
+  .overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 var(--gutter) 6vh; }
+  .t-layer .overlay { will-change: transform; }
+  .overlay text { font: 400 290px/1 var(--serif); letter-spacing: -6px; } /* must fit the 1000-unit viewBox: at 330px the word clipped at 390 wide */
+  .caption { position: absolute; left: var(--gutter); bottom: 9vh; color: #fff; font: 400 var(--step-h2)/1.05 var(--serif); max-width: 15ch; opacity: 0; text-shadow: 0 2px 30px rgb(0 0 0 / .45); }
+  @media (prefers-reduced-motion: reduce) { .overlay { display: none; } .caption { opacity: 1; } }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+const tech = new URLSearchParams(location.search).get("tech") === "layer" ? "layer" : "mask";
+document.documentElement.classList.add("t-" + tech);
+addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".tabs a").forEach((a) => a.textContent === tech && a.setAttribute("aria-current", "page"));
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const word = document.querySelector("#word");
+    // Zoom into the thick left stroke of the "O": the image shows through the letters, so the origin must sit
+    // inside a stroke. (Through the counter, the screen fills with paper - measured in the first run.)
+    const o = word.getExtentOfChar(1);
+    const x = o.x + o.width * 0.1, y = o.y + o.height * 0.55;
+    // ?tech=mask (default): scale inside the mask - sharp, but the mask repaints (33 ms p95 at 4x CPU).
+    // ?tech=layer: scale the whole <svg> on the compositor - 16.8 ms, but letter edges blur from ~5x.
+    let zoom = { target: "#zoom", vars: { svgOrigin: `${x} ${y}` } };
+    if (tech === "layer") {
+      const svg = document.querySelector(".overlay"); const pt = svg.createSVGPoint(); pt.x = x; pt.y = y;
+      const p = pt.matrixTransform(svg.getScreenCTM()); const box = svg.getBoundingClientRect();
+      zoom = { target: svg, vars: { transformOrigin: `${p.x - box.left}px ${p.y - box.top}px` } };
+    }
+    gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.6 } })
+      .to(zoom.target, { scale: 38, ...zoom.vars, ease: "power3.in", duration: 0.75 })
+      .to(".overlay", { opacity: 0, duration: 0.08, ease: "none" }, 0.67)
+      .to(".caption", { opacity: 1, duration: 0.15, ease: "none" }, 0.8)
+      .to({}, { duration: 0.1 });
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Typography · text-to-image</span>
+    <h1>A word becomes the window, then the window becomes the view.</h1>
+    <p>An SVG mask cuts the letters out of a paper layer. Scroll scales the cut-out into the thick stroke of the O until the image fills the screen. Works at every width because the word sits in a "meet" viewBox.</p>
+  </header>
+  <nav class="tabs" aria-label="Technique"><a href="?tech=mask">mask</a><a href="?tech=layer">layer</a></nav>
+  <section class="track" aria-label="Home view">
+    <div class="stage">
+      <img decoding="async" class="fill" src="../assets/elevation-golden.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-l.webp 1170w, ../assets/elevation-golden.webp 1941w" sizes="100vw" width="1941" height="2200" alt="Towers at golden hour">
+      <svg class="overlay" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <mask id="cut" maskUnits="userSpaceOnUse" x="-20000" y="-20000" width="40000" height="40000">
+            <rect x="-20000" y="-20000" width="40000" height="40000" fill="#fff"/>
+            <g id="zoom"><text id="word" x="500" y="610" text-anchor="middle" fill="#000">HOME</text></g>
+          </mask>
+        </defs>
+        <rect x="-20000" y="-20000" width="40000" height="40000" fill="#f3efe7" mask="url(#cut)"/>
+      </svg>
+      <p class="caption">Every floor opens to the river.</p>
+    </div>
+  </section>
+  <section class="note"><span class="eyebrow">Cost</span><p>Two techniques. <b>mask</b> scales the word inside the SVG mask: sharp at every zoom, but the mask repaints each frame (33 ms p95 at 4x CPU, phone). <b>layer</b> scales the whole SVG on the compositor: 16.8 ms, but the letter edges go soft and stepped from about 5x. Sharp wins for a signature moment, so mask stays the default and the effect stays desktop-first. The mask repaints while scaling. Keep it to one signature use per page and zoom into the thickest stroke of a heavy letter (O, D): zooming through a counter fills the screen with paper.</p></section>
+</main>
+</body>
+</html>

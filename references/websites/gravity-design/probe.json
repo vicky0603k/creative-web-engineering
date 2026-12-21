@@ -1,0 +1,288 @@
+{
+  "url": "https://gravity-design.de/",
+  "probedAt": "2026-12-18T15:33:10.349Z",
+  "desktop": {
+    "loadMs": 69878,
+    "errors": [],
+    "title": "gravity — Gorden Koschel — strategy · concept · design",
+    "pageHeightVh": 13.3,
+    "libs": {
+      "gsap": true,
+      "ScrollTrigger": true,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "MG12, Helvetica, Arial, sans-serif 700 20px/normal ls:2.8px",
+      "h2": "MG12, Helvetica, Arial, sans-serif 700 74.88px/71.136px ls:0.3744px",
+      "p": "MG12, Helvetica, Arial, sans-serif 400 20px/normal ls:2px",
+      "body": "MG12, Helvetica, Arial, sans-serif 400 16px/normal ls:normal",
+      "nav": "MG12, Helvetica, Arial, sans-serif 400 16px/normal ls:normal"
+    },
+    "fontFaces": [
+      "MG12 400",
+      "MG12 700"
+    ],
+    "headings": [
+      "gorden koschel",
+      "agentive by design.",
+      "Bio/"
+    ],
+    "sections": 4,
+    "sticky": [
+      "canvas#bgTiefe.om-bg-tiefe",
+      "section#boldSection.om-bold.is-collapsing",
+      "div.om-section-bg",
+      "section.om-section",
+      "div.om-bio-licht",
+      "h2.om-bio-label",
+      "h3.om-bio-key",
+      "p.om-bio-text",
+      "h3.om-bio-key",
+      "p.om-bio-text",
+      "h3.om-bio-key",
+      "p.om-bio-text"
+    ],
+    "fixed": [
+      "div.om-tiefe",
+      "svg#svg",
+      "svg#brand",
+      "nav#nav.om-nav.is-da",
+      "div#orbitBack.orbit-layer",
+      "div#orbitFront.orbit-layer",
+      "div#karteBu.om-karte-bu.om-bu",
+      "div#karteAufl.om-karte-aufl",
+      "div#filmTasten.om-film-tasten-fest",
+      "button#galerieSchalter.om-galerie-schalter",
+      "div#galerie.om-galerie",
+      "div#streifen.om-streifen",
+      "div#constellation.om-constellation.is-paused",
+      "div.om-kasten-ebene",
+      "div#mitteHuelle.om-mitte-huelle"
+    ],
+    "clipPath": [
+      "section#boldSection.om-bold.is-collapsing circle(1515.57px at 50% 50%)"
+    ],
+    "mixBlend": [
+      "footer#fuss.om-fuss.is-da difference"
+    ],
+    "objectFit": [],
+    "images": {
+      "count": 1,
+      "lazy": 1,
+      "srcset": 0,
+      "formats": [],
+      "upscaled": []
+    },
+    "videos": [],
+    "canvas": 1,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://gravity-design.de/js/gsap.min.js",
+      "https://gravity-design.de/js/ScrollTrigger.min.js",
+      "https://gravity-design.de/js/lenis.min.js"
+    ]
+  },
+  "mobile": {
+    "loadMs": 27353,
+    "errors": [],
+    "title": "gravity — Gorden Koschel — strategy · concept · design",
+    "pageHeightVh": 14,
+    "libs": {
+      "gsap": true,
+      "ScrollTrigger": true,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "MG12, Helvetica, Arial, sans-serif 700 48px/normal ls:6.72px",
+      "h2": "MG12, Helvetica, Arial, sans-serif 700 42.9px/40.755px ls:0.2145px",
+      "p": "MG12, Helvetica, Arial, sans-serif 400 48px/normal ls:4.8px",
+      "body": "MG12, Helvetica, Arial, sans-serif 400 16px/normal ls:normal",
+      "nav": "MG12, Helvetica, Arial, sans-serif 400 16px/normal ls:normal"
+    },
+    "fontFaces": [
+      "MG12 400",
+      "MG12 700"
+    ],
+    "headings": [
+      "gorden koschel",
+      "agentive by design.",
+      "Bio/"
+    ],
+    "sections": 4,
+    "sticky": [
+      "canvas#bgTiefe.om-bg-tiefe",
+      "section#boldSection.om-bold",
+      "div.om-bio-licht",
+      "div.om-bio-halt.om-bio-halt--label",
+      "div.om-bio-block",
+      "div.om-bio-block",
+      "div.om-bio-block",
+      "div.om-kontakt-buehne.is-ende"
+    ],
+    "fixed": [
+      "div.om-tiefe",
+      "svg#svg",
+      "svg#brand",
+      "nav#nav.om-nav.is-da",
+      "div#karteBu.om-karte-bu.om-bu",
+      "div#karteAufl.om-karte-aufl",
+      "div#filmTasten.om-film-tasten-fest",
+      "button#galerieSchalter.om-galerie-schalter",
+      "div#galerie.om-galerie",
+      "div#streifen.om-streifen",
+      "div.om-streifen-pfeile",
+      "div.om-kasten-ebene",
+      "footer#fuss.om-fuss.is-da",
+      "div.om-drehen",
+      "div.om-cursor"
+    ],
+    "clipPath": [
+      "section#boldSection.om-bold circle(0px at 50% 50%)"
+    ],
+    "mixBlend": [
+      "footer#fuss.om-fuss.is-da difference"
+    ],
+    "objectFit": [
+      "fill 50% 50%"
+    ],
+    "images": {
+      "count": 13,
+      "lazy": 11,
+      "srcset": 0,
+      "formats": [
+        ".webp",
+        ".jpg"
+      ],
+      "upscaled": []
+    },
+    "videos": [
+      {
+        "src": "https://gravity-design.de/videos/gewobag-2021-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/gewobag-2021-voll.mp4",
+        "autoplay": false,
+        "muted": false,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/adc-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/adc.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/gewobag-2023-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/gewobag-2023-voll.mp4",
+        "autoplay": false,
+        "muted": false,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/telefonica-2017-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/telefonica-2017-voll.mp4",
+        "autoplay": false,
+        "muted": false,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/telefonica-2017-scroll-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/telefonica-2017-scroll-voll.mp4",
+        "autoplay": false,
+        "muted": false,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/mlp-2015-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/mlp-2015-voll.mp4",
+        "autoplay": false,
+        "muted": false,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/bosch-2015-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://gravity-design.de/videos/bosch-2015-voll.mp4",
+        "autoplay": false,
+        "muted": false,
+        "loop": true,
+        "poster": false
+      }
+    ],
+    "canvas": 1,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://gravity-design.de/js/gsap.min.js",
+      "https://gravity-design.de/js/ScrollTrigger.min.js",
+      "https://gravity-design.de/js/lenis.min.js"
+    ]
+  }
+}

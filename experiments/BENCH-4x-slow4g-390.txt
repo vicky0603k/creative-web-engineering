@@ -1,0 +1,30 @@
+CPU 4x · network slow4g · 390px · median of 3 runs · frame ms (60 fps = 16.7)
+p50   p95    max    >50ms  LoAF(max)    LCP    url
+16.7  16.8   50     1      0(0)         2492   http://localhost:5192/01-line-mask-reveal/
+16.7  16.7   17     0      0(0)         1444   http://localhost:5192/02-clip-reveal/
+16.7  16.7   17     0      0(0)         2204   http://localhost:5192/03-hero-expand/
+16.7  16.8   17     0      0(0)         1432   http://localhost:5192/04-horizontal-gallery/
+16.7  16.8   17     0      0(0)         1452   http://localhost:5192/05-stacked-cards/
+16.7  16.8   17     0      0(0)         1484   http://localhost:5192/06-sticky-story/
+16.7  16.7   17     0      0(0)         1432   http://localhost:5192/07-parallax/
+16.7  16.8   17     0      0(0)         1448   http://localhost:5192/08-hover-preview-magnetic/
+16.7  16.7   17     0      0(0)         1488   http://localhost:5192/09-section-overlap/
+16.7  16.7   17     0      0(0)         1436   http://localhost:5192/10-reveal-from-behind/
+16.7  16.8   67     2      2(82)        3092   http://localhost:5192/11-mask-lab/
+16.7  33.3   67     1      1(59)        1816   http://localhost:5192/12-text-window/
+16.7  16.7   33     0      0(0)         3616   http://localhost:5192/13-image-to-image/
+16.7  16.8   33     0      0(0)         2924   http://localhost:5192/14-colour-chapters/
+16.7  16.8   17     0      0(0)         1664   http://localhost:5192/15-word-fill/
+16.7  33.4   50     0      0(0)         1548   http://localhost:5192/16-image-sequence/
+16.7  16.7   17     0      0(0)         1876   http://localhost:5192/17-video-scrub/
+16.7  16.7   17     0      0(0)         1616   http://localhost:5192/18-mobile-cta-bar/
+16.7  16.7   17     0      0(0)         5160   http://localhost:5192/19-swipe-story/
+16.7  16.7   17     0      0(0)         1488   http://localhost:5192/20-chapter-nav/
+16.7  16.7   17     0      0(0)         1752   http://localhost:5192/21-grade-in/
+16.7  16.7   33     0      1(51)        2448   http://localhost:5192/22-hero-to-card/
+
+Re-run after leading 19 with a light slide and fetchpriority high/low on 11, 13, 14 (median of 3):
+16.7  16.8   17     0      0(0)         1844   http://localhost:5192/19-swipe-story/
+16.7  16.7   33     0      0(0)         2896   http://localhost:5192/13-image-to-image/
+16.7  16.8   33     0      0(0)         2644   http://localhost:5192/11-mask-lab/
+16.7  16.7   17     0      0(0)         2812   http://localhost:5192/14-colour-chapters/

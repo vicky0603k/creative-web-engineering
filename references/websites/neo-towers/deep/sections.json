@@ -1,0 +1,72 @@
+[
+ {
+  "tag": "DIV",
+  "cls": "hx-curtain tr-win-curtain",
+  "id": "",
+  "h": 2250,
+  "head": "The One Above All"
+ },
+ {
+  "tag": "SECTION",
+  "cls": "tr-win",
+  "id": "",
+  "h": 3150,
+  "head": "Where architecture meets the horizon, and nature meets home."
+ },
+ {
+  "tag": "DIV",
+  "cls": "tour",
+  "id": "arrival",
+  "h": 5760,
+  "head": "Nature is your neighbour."
+ },
+ {
+  "tag": "DIV",
+  "cls": "cl lsx",
+  "id": "life",
+  "h": 7200,
+  "head": "A vehicle-free podium."
+ },
+ {
+  "tag": "SECTION",
+  "cls": "hm",
+  "id": "residences",
+  "h": 900,
+  "head": ""
+ },
+ {
+  "tag": "SECTION",
+  "cls": "cx",
+  "id": "location",
+  "h": 4680,
+  "head": ""
+ },
+ {
+  "tag": "SECTION",
+  "cls": "sl",
+  "id": "specifications",
+  "h": 884,
+  "head": "Specifications."
+ },
+ {
+  "tag": "SECTION",
+  "cls": "vo",
+  "id": "home-owners",
+  "h": 1026,
+  "head": ""
+ },
+ {
+  "tag": "SECTION",
+  "cls": "ct",
+  "id": "construction",
+  "h": 1890,
+  "head": ""
+ },
+ {
+  "tag": "SECTION",
+  "cls": "fq",
+  "id": "faq",
+  "h": 1265,
+  "head": ""
+ }
+]

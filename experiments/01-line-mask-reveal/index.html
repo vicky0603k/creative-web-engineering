@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Line-mask headline reveal</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* Hide split targets only when JS runs and motion is allowed; failsafe shows them after 3s if GSAP never loads. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-split] { visibility: hidden; animation: failsafe 0s 3s forwards; }
+  }
+  @keyframes failsafe { to { visibility: visible; } }
+  .hero { min-height: 100svh; display: grid; align-content: end; gap: 28px; padding-block: 120px 9vh; }
+  .hero h1 { font-size: var(--step-display); max-width: 14ch; }
+  .hero p { max-width: 42ch; color: var(--muted); font-size: 1.1rem; }
+  .chapter { padding-block: 22vh; display: grid; gap: 18px; border-top: 1px solid var(--line); }
+  .chapter h2 { font-size: var(--step-h2); max-width: 20ch; }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">Riverfront · Chapter one</span>
+    <h1 data-split="load">Where the river slows, the city begins.</h1>
+    <p data-split="load">Lines rise out of their own mask, so the type appears to be written into the page rather than dropped onto it.</p>
+  </section>
+  <section class="chapter wrap">
+    <span class="eyebrow">On scroll</span>
+    <h2 data-split="scroll">Each heading reveals once, when it reaches the lower fifth of the screen.</h2>
+  </section>
+  <section class="chapter wrap">
+    <span class="eyebrow">Responsive</span>
+    <h2 data-split="scroll">Resize the window: autoSplit re-measures the lines so breaks never look wrong.</h2>
+  </section>
+  <section class="chapter wrap">
+    <span class="eyebrow">Reduced motion</span>
+    <h2 data-split="scroll">With reduced motion, nothing is split and every word is simply there.</h2>
+  </section>
+</main>
+</body>
+</html>

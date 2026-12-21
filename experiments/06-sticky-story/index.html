@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Sticky image storytelling</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .lead { padding: 22vh var(--gutter) 6vh; display: grid; gap: 18px; }
+  .lead h1 { font-size: var(--step-h2); max-width: 18ch; }
+  .story { display: grid; gap: 0 5vw; padding: 0 var(--gutter); }
+  .story__media { display: none; }
+  .story__step { padding-block: 8vh; display: grid; gap: 16px; border-top: 1px solid var(--line); }
+  .story__step h2 { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem); max-width: 16ch; }
+  .story__step p { color: var(--muted); max-width: 40ch; }
+  .story__inline { aspect-ratio: 4 / 5; overflow: hidden; }
+  .story__inline img { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) {
+    .story { grid-template-columns: 5fr 6fr; }
+    .story__media { display: block; position: sticky; top: 0; height: 100vh; padding-block: 10vh; grid-column: 2; grid-row: 1 / span 4; }
+    .story__frame { position: relative; height: 100%; overflow: hidden; background: #d9d2c5; }
+    .story__shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .story__count { position: absolute; right: 20px; bottom: 16px; color: #fff; font: 400 2.4rem/1 var(--serif); mix-blend-mode: difference; }
+    .story__step { grid-column: 1; min-height: 100vh; align-content: center; border-top: 0; transition: opacity 0.5s var(--ease-out); }
+    /* Dimming only once main.js is running, so a failed script never leaves text faded */
+    .story.is-live .story__step { opacity: 0.35; }
+    .story.is-live .story__step.is-active { opacity: 1; }
+    .story__inline { display: none; }
+  }
+  .after { padding: 24vh var(--gutter); }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Sticky storytelling</span>
+    <h1>One frame holds still while the story moves past it.</h1>
+  </header>
+  <section class="story">
+    <div class="story__media" aria-hidden="true">
+      <div class="story__frame">
+        <img decoding="async" class="story__shot" loading="lazy" src="../assets/elevation-golden.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-l.webp 1170w, ../assets/elevation-golden.webp 1941w" sizes="100vw" width="1941" height="2200" alt="">
+        <img decoding="async" class="story__shot" src="../assets/amenity-pool.webp" srcset="../assets/amenity-pool-s.webp 828w, ../assets/amenity-pool-l.webp 1170w, ../assets/amenity-pool.webp 1238w" sizes="100vw" width="1238" height="2200" alt="" loading="lazy">
+        <img decoding="async" class="story__shot" src="../assets/amenity-theatre.webp" srcset="../assets/amenity-theatre-s.webp 828w, ../assets/amenity-theatre-l.webp 1170w, ../assets/amenity-theatre.webp 1600w" sizes="100vw" width="1600" height="2133" alt="" loading="lazy">
+        <img decoding="async" class="story__shot" src="../assets/elevation-dusk.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w, ../assets/elevation-dusk.webp 2200w" sizes="100vw" width="2200" height="2053" alt="" loading="lazy">
+        <span class="story__count">01</span>
+      </div>
+    </div>
+    <article class="story__step"><span class="eyebrow">01 · Arrival</span><h2>The towers catch the last of the sun.</h2><p>Each step owns one image. On phones the image sits inline above its text, because a sticky half-screen frame leaves no room to read.</p><div class="story__inline"><img decoding="async" src="../assets/elevation-golden-s.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-l.webp 1170w" width="1280" height="1451" alt="Towers at golden hour" loading="lazy"></div></article>
+    <article class="story__step"><span class="eyebrow">02 · Water</span><h2>A pool deck above the street.</h2><p>Steps dim when inactive on desktop so the eye always knows which caption belongs to the frame.</p><div class="story__inline"><img decoding="async" src="../assets/amenity-pool-s.webp" srcset="../assets/amenity-pool-s.webp 828w, ../assets/amenity-pool-l.webp 1170w" width="1238" height="2200" alt="Pool deck" loading="lazy"></div></article>
+    <article class="story__step"><span class="eyebrow">03 · Evenings</span><h2>A private screening room.</h2><p>The crossfade is opacity only in reduced-motion mode; the gentle zoom is added when motion is allowed.</p><div class="story__inline"><img decoding="async" src="../assets/amenity-theatre-s.webp" srcset="../assets/amenity-theatre-s.webp 828w, ../assets/amenity-theatre-l.webp 1170w" width="1280" height="1706" alt="Private theatre" loading="lazy"></div></article>
+    <article class="story__step"><span class="eyebrow">04 · Night</span><h2>The skyline lights up behind you.</h2><p>The counter uses mix-blend-mode: difference so it reads on light and dark frames alike.</p><div class="story__inline"><img decoding="async" src="../assets/elevation-dusk-s.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w" width="1280" height="1195" alt="Towers at dusk" loading="lazy"></div></article>
+  </section>
+  <section class="after wrap"><p class="eyebrow">End of story</p></section>
+</main>
+</body>
+</html>

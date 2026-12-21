@@ -1,0 +1,423 @@
+{
+  "url": "https://dwell.au/",
+  "probedAt": "2026-12-19T11:14:33.956Z",
+  "desktop": {
+    "loadMs": 23012,
+    "errors": [],
+    "title": "Dwell | A new way home",
+    "pageHeightVh": 1,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "bo, Georgia, serif 360 160px/147.2px ls:-4.80001px",
+      "h2": "bo, Georgia, serif 359 140.849px/108.454px ls:-8.45094px",
+      "p": "fr, monospace 400 14px/14.7px ls:-0.42px",
+      "body": "bo, Georgia, serif 360 16px/normal ls:normal",
+      "nav": "bo, Georgia, serif 360 16px/normal ls:normal"
+    },
+    "fontFaces": [
+      "bo 100 900",
+      "fr 400"
+    ],
+    "headings": [
+      "A new Anewway wayhomehome",
+      "meetmeet DwellDwell",
+      "Build Buildfor the forthefuture future",
+      "The Thefreedom freedomto move tomove",
+      "A home Ahomemade for madeforliving living",
+      "compared comparedwith traditional withtraditionalbuying buying",
+      "register your interest",
+      "Thanks for makingthe first move",
+      "your questions answered",
+      "a new anewway wayhome home",
+      "cookiepreferences"
+    ],
+    "sections": 12,
+    "sticky": [
+      "div.fab-form-chrome",
+      "header.fab-form-header"
+    ],
+    "fixed": [
+      "a.skip-link",
+      "canvas#gl",
+      "div#nav-backdrop",
+      "div#nav-viewport",
+      "section#home-comparison-disclaimer.builder-disclaimer-tooltip",
+      "nav#fab.txt-lm._ns",
+      "div.fab-backdrop",
+      "div#fab-modal-panel.fab-panel.vs",
+      "div#fab-living-state-options.form-picker-options",
+      "div#fab-trades-state-options.form-picker-options",
+      "fieldset.form-picker-options.form-checkbox-options",
+      "div#fab-enquiry-state-options.form-picker-options",
+      "div.fab-backdrop",
+      "div#ask-nat-modal-panel.fab-panel",
+      "div#sb"
+    ],
+    "clipPath": [
+      "a.button.txt-lm inset(0px 33.8047px round 1440px)",
+      "a.button.txt-lm inset(0px 41.1484px round 1440px)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "a.button.txt-lm inset(0px 47.9219px round 1440px)"
+    ],
+    "mixBlend": [
+      "track ",
+      "source ",
+      "source ",
+      "source ",
+      "source "
+    ],
+    "objectFit": [
+      "cover 50% 50%",
+      "cover 0% 50%"
+    ],
+    "images": {
+      "count": 14,
+      "lazy": 8,
+      "srcset": 12,
+      "formats": [
+        ".webp"
+      ],
+      "upscaled": [
+        {
+          "src": "https://dwell.au/assets/illustration-66dfcd2cee59c5e7.webp",
+          "natural": 411,
+          "shown": 465
+        }
+      ]
+    },
+    "videos": [
+      {
+        "src": "ernal&signature=d3a7cdc761ba92af44ffeec242cc1475314ddb2967937758a22042ef20709475",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "ernal&signature=efc32e403171d5c3f7485eb9a8fb93be1c76b0463ae53fad85cc7c4391a7f8fa",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "ernal&signature=94427d7223ad4ced86c8db5b5d1a47e62a93424cdbc9a52233029d042a58d4bc",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "ernal&signature=efc32e403171d5c3f7485eb9a8fb93be1c76b0463ae53fad85cc7c4391a7f8fa",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "https://dwell.au/assets/video-28b5047f49bb62bb.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "ernal&signature=3f3c399787226b09c494196bed341a28def0d62ca2d84d5b4d36496291eb49be",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": false,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "https://dwell.au/assets/video-353d6549ab2a8da1.webm",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "ernal&signature=88fa00bf5957546ef2d7c9258e38b0a7727423672dae240ce76cbee5a867548a",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://dwell.au/media/loader-house.webm",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": false
+      }
+    ],
+    "canvas": 1,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://dwell.au/assets/_-brxk6qqe.js"
+    ]
+  },
+  "mobile": {
+    "loadMs": 10676,
+    "errors": [],
+    "title": "Dwell | A new way home",
+    "pageHeightVh": 1,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "bo, Georgia, serif 360 55.5727px/51.1268px ls:-1.66718px",
+      "h2": "bo, Georgia, serif 359 38.1466px/29.3729px ls:-2.2888px",
+      "p": "fr, monospace 400 10px/10px ls:-0.3px",
+      "body": "bo, Georgia, serif 360 16px/normal ls:normal",
+      "nav": "bo, Georgia, serif 360 16px/normal ls:normal"
+    },
+    "fontFaces": [
+      "bo 100 900",
+      "fr 400"
+    ],
+    "headings": [
+      "A new Anewway wayhomehome",
+      "meetmeet DwellDwell",
+      "Build Buildfor the forthefuture future",
+      "The Thefreedom freedomto move tomove",
+      "A home Ahomemade for madeforliving living",
+      "compared comparedwith traditional withtraditionalbuying buying",
+      "register your interest",
+      "Thanks for makingthe first move",
+      "your questions answered",
+      "a new anewway wayhome home",
+      "cookiepreferences"
+    ],
+    "sections": 12,
+    "sticky": [
+      "div.fab-form-chrome",
+      "header.fab-form-header"
+    ],
+    "fixed": [
+      "a.skip-link",
+      "canvas#gl",
+      "div#nav-backdrop",
+      "div#nav-viewport",
+      "section#home-comparison-disclaimer.builder-disclaimer-tooltip",
+      "nav#fab.txt-lm._ns",
+      "div.fab-backdrop",
+      "div#fab-modal-panel.fab-panel.vs",
+      "div#fab-living-state-options.form-picker-options",
+      "div#fab-trades-state-options.form-picker-options",
+      "fieldset.form-picker-options.form-checkbox-options",
+      "div#fab-enquiry-state-options.form-picker-options",
+      "div.fab-backdrop",
+      "div#ask-nat-modal-panel.fab-panel",
+      "div#sb"
+    ],
+    "clipPath": [
+      "a.button.txt-lm inset(0px 33.8047px round 844px)",
+      "a.button.txt-lm inset(0px 41.1484px round 844px)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "dt.home-comparison-name inset(50%)",
+      "span.home-comparison-name inset(50%)",
+      "a.button.txt-lm inset(0px 47.9219px round 844px)"
+    ],
+    "mixBlend": [
+      "track ",
+      "source ",
+      "source ",
+      "source ",
+      "source "
+    ],
+    "objectFit": [
+      "cover 50% 50%",
+      "cover 0% 50%",
+      "fill 50% 50%"
+    ],
+    "images": {
+      "count": 14,
+      "lazy": 8,
+      "srcset": 12,
+      "formats": [
+        ".webp"
+      ],
+      "upscaled": [
+        {
+          "src": "https://dwell.au/assets/illustration-66dfcd2cee59c5e7.webp",
+          "natural": 213,
+          "shown": 240
+        }
+      ]
+    },
+    "videos": [
+      {
+        "src": "ernal&signature=d3a7cdc761ba92af44ffeec242cc1475314ddb2967937758a22042ef20709475",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "ernal&signature=efc32e403171d5c3f7485eb9a8fb93be1c76b0463ae53fad85cc7c4391a7f8fa",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "ernal&signature=94427d7223ad4ced86c8db5b5d1a47e62a93424cdbc9a52233029d042a58d4bc",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "ernal&signature=efc32e403171d5c3f7485eb9a8fb93be1c76b0463ae53fad85cc7c4391a7f8fa",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "https://dwell.au/assets/video-28b5047f49bb62bb.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "ernal&signature=3f3c399787226b09c494196bed341a28def0d62ca2d84d5b4d36496291eb49be",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": false,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "https://dwell.au/assets/video-353d6549ab2a8da1.webm",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "ernal&signature=77e708edc13092b99b65f538eea5388c2348d7323320f7623e31c9814674ca3b",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://dwell.au/media/loader-house.webm",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": false
+      }
+    ],
+    "canvas": 1,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://dwell.au/assets/_-brxk6qqe.js"
+    ]
+  }
+}

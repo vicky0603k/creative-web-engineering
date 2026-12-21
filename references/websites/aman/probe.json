@@ -1,0 +1,219 @@
+{
+  "url": "https://www.aman.com",
+  "probedAt": "2026-12-19T05:11:57.445Z",
+  "desktop": {
+    "loadMs": 19357,
+    "errors": [],
+    "title": "Aman Resorts, Hotels & Residences - Explore Luxury Destinations",
+    "pageHeightVh": 6.3,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": false,
+      "slick": true,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": null,
+      "h2": "\"Lyon Text Web\", \"Lyon Display Web\", \"Times New Roman\", serif 400 31.08px/45.066px ls:0.5px",
+      "p": "WhitneySSm, \"Lyon Display Web\", \"Times New Roman\", serif 400 9.8px/14.21px ls:normal",
+      "body": "\"Lyon Display Web\", \"Times New Roman\", serif 400 14px/20.3px ls:0.8px",
+      "nav": "WhitneySSm, \"Lyon Display Web\", \"Times New Roman\", serif 400 14px/20.3px ls:0.8px"
+    },
+    "fontFaces": [
+      "Lyon Display Web 300",
+      "Lyon Text Web 400",
+      "WhitneySSm 400"
+    ],
+    "headings": [
+      "Winter Adventures in the Alps",
+      "Seasonal Experiences",
+      "The World of Aman",
+      "More information",
+      "Destinations",
+      "Privacy Preference Center"
+    ],
+    "sections": 26,
+    "sticky": [
+      "header.main-header.is-b-visible",
+      "div#ot-sel-blk"
+    ],
+    "fixed": [
+      "div.header__top.gutter",
+      "div.search-sidebar-overlay",
+      "div.search-sidebar",
+      "div.header__global-nav",
+      "div.header__global-nav-overlay.header-menu-close",
+      "div.onetrust-pc-dark-filter.ot-fade-in",
+      "div#onetrust-banner-sdk.otCenterRounded.otRelFont",
+      "div#onetrust-pc-sdk.otPcCenter.ot-hide"
+    ],
+    "clipPath": [],
+    "mixBlend": [],
+    "objectFit": [
+      "fill 50% 50%"
+    ],
+    "images": {
+      "count": 20,
+      "lazy": 15,
+      "srcset": 75,
+      "formats": [
+        ".webp"
+      ],
+      "upscaled": []
+    },
+    "videos": [],
+    "canvas": 0,
+    "iframes": [
+      "https://www.aman.com/media/oembed?url=https%3A//vimeo.com/1229606101%3Fshare%3Dc",
+      ""
+    ],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://bat.bing.com/p/conversions/s/0.8.78",
+      "https://bat.bing.com/p/conversions/t/163001726",
+      "https://bat.bing.com/bat.js",
+      "https://www.googletagmanager.com/gtm.js",
+      "https://www.aman.com/metrics/-DOYmlnOyJCw9CnDesNiWvk8figlmmBwyZzUQtVFBb3_iM_DVcEx2A",
+      "https://www.aman.com/metrics/-DOYmlnOyJCw_CnGfcRmXfs6an97xHtrzc7eC4wdB7uh28_BMdg",
+      "https://www.aman.com/metrics/-DOYmlnOzuqk_S-8F7wAP586an97xHtrzc7eC4wdB7uh28_BMdg",
+      "https://www.aman.com/metrics/gtm.js",
+      "https://cdn-ukwest.onetrust.com/scripttemplates/otSDKStub.js",
+      "https://cdn-ukwest.onetrust.com/scripttemplates/202503.1.0/otBannerSdk.js",
+      "https://bat.bing.com/p/action/163001726.js",
+      "ps://www.aman.com/sites/default/files/js/js_a8RPYKeFDO7aXAO9BUxfhM8IfvIDJYcc9C8HyZ5yAus.js",
+      "https://www.aman.com/core/assets/vendor/jquery/jquery.min.js",
+      "ps://www.aman.com/sites/default/files/js/js_wV66pkLMXq0MraXvDwebbb2Ot76JhLVB5BfcE7ZqkJo.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/booking-bar.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/styledSelect.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/ie-polyfill.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/social-links.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/card-carousel.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/dropbutton.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/global-nav.js",
+      "ps://www.aman.com/sites/default/files/js/js_PeizTxFaMxzjWmroTpDOlDwh10rUyD-c1Pd2MjjCwNo.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/header.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/search.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/slick-slider.js",
+      "ps://www.aman.com/sites/default/files/js/js_GCo_Z4YpKr7fv3fp3vYfqo2f84cdKN_l5CwVxOnvWiE.js",
+      "https://cdn.jsdelivr.net/npm/jquery-validation@1.20.0/dist/jquery.validate.min.js",
+      "ps://www.aman.com/sites/default/files/js/js_thPUegHK8qdVwrB22qzXkWiQos4MkG1tpfY2EYnLrmU.js"
+    ]
+  },
+  "mobile": {
+    "loadMs": 16703,
+    "errors": [],
+    "title": "Aman Resorts, Hotels & Residences - Explore Luxury Destinations",
+    "pageHeightVh": 10.9,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": false,
+      "slick": true,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": null,
+      "h2": "\"Lyon Text Web\", \"Lyon Display Web\", \"Times New Roman\", serif 400 24.108px/34.9566px ls:0.5px",
+      "p": "WhitneySSm, \"Lyon Display Web\", \"Times New Roman\", serif 400 9.8px/14.21px ls:normal",
+      "body": "\"Lyon Display Web\", \"Times New Roman\", serif 400 14px/20.3px ls:0.8px",
+      "nav": "WhitneySSm, \"Lyon Display Web\", \"Times New Roman\", serif 400 14px/20.3px ls:0.8px"
+    },
+    "fontFaces": [
+      "Lyon Display Web 300",
+      "Lyon Text Web 400",
+      "WhitneySSm 400"
+    ],
+    "headings": [
+      "Winter Adventures in the Alps",
+      "Seasonal Experiences",
+      "The World of Aman",
+      "More information",
+      "Destinations",
+      "Privacy Preference Center"
+    ],
+    "sections": 26,
+    "sticky": [
+      "header.main-header.is-b-visible",
+      "div#ot-sel-blk"
+    ],
+    "fixed": [
+      "div.header__top.gutter",
+      "div.search-sidebar-overlay",
+      "div.search-sidebar",
+      "div.booking-bar-cta",
+      "div.header__global-nav",
+      "div.header__global-nav-overlay.header-menu-close",
+      "div.onetrust-pc-dark-filter.ot-fade-in",
+      "div#onetrust-banner-sdk.otCenterRounded.otRelFont",
+      "div#onetrust-pc-sdk.otPcCenter.ot-hide"
+    ],
+    "clipPath": [],
+    "mixBlend": [],
+    "objectFit": [
+      "fill 50% 50%"
+    ],
+    "images": {
+      "count": 20,
+      "lazy": 15,
+      "srcset": 75,
+      "formats": [
+        ".webp"
+      ],
+      "upscaled": []
+    },
+    "videos": [],
+    "canvas": 0,
+    "iframes": [
+      "https://www.aman.com/media/oembed?url=https%3A//vimeo.com/1229606101%3Fshare%3Dc",
+      ""
+    ],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://bat.bing.com/p/conversions/s/0.8.78",
+      "https://bat.bing.com/p/conversions/t/163001726",
+      "https://bat.bing.com/bat.js",
+      "https://www.googletagmanager.com/gtm.js",
+      "https://www.aman.com/metrics/-DOYmlnOyJCw9CnDesNiWvk8figlmmBwyZzUQtVFBb3_iMDCMdg",
+      "https://www.aman.com/metrics/-DOYmlnOyJCw_CnGfcRmXfs6an97xHtrzc7eC4wdB7uu2jHY",
+      "https://www.aman.com/metrics/-DOYmlnOzuqk_S-8F7wAP586an97xHtrzc7eC4wdB7uu2jHY",
+      "https://www.aman.com/metrics/gtm.js",
+      "https://cdn-ukwest.onetrust.com/scripttemplates/otSDKStub.js",
+      "https://cdn-ukwest.onetrust.com/scripttemplates/202503.1.0/otBannerSdk.js",
+      "https://bat.bing.com/p/action/163001726.js",
+      "ps://www.aman.com/sites/default/files/js/js_a8RPYKeFDO7aXAO9BUxfhM8IfvIDJYcc9C8HyZ5yAus.js",
+      "https://www.aman.com/core/assets/vendor/jquery/jquery.min.js",
+      "ps://www.aman.com/sites/default/files/js/js_wV66pkLMXq0MraXvDwebbb2Ot76JhLVB5BfcE7ZqkJo.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/booking-bar.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/styledSelect.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/ie-polyfill.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/social-links.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/card-carousel.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/dropbutton.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/global-nav.js",
+      "ps://www.aman.com/sites/default/files/js/js_PeizTxFaMxzjWmroTpDOlDwh10rUyD-c1Pd2MjjCwNo.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/header.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/search.js",
+      "https://www.aman.com/themes/custom/aman/assets/dist/js/slick-slider.js",
+      "ps://www.aman.com/sites/default/files/js/js_GCo_Z4YpKr7fv3fp3vYfqo2f84cdKN_l5CwVxOnvWiE.js",
+      "https://cdn.jsdelivr.net/npm/jquery-validation@1.20.0/dist/jquery.validate.min.js",
+      "ps://www.aman.com/sites/default/files/js/js_thPUegHK8qdVwrB22qzXkWiQos4MkG1tpfY2EYnLrmU.js"
+    ]
+  }
+}

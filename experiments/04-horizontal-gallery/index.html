@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Horizontal gallery (desktop scrub, mobile swipe)</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .lead { padding: 22vh var(--gutter) 8vh; display: grid; gap: 18px; }
+  .lead h1 { font-size: var(--step-h2); max-width: 18ch; }
+  /* Base = mobile-first native carousel */
+  .hgallery__stage { overflow: hidden; }
+  .hgallery__track { display: flex; gap: 16px; padding: 0 var(--gutter) 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .panel { flex: 0 0 82vw; scroll-snap-align: center; margin: 0; display: grid; gap: 10px; }
+  .panel .frame { aspect-ratio: 4 / 5; overflow: hidden; background: #d9d2c5; }
+  .panel img { width: 100%; height: 100%; object-fit: cover; }
+  .panel figcaption { display: flex; gap: 12px; align-items: baseline; }
+  .panel figcaption b { font: 400 1.35rem/1.1 var(--serif); }
+  .panel figcaption span { font-size: 0.8125rem; color: var(--muted); }
+  /* Desktop scrubbed version (class added by JS only when it runs) */
+  .hgallery.is-scrubbed .hgallery__stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+  .hgallery.is-scrubbed .hgallery__track { overflow: visible; scroll-snap-type: none; padding-bottom: 0; gap: 3vw; will-change: transform; }
+  .hgallery.is-scrubbed .panel { flex-basis: auto; width: min(34vw, 520px); }
+  .hgallery.is-scrubbed .panel:nth-child(even) { margin-top: 14vh; }
+  .after { padding: 24vh var(--gutter); }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Horizontal gallery</span>
+    <h1>Five views, one continuous walk.</h1>
+  </header>
+  <section class="hgallery" aria-label="Elevation gallery">
+    <div class="hgallery__stage">
+      <div class="hgallery__track" tabindex="0">
+        <figure class="panel"><div class="frame"><img decoding="async" src="../assets/elevation-day-s.webp" srcset="../assets/elevation-day-s.webp 828w, ../assets/elevation-day-l.webp 1170w" width="1280" height="1408" alt="Towers in daylight" loading="lazy"></div><figcaption><b>Daylight</b><span>01</span></figcaption></figure>
+        <figure class="panel"><div class="frame"><img decoding="async" src="../assets/elevation-golden-s.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-l.webp 1170w" width="1280" height="1451" alt="Towers at golden hour" loading="lazy"></div><figcaption><b>Golden hour</b><span>02</span></figcaption></figure>
+        <figure class="panel"><div class="frame"><img decoding="async" src="../assets/elevation-sunset-s.webp" srcset="../assets/elevation-sunset-s.webp 828w, ../assets/elevation-sunset-l.webp 1170w" width="1280" height="1280" alt="Towers at sunset" loading="lazy"></div><figcaption><b>Sunset</b><span>03</span></figcaption></figure>
+        <figure class="panel"><div class="frame"><img decoding="async" src="../assets/elevation-dusk-s.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w" width="1280" height="1195" alt="Towers at dusk" loading="lazy"></div><figcaption><b>Dusk</b><span>04</span></figcaption></figure>
+        <figure class="panel"><div class="frame"><img decoding="async" src="../assets/elevation-sky-s.webp" srcset="../assets/elevation-sky-s.webp 828w, ../assets/elevation-sky-l.webp 1170w" width="1280" height="1693" alt="Towers against open sky" loading="lazy"></div><figcaption><b>Open sky</b><span>05</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="after wrap"><p class="eyebrow">End of gallery</p></section>
+</main>
+</body>
+</html>

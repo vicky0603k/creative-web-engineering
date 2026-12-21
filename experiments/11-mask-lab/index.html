@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>11 · Mask lab: one reveal, five techniques</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .track { height: 320vh; height: 320svh; }
+  .stage { background: #111; }
+  .layer { position: absolute; inset: 0; overflow: hidden; }
+  .label { position: absolute; z-index: 5; left: var(--gutter); top: 8vh; color: #fff; font: 500 .8rem/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+  .label b { display: block; font: 400 var(--step-h2)/1.05 var(--serif); letter-spacing: -.02em; text-transform: none; margin-top: 10px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 var(--gutter) 6vh; }
+
+  /* Technique start states (end state = fully revealed, which is also the no-JS/reduced state) */
+  .t-mask .b, .t-mask-css .b { mask-image: linear-gradient(to top, #000 45%, transparent 55%); mask-size: 100% 200%; mask-repeat: no-repeat; mask-position: 0 100%; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .t-mask-css .track { view-timeline: --wipe; }
+      .t-mask-css .b { animation: wipe linear both; animation-timeline: --wipe; animation-range: contain 10% contain 90%; }
+      @keyframes wipe { from { mask-position: 0 0%; } to { mask-position: 0 100%; } }
+    }
+  }
+</style>
+<script>
+  const TECH = ["clip-inset", "clip-circle", "mask", "mask-css", "transform"];
+  const tech = TECH.includes(new URLSearchParams(location.search).get("tech")) ? new URLSearchParams(location.search).get("tech") : "transform";
+  document.documentElement.classList.add("t-" + tech);
+</script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  document.querySelector(".label b").textContent = tech;
+  document.querySelectorAll(".tabs a").forEach((a) => { if (a.textContent === tech) a.setAttribute("aria-current", "page"); });
+  if (tech === "mask-css") return; // pure CSS, nothing to drive
+
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const b = document.querySelector(".b");
+    const img = b.querySelector("img");
+    const st = { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.6 };
+    const from = {
+      "clip-inset": [b, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)" }],
+      "clip-circle": [b, { clipPath: "circle(0% at 50% 60%)" }, { clipPath: "circle(75% at 50% 60%)" }],
+      "mask": [b, { maskPosition: "0 0%" }, { maskPosition: "0 100%" }],
+    }[tech];
+    if (from) { gsap.fromTo(from[0], from[1], { ...from[2], ease: "none", scrollTrigger: st }); return; }
+    // transform: the window slides up while the image counter-slides, so the picture itself stays still.
+    gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: st })
+      .fromTo(b, { yPercent: 100 }, { yPercent: 0 }, 0)
+      .fromTo(img, { yPercent: -100 }, { yPercent: 0 }, 0);
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Mask lab</span>
+    <h1>The same reveal built five ways, so we can measure which one is cheapest.</h1>
+    <p>Image B wipes over image A in a sticky stage. Choose a technique, then scroll. Numbers are in TEST-REPORT.md.</p>
+  </header>
+  <nav class="tabs" aria-label="Technique">
+    <a href="?tech=transform">transform</a><a href="?tech=clip-inset">clip-inset</a><a href="?tech=clip-circle">clip-circle</a><a href="?tech=mask">mask</a><a href="?tech=mask-css">mask-css</a>
+  </nav>
+  <section class="track" aria-label="Reveal demo">
+    <div class="stage">
+      <div class="layer a"><img decoding="async" fetchpriority="high" class="fill" src="../assets/elevation-day.webp" srcset="../assets/elevation-day-s.webp 828w, ../assets/elevation-day-l.webp 1170w, ../assets/elevation-day.webp 2000w" sizes="100vw" width="2000" height="2200" alt="Towers in daylight"></div>
+      <div class="layer b"><img decoding="async" fetchpriority="low" class="fill" src="../assets/elevation-dusk.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w, ../assets/elevation-dusk.webp 2200w" sizes="100vw" width="2200" height="2053" alt="The same towers at dusk"></div>
+      <p class="label">Technique<b></b></p>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Reading the result</span>
+    <p>transform moves layers on the compositor; clip-path and mask repaint every frame. On a full-viewport layer that repaint is the cost to watch on mid-range phones.</p>
+  </section>
+</main>
+</body>
+</html>

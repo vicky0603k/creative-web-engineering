@@ -1,0 +1,130 @@
+{
+  "url": "https://archivio.garonzi1925.com/",
+  "probedAt": "2026-12-19T11:14:17.382Z",
+  "desktop": {
+    "loadMs": 22331,
+    "errors": [],
+    "title": "Archivio Garonzi",
+    "pageHeightVh": 1,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "NeueMontreal-Bold, Helvetica, sans-serif 400 43.7261px/43.7261px ls:-0.437261px",
+      "h2": null,
+      "p": "PPNeueMontrealMono-Book, monospace 400 12px/14.4px ls:-0.437261px",
+      "body": "NeueMontreal-Regular, Helvetica, sans-serif 400 12px/12px ls:normal",
+      "nav": null
+    },
+    "fontFaces": [
+      "PPNeueMontrealMono-Book normal",
+      "NeueMontreal-Bold normal",
+      "NeueMontreal-Regular normal"
+    ],
+    "headings": [
+      "Archivio"
+    ],
+    "sections": 0,
+    "sticky": [],
+    "fixed": [
+      "div#transition",
+      "div.fl-wrapper"
+    ],
+    "clipPath": [],
+    "mixBlend": [],
+    "objectFit": [
+      "fill 50% 50%"
+    ],
+    "images": {
+      "count": 93,
+      "lazy": 93,
+      "srcset": 0,
+      "formats": [
+        ".jpg"
+      ],
+      "upscaled": []
+    },
+    "videos": [],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://archivio.garonzi1925.com/_nuxt/2GT4h0HX.js"
+    ]
+  },
+  "mobile": {
+    "loadMs": 9695,
+    "errors": [],
+    "title": "Archivio Garonzi",
+    "pageHeightVh": 1,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "NeueMontreal-Bold, Helvetica, sans-serif 400 30.0005px/30.0005px ls:-0.300005px",
+      "h2": null,
+      "p": "PPNeueMontrealMono-Book, monospace 400 12px/14.4px ls:-0.300005px",
+      "body": "NeueMontreal-Regular, Helvetica, sans-serif 400 12px/12px ls:normal",
+      "nav": null
+    },
+    "fontFaces": [
+      "PPNeueMontrealMono-Book normal",
+      "NeueMontreal-Bold normal",
+      "NeueMontreal-Regular normal"
+    ],
+    "headings": [
+      "Archivio"
+    ],
+    "sections": 0,
+    "sticky": [],
+    "fixed": [
+      "div#transition",
+      "div.fl-wrapper"
+    ],
+    "clipPath": [],
+    "mixBlend": [],
+    "objectFit": [
+      "fill 50% 50%"
+    ],
+    "images": {
+      "count": 93,
+      "lazy": 93,
+      "srcset": 0,
+      "formats": [
+        ".jpg"
+      ],
+      "upscaled": []
+    },
+    "videos": [],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://archivio.garonzi1925.com/_nuxt/2GT4h0HX.js"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21 · Grade-in: images resolve from grey to colour on scroll</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .grid { display: grid; gap: 10vh; padding: 6vh var(--gutter) 20vh; }
+  .shot { margin: 0; position: relative; overflow: hidden; overflow: clip; /* clip: hidden would make .shot the view() scroller and freeze the animation */ aspect-ratio: 4 / 5; max-width: 560px; width: 100%; }
+  .shot:nth-child(even) { justify-self: end; }
+  @media (min-width: 900px) { .shot { aspect-ratio: 3 / 2; max-width: 900px; } }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shot .grey { display: none; }
+  .tabs { display: flex; gap: 8px; padding: 0 var(--gutter); flex-wrap: wrap; }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* filter: the filter is re-run on every frame of the range. */
+      .t-filter .shot .colour { animation: grade linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      @keyframes grade { from { filter: grayscale(1) blur(6px) brightness(1.08); scale: 1.06; } to { filter: none; scale: 1; } }
+      /* crossfade: the grey copy's filter is static; only its opacity animates. */
+      .t-crossfade .shot .grey { display: block; filter: grayscale(1) blur(6px) brightness(1.08); animation: fade linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      .t-crossfade .shot .colour { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      @keyframes fade { from { opacity: 1; } to { opacity: 0; } }
+      @keyframes settle { from { scale: 1.06; } to { scale: 1; } }
+    }
+  }
+</style>
+<script>
+  document.documentElement.classList.add(new URLSearchParams(location.search).get("tech") === "crossfade" ? "t-crossfade" : "t-filter");
+</script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const tech = document.documentElement.classList.contains("t-crossfade") ? "crossfade" : "filter";
+  document.querySelectorAll(".tabs a").forEach((a) => a.textContent === tech && a.setAttribute("aria-current", "page"));
+  // The grey copy reuses the colour image's URL, so it costs no extra download.
+  if (tech === "crossfade") document.querySelectorAll(".shot").forEach((f) => {
+    const g = f.querySelector(".colour").cloneNode();
+    g.className = "grey"; g.alt = ""; g.setAttribute("aria-hidden", "true");
+    f.append(g);
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Image · grade-in</span>
+    <h1>Photographs develop as they arrive: grey and soft, then colour.</h1>
+    <p>Pure CSS view timelines, no JavaScript animation. Two techniques for the same look: animate filter directly, or crossfade a static grey copy. Browsers without scroll timelines just show colour.</p>
+  </header>
+  <nav class="tabs" aria-label="Technique"><a href="?tech=filter">filter</a><a href="?tech=crossfade">crossfade</a></nav>
+  <section class="grid">
+    <figure class="shot"><img class="colour" src="../assets/amenity-theatre-s.webp" srcset="../assets/amenity-theatre-s.webp 828w, ../assets/amenity-theatre-l.webp 1170w" width="1280" height="1706" alt="Private theatre" decoding="async"></figure>
+    <figure class="shot"><img class="colour" src="../assets/amenity-garden-s.webp" srcset="../assets/amenity-garden-s.webp 828w, ../assets/amenity-garden-l.webp 1170w" width="1280" height="848" alt="Garden walk" loading="lazy" decoding="async"></figure>
+    <figure class="shot"><img class="colour" src="../assets/gift-city-s.webp" srcset="../assets/gift-city-s.webp 828w, ../assets/gift-city-l.webp 1170w" width="1280" height="864" alt="City skyline" loading="lazy" decoding="async"></figure>
+    <figure class="shot"><img class="colour" src="../assets/amenity-lounge-s.webp" srcset="../assets/amenity-lounge-s.webp 828w, ../assets/amenity-lounge-l.webp 1170w" width="1280" height="610" alt="Lounge" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+</body>
+</html>

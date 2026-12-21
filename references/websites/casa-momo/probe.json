@@ -1,0 +1,236 @@
+{
+  "url": "https://www.casamomo.at/",
+  "probedAt": "2026-12-19T11:15:28.050Z",
+  "desktop": {
+    "loadMs": 17362,
+    "errors": [],
+    "title": "Casa Momo • Boutique Apartments in Graz",
+    "pageHeightVh": 21.5,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "Inter, \"Inter Placeholder\", sans-serif 400 16px/19.2px ls:normal",
+      "h2": "\"Lay Grotesk Regular\", \"Lay Grotesk Regular Placeholder\", sans-serif 400 72px/72px ls:-0.9px",
+      "p": "\"EL PACRE Regular\", \"EL PACRE Regular Placeholder\", sans-serif 400 180px/216px ls:normal",
+      "body": "sans-serif 400 12px/normal ls:normal",
+      "nav": "sans-serif 400 12px/normal ls:normal"
+    },
+    "fontFaces": [
+      "Lay Grotesk Regular 400",
+      "EL PACRE Regular 400",
+      "Inter 400",
+      "Lay Grotesk Regular Placeholder normal",
+      "Inter Placeholder normal",
+      "EL PACRE Regular Placeholder normal"
+    ],
+    "headings": [
+      "Casa Momo – Designer Apartments in Graz",
+      "Apartments",
+      "Boutique N°1",
+      "Boutique N°2",
+      "Boutique N°3",
+      "Boutique N°4",
+      "Loft N°1",
+      "Loft N°2",
+      "Loft N°3",
+      "Garden N°1",
+      "Urban N°1",
+      "Hi, I'm Moritz",
+      "FeelatHome.Beautifully.",
+      "My Philosophy",
+      "Recent Reviews",
+      "Recent Reviews",
+      "Recent Reviews",
+      "Recent Reviews",
+      "Recent Reviews",
+      "Recent Reviews"
+    ],
+    "sections": 9,
+    "sticky": [
+      "div"
+    ],
+    "fixed": [
+      "a.casa-skip",
+      "div.framer-psvbeu-container",
+      "header.framer-bg7hsc",
+      "div.framer-1a8ghlr-container.hidden-o5o8qi",
+      "div",
+      "iframe#__framer-editorbar.status_hidden"
+    ],
+    "clipPath": [
+      "div.framer-1w6hwv7 inset(50%)",
+      "div inset(0%)"
+    ],
+    "mixBlend": [
+      "div difference",
+      "div.framer-15rwswu soft-light",
+      "div.framer-15rwswu soft-light",
+      "div.framer-15rwswu soft-light",
+      "div.framer-15rwswu soft-light",
+      "div.framer-15rwswu soft-light",
+      "div difference"
+    ],
+    "objectFit": [
+      "cover 50% 50%"
+    ],
+    "images": {
+      "count": 27,
+      "lazy": 26,
+      "srcset": 5,
+      "formats": [
+        ".jpg",
+        ".webp"
+      ],
+      "upscaled": []
+    },
+    "videos": [
+      {
+        "src": "n1voalbgqbviafn.public.blob.vercel-storage.com/Casa-Momo-Teaser-Compressed-4.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      }
+    ],
+    "canvas": 0,
+    "iframes": [
+      "https://framer.com/edit?framerSiteId=aacc1bcd51c21d4e5f0f9eea55ea52c774ac22da802"
+    ],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://events.framer.com/script",
+      "https://framerusercontent.com/sites/1bk9uGIcxVnDnwzQnwlcko/script_main.BQEjPzMl.mjs"
+    ]
+  },
+  "mobile": {
+    "loadMs": 7869,
+    "errors": [],
+    "title": "Casa Momo • Boutique Apartments in Graz",
+    "pageHeightVh": 18,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "Inter, \"Inter Placeholder\", sans-serif 400 16px/19.2px ls:normal",
+      "h2": "\"Lay Grotesk Regular\", \"Lay Grotesk Regular Placeholder\", sans-serif 400 36px/36px ls:-1px",
+      "p": "\"EL PACRE Regular\", \"EL PACRE Regular Placeholder\", sans-serif 400 54px/48.6px ls:normal",
+      "body": "sans-serif 400 12px/normal ls:normal",
+      "nav": "sans-serif 400 12px/normal ls:normal"
+    },
+    "fontFaces": [
+      "Lay Grotesk Regular 400",
+      "EL PACRE Regular 400",
+      "Inter 400",
+      "Lay Grotesk Regular Placeholder normal",
+      "Inter Placeholder normal",
+      "EL PACRE Regular Placeholder normal"
+    ],
+    "headings": [
+      "Casa Momo – Designer Apartments in Graz",
+      "Apartments",
+      "Boutique N°1",
+      "Boutique N°2",
+      "Boutique N°3",
+      "Boutique N°4",
+      "Loft N°1",
+      "Loft N°2",
+      "Loft N°3",
+      "Garden N°1",
+      "Urban N°1",
+      "Hi, I'm Moritz",
+      "FeelatHome.Beautifully.",
+      "My Philosophy",
+      "Recent Reviews",
+      "Recent Reviews",
+      "Recent Reviews",
+      "Recent Reviews",
+      "Recent Reviews",
+      "Locations"
+    ],
+    "sections": 9,
+    "sticky": [
+      "div"
+    ],
+    "fixed": [
+      "a.casa-skip",
+      "div.framer-psvbeu-container",
+      "header.framer-bg7hsc",
+      "iframe#__framer-editorbar.status_hidden"
+    ],
+    "clipPath": [
+      "div.framer-1w6hwv7 inset(50%)",
+      "div inset(0%)"
+    ],
+    "mixBlend": [
+      "div difference",
+      "div.framer-15rwswu soft-light",
+      "div.framer-15rwswu soft-light",
+      "div.framer-15rwswu soft-light",
+      "div.framer-15rwswu soft-light",
+      "div.framer-15rwswu soft-light"
+    ],
+    "objectFit": [
+      "cover 50% 50%"
+    ],
+    "images": {
+      "count": 29,
+      "lazy": 26,
+      "srcset": 6,
+      "formats": [
+        ".svg",
+        ".jpg",
+        ".webp"
+      ],
+      "upscaled": [
+        {
+          "src": "/images/Urg4dkPDgTjDQTcsFiBUcAUnQY.webp?width=1050&height=1500&scale-down-to=640",
+          "natural": 272,
+          "shown": 366
+        }
+      ]
+    },
+    "videos": [
+      {
+        "src": "gqbviafn.public.blob.vercel-storage.com/Mobile-Casa-Momo-Teaser-Compressed-2.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      }
+    ],
+    "canvas": 0,
+    "iframes": [
+      "https://framer.com/edit?framerSiteId=aacc1bcd51c21d4e5f0f9eea55ea52c774ac22da802"
+    ],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://events.framer.com/script",
+      "https://framerusercontent.com/sites/1bk9uGIcxVnDnwzQnwlcko/script_main.BQEjPzMl.mjs"
+    ]
+  }
+}

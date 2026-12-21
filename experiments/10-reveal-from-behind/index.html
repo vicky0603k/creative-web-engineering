@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 · Image revealed from behind the previous section</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* The content section scrolls away like a sheet of paper and uncovers an image that never moved.
+     Two techniques, same look:
+     A) default  — sticky underlay: the reveal block is pulled up under the previous section
+                   (negative margin) and its image is sticky inside it.
+     B) ?mode=fixed — "window" trick: the reveal block has clip-path: inset(0) and the image is
+                   position: fixed, so it is only visible through the block's box. */
+  .sheet { position: relative; z-index: 2; background: var(--paper); padding: 22vh var(--gutter) 18vh; display: grid; gap: 20px; box-shadow: 0 30px 60px rgb(0 0 0 / .18); }
+  .sheet h1 { font-size: var(--step-h2); max-width: 17ch; }
+  .sheet p { max-width: 52ch; color: var(--muted); }
+
+  .reveal { position: relative; z-index: 1; height: 200vh; height: 200svh; margin-top: -100vh; margin-top: -100svh; }
+  .reveal__img { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; } /* clip: hidden would capture view() */
+  .reveal__caption { position: absolute; left: var(--gutter); bottom: 10vh; color: #fff; font: 400 var(--step-h2)/1 var(--serif); max-width: 14ch; text-shadow: 0 2px 30px rgb(0 0 0 / .4); }
+
+  .is-fixed .reveal { height: 100vh; height: 100svh; margin-top: 0; clip-path: inset(0); }
+  .is-fixed .reveal__img { position: fixed; inset: 0; height: 100%; }
+
+  .after { position: relative; z-index: 2; background: #1b1a16; color: #efe9de; padding: 18vh var(--gutter) 30vh; display: grid; gap: 14px; }
+  .after p { color: #b9b1a3; max-width: 56ch; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Optional depth: the uncovered image settles from 1.12 to 1 — compositor-driven, no JS. */
+      /* Timeline on the tall section, not the image: a stuck sticky image barely moves in the viewport. */
+      .reveal { view-timeline: --reveal; }
+      .reveal__img img { animation: settle linear both; animation-timeline: --reveal; animation-range: entry 0% cover 50%; }
+      @keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+    }
+  }
+</style>
+<script>if (new URLSearchParams(location.search).get("mode") === "fixed") document.documentElement.classList.add("is-fixed");</script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="sheet">
+    <span class="eyebrow">Reveal from behind · zero JS</span>
+    <h1>Scroll on: this page lifts away, and the view was underneath all along.</h1>
+    <p>Default build uses a sticky underlay. Open with ?mode=fixed for the clip-path window version. Both need no JavaScript; the scale settle uses a CSS view timeline where supported.</p>
+  </section>
+  <section class="reveal" aria-label="River view">
+    <div class="reveal__img">
+      <img decoding="async" class="fill" src="../assets/elevation-dusk.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w, ../assets/elevation-dusk.webp 2200w" sizes="100vw" width="2200" height="2053" alt="Towers at dusk over the river" loading="lazy">
+      <p class="reveal__caption">It was here the whole time.</p>
+    </div>
+  </section>
+  <section class="after">
+    <span class="eyebrow">Choosing</span>
+    <p>Sticky underlay: works everywhere sticky works, image scrolls away naturally at the end. Fixed window: one fewer viewport of scroll, but fixed elements inside clipped containers have had iOS Safari quirks; test on a device before shipping.</p>
+  </section>
+</main>
+</body>
+</html>

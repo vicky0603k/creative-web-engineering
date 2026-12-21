@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15 · Word fill: a statement that fills in as you read</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .statement { padding: 30vh var(--gutter); }
+  .big { font: 400 clamp(1.7rem, 1rem + 3.4vw, 4.4rem)/1.12 var(--serif); letter-spacing: -.02em; max-width: 22ch; }
+  .statement--right .big { margin-left: auto; text-align: right; }
+  .big em { font-style: italic; color: var(--accent); }
+  .sticky .track { height: 260vh; height: 260svh; }
+  .sticky .stage { display: grid; align-content: center; padding-inline: var(--gutter); }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    document.querySelectorAll("[data-fill]").forEach((p) => {
+      const track = p.closest(".track");
+      SplitText.create(p, {
+        type: "words",
+        autoSplit: true,
+        onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.16 }, {
+          opacity: 1, ease: "none", stagger: 0.1,
+          scrollTrigger: track
+            ? { trigger: track, start: "top top", end: "bottom bottom", scrub: true }
+            : { trigger: p, start: "top 78%", end: "bottom 42%", scrub: true },
+        }),
+      });
+    });
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Typography · scrubbed reading</span>
+    <h1>Words fill from faint to full ink, paced by scroll.</h1>
+    <p>Two pacings: in normal flow (the paragraph moves while it fills) and in a sticky stage (it holds still). Reduced motion shows full ink.</p>
+  </header>
+  <section class="statement"><p class="big" data-fill>Above the river, between the water and the city's finance district, <em>every home is built around the view.</em></p></section>
+  <section class="statement statement--right"><p class="big" data-fill>The towers are designed for <em>light first</em> and everything else second.</p></section>
+  <section class="sticky">
+    <div class="track"><div class="stage"><p class="big" data-fill>Held in place, one sentence becomes the whole screen. Use this once, for the line the page is about.</p></div></div>
+  </section>
+  <section class="note"><span class="eyebrow">Cost</span><p>Opacity on inline spans stays on the compositor. SplitText autoSplit re-splits on resize and font load, so line breaks stay right after rotation.</p></section>
+</main>
+</body>
+</html>

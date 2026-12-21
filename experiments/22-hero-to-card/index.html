@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>22 · Hero closes into a card</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .track { height: 260vh; height: 260svh; }
+  .stage { background: var(--paper); }
+  .media { position: absolute; inset: 0; }
+  .hero-title { position: absolute; left: var(--gutter); bottom: 12svh; color: #fff; font: 400 var(--step-display)/1.02 var(--serif); letter-spacing: -.02em; max-width: 10ch; text-shadow: 0 2px 30px rgb(0 0 0 / .4); }
+  .intro { position: absolute; display: grid; gap: 16px; }
+  .intro h2 { font-size: var(--step-h2); max-width: 13ch; }
+  .intro p { color: var(--muted); max-width: 40ch; }
+  /* The END state is the CSS default: it is what reduced motion and no-JS see. */
+  .media { clip-path: inset(12% 6% 12% 50% round 16px); }
+  .intro { left: var(--gutter); top: 50%; transform: translateY(-50%); width: 40%; }
+  .hero-title { opacity: 0; }
+  @media (max-width: 767.98px) {
+    .media { clip-path: inset(7% 5% 40% 5% round 14px); }
+    .intro { top: auto; bottom: 7svh; transform: none; width: auto; right: var(--gutter); }
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const build = (card) => {
+    // Start full bleed with the hero title; close into the card while the intro arrives.
+    gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.6 } })
+      .fromTo(".media", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: card, ease: "power2.inOut" }, 0)
+      .fromTo(".media img", { scale: 1.12 }, { scale: 1 }, 0)
+      .fromTo(".hero-title", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.25 }, 0)
+      .fromTo(".intro > *", { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.3 }, 0.55);
+  };
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => build("inset(12% 6% 12% 50% round 16px)"));
+  mm.add("(max-width: 767.98px) and (prefers-reduced-motion: no-preference)", () => build("inset(7% 5% 40% 5% round 14px)"));
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="track" aria-label="Introduction">
+    <div class="stage">
+      <div class="media"><img decoding="async" class="fill" src="../assets/elevation-golden.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-l.webp 1170w, ../assets/elevation-golden.webp 1941w" sizes="100vw" width="1941" height="2200" alt="Towers at golden hour" fetchpriority="high"></div>
+      <p class="hero-title" aria-hidden="true">Golden hour, every evening.</p>
+      <div class="intro">
+        <span class="eyebrow">Hero → card</span>
+        <h2>The view becomes the first thing you hold.</h2>
+        <p>The full-bleed hero closes into a framed card while the introduction arrives. Desktop: the card takes the right half. Phones: the card stays on top and the text sits below it.</p>
+      </div>
+    </div>
+  </section>
+  <section class="note"><span class="eyebrow">Cost</span><p>clip-path with rounded corners repaints during the close; see the 4x CPU numbers in TEST-REPORT. The end state is plain CSS, so reduced motion and no-JS get the finished layout, not a broken one.</p></section>
+</main>
+</body>
+</html>

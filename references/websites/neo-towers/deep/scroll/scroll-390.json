@@ -1,0 +1,156 @@
+[
+ {
+  "i": 0,
+  "name": "e-390-000.png",
+  "y": 0,
+  "sec": "hx-hero",
+  "html": "data-snap= data-copy= data-win-branches="
+ },
+ {
+  "i": 1,
+  "name": "e-390-001.png",
+  "y": 1224,
+  "sec": "hx-hero",
+  "html": "data-snap= data-copy= data-win-branches= data-curtain= data-hero-away="
+ },
+ {
+  "i": 2,
+  "name": "e-390-002.png",
+  "y": 2110,
+  "sec": "tour-neighbour",
+  "html": "data-snap= data-copy= data-win-branches= data-curtain= data-hero-away="
+ },
+ {
+  "i": 3,
+  "name": "e-390-003.png",
+  "y": 3165,
+  "sec": "tour-neighbour",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 4,
+  "name": "e-390-004.png",
+  "y": 4051,
+  "sec": "tour-neighbour",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 5,
+  "name": "e-390-005.png",
+  "y": 5065,
+  "sec": "tour-neighbour",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 6,
+  "name": "e-390-006.png",
+  "y": 6078,
+  "sec": "tour-neighbour",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 7,
+  "name": "e-390-007.png",
+  "y": 7091,
+  "sec": "life-podium",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 8,
+  "name": "e-390-008.png",
+  "y": 8018,
+  "sec": "life-courts",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 9,
+  "name": "e-390-009.png",
+  "y": 9368,
+  "sec": "life-club",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 10,
+  "name": "e-390-010.png",
+  "y": 10130,
+  "sec": "life-club",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 11,
+  "name": "e-390-011.png",
+  "y": 11143,
+  "sec": "life-sky",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 12,
+  "name": "e-390-012.png",
+  "y": 12069,
+  "sec": "life-homes",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 13,
+  "name": "e-390-013.png",
+  "y": 13420,
+  "sec": "hm-title",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 14,
+  "name": "e-390-014.png",
+  "y": 14182,
+  "sec": "hm-title",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 15,
+  "name": "e-390-015.png",
+  "y": 15195,
+  "sec": "residences",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 16,
+  "name": "e-390-016.png",
+  "y": 16208,
+  "sec": "residences",
+  "html": "data-snap= data-copy= data-hero-away= data-bar-hush="
+ },
+ {
+  "i": 17,
+  "name": "e-390-017.png",
+  "y": 17133,
+  "sec": "location",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 18,
+  "name": "e-390-018.png",
+  "y": 18234,
+  "sec": "location",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 19,
+  "name": "e-390-019.png",
+  "y": 19247,
+  "sec": "home-owners",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 20,
+  "name": "e-390-020.png",
+  "y": 20410,
+  "sec": "construction",
+  "html": "data-snap= data-copy= data-hero-away="
+ },
+ {
+  "i": 21,
+  "name": "e-390-021.png",
+  "y": 21273,
+  "sec": "fq-q-6",
+  "html": "data-snap= data-copy= data-hero-away="
+ }
+]

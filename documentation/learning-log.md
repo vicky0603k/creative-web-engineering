@@ -1,0 +1,133 @@
+# Learning log
+
+Append newest first. Only record what was actually done.
+
+## 2026-12-18 — Foundation session
+
+**Studied:** GOATED UI frontend-atlas (SKILL.md, reference map, audit scripts); official gsap-skills (structure, performance, ScrollTrigger refresh); Lenis GSAP sync and SplitText 3.13+ API (Context7); frontend-inspo-mcp and awwwards-collection (README/structure/licence).
+
+**Analysed sites (with browser evidence):** Westin Residences Gurugram, Neo Towers (incl. motion-audit), Saddbhumi, Gravity Design → `references/websites/README.md`.
+
+**Built + tested:** 8 lab experiments (`experiments/`), audited at 1440 and 390, normal and reduced motion → `experiments/TEST-REPORT.md`.
+
+**Worked:**
+- CSS sticky stage + scrubbed timeline: CLS 0. Same animation with `pin: true`: CLS 1.43 / 1.49. Reproduced GOATED's claim; Neo Towers shows the same failure live (1.01).
+- Mobile-first horizontal gallery: native scroll-snap by default, scrub only added by JS on ≥ 900 px.
+- SplitText `mask: "lines"` + `autoSplit` with a CSS failsafe so text never stays hidden.
+
+**Failed / fixed:**
+- First probe captured heroes after scrolling back up → Lenis and an auto popup broke it. Fixed: capture hero before scrolling.
+- `npm install` failed (network/proxy); worked around with vendored GSAP from G.I.F.T and Lenis via curl; Playwright installed from npm cache.
+- Every audit reported a 404 → favicon request; server now returns 204.
+- Lab nav pills covered mobile headings → moved to bottom.
+
+**Discovered in G.I.F.T project:** `amenity-spa.webp` (pebble texture) and `amenity-pool.webp` (competition pool) are demo images; their `-m` variants are full size (no saving).
+
+**Next:** see README roadmap.
+
+## 2026-12-19 — One Estates (solar-leased land LP, Bikaner) — build in progress
+
+**Worked:**
+- Lab 06 sticky story as the signature (Own → Lease → Earn), lab 01 line-mask on the hero only: motion-audit 1440/390, normal + reduced: CLS ≤ 0.001, 0 stuck-invisible, p95 16.8 ms.
+- Native `<details>` FAQ + `::details-content` / `interpolate-size` height transition: nothing never-visible under reduced motion (FarmTogether's custom accordion fails this).
+
+**Failed / fixed:**
+- Hero SplitText intro took ~5 s instead of ~1.7 s. Cause: Google Fonts landed mid-tween → a 529 ms font-swap frame (plus a 1.9 s first frame in headless) → GSAP lag smoothing (frames > 500 ms advance only 33 ms) stalled the timeline. Fix: start the intro on `Promise.race([document.fonts.ready, 1.5 s])`. Next project: self-host the two fonts to remove the wait entirely.
+- `text-wrap: balance` was a wrong first guess (re-split count unchanged); removed from the split h1 anyway to match lab 01.
+- Reference sites that block automation: propertyshare.in (403), hbits.co (Cloudflare); strata.co.in is a parked domain. motion-audit timed out on aman.com navigation.
+- Scenario image generation returns 402 until a card is added on the Free plan; build continued with SVG placeholders named `ph-*`.
+
+## 2026-12-19 One Estates v4 ("feel")
+
+- Client said "basic" (v2), then "no feel" (v3) even with motion in every section. What fixed it was light, not more effects: one warm golden-hour grade on every photo, film grain (static SVG feTurbulence at 6% opacity), a radial sun glow over the hero. Grade the whole set before adding motion.
+- Inline photo pills inside a headline (fixed 1.7em x 0.8em box, img clip-path opens on reveal) add warmth with zero CLS.
+- Portrait hero crop for phones via `<picture><source media>`; the `<link rel=preload>` must carry matching `media` attributes or the phone preloads the wrong file.
+- A transparent nav over a hero with a bottom stats strip: an IntersectionObserver on the hero flips too late; check the stats' top against the bar height on scroll instead.
+- motion-audit's big scroll jumps flag stagger/up reveals as "never visible"; confirm with a slow wheel walk (all reached opacity 1).
+- Pexels CDN (images.pexels.com/photos/ID/...) is fetchable; Pexels/Unsplash search pages are blocked (403).
+
+## 2026-12-19 — Mission 02: scroll, masking, section transitions, mobile-first
+
+Why One Estates wasn't good enough, as far as the system is concerned: the lab had no section-transition
+vocabulary; the rules enforced restraint but said nothing about visual rhythm; mobile guidance was a single
+line; "done" was purely technical; and building on placeholders was allowed. All five are now addressed in
+the skills (motion-lab, mobile-first-lp, visual-qa, lp-project-workflow).
+
+Built: experiments 09-22 (14 new pages; 22 pages in total, 32 implementations counting technique variants). Tools:
+frames.mjs, anim-probe.mjs, throttle-bench.mjs and responsive-sweep.mjs; Range support in serve.mjs.
+
+**Mastered** (measured, verified in a browser, and the cause understood):
+- Sticky stage vs `pin`: CLS 0 vs 1.4-1.5.
+- Section overlap (09) and reveal from behind (10): pure CSS stacking, GSAP only for depth.
+- The `overflow: hidden` + `view()` trap and its fix, `overflow: clip`, proved by computed values at
+  three scroll positions.
+- Video scrub needs byte ranges: `seekable` was [0, 0] until serve.mjs answered 206.
+
+**Tested** (works and measured, not yet used in a real project):
+- Mask techniques compared (11): the CSS mask timeline is the cleanest; GSAP mask-position spikes.
+- Image transitions (13), colour chapters (14), word fill (15), grade-in (21), hero → card (22).
+- Mobile CTA bar (18), swipe story (19), chapter pill (20).
+- Canvas sequence vs video (16/17): video holds 60 fps at 6x CPU; the canvas drops frames even with
+  ImageBitmaps at 1x pixel ratio.
+
+**Investigating:**
+- The SVG text window (12) costs p95 33 ms at 4x CPU. Try a CSS `mask-image` with an SVG text data URI.
+- One long frame at the first decode of a large image (01, 02, 05, 06, 08).
+- Whether headless canvas rasterises on the GPU: `chrome://gpu` is blocked in Playwright, so the canvas
+  numbers may be pessimistic.
+
+**Not tested:**
+- Real iOS Safari, which matters most for video seeking and toolbar resizes; no device was available.
+- Network throttling: only CPU throttling ran, so LCP numbers are local-server numbers.
+- View Transitions (page transitions, category J), WebGL (category K), Rive/Lottie.
+
+**Deprecated:**
+- GSAP `pin: true` for LP sections.
+- Canvas image sequences on phones.
+- `overflow: hidden` on any frame that contains a `view()` animation.
+- Judging pages by audits alone: 07 passed while frozen.
+
+**Follow-up the same day (network throttling and decode):**
+- Slow 4G (Lighthouse values, `throttle-bench --net slow4g`) exposed what local runs hid: LCP 3.1-8.4 s on
+  8 pages and image-arrival stutter mid-scroll on 01, 02, 11. Causes: 1280 px q80+ phone files (up to 415 KB),
+  an eager desktop image hidden on phones (06, 599 KB wasted), a 279 KB first slide (19), no gzip in our server.
+- Fixes, each measured: phone variants at 828 / 1170 px (half the bytes, no visible loss at 1:1), gzip in
+  serve.mjs (GSAP 73 -> 29 KB), lazy on the hidden image, a light first slide plus fetchpriority. Result: 18
+  of 22 pages under 2.5 s; 11, 13, 14 at 2.6-2.9 s (one full-screen image on a 3x phone, two round trips).
+- `decoding="async"` on every image removed the ~200 ms mid-scroll frames (13: two per run -> none).
+  Audit: 06, 11 (all 5 variants), 13 (all 3) moved from FAIL to PASS.
+- Did not work: inlining the stylesheet (13: 3.7 s vs 2.9 s linked); fetchpriority alone on a strip led by a
+  279 KB image (no gain); a smaller SVG mask region on 12 (33.3 vs 33.4 ms).
+- 12 now compares mask (sharp, 33 ms) with a compositor layer (16.8 ms, edges blur from ~5x).
+
+**Process lessons:**
+- Decide device-dependent layout in CSS `@media`, not with a class a deferred script adds. 08 measured
+  CLS 0.13 in a narrow window with a mouse; it is now 0.
+- Look at frames mid-effect, not only at rest. Four bugs were invisible in at-rest screenshots: the text
+  window filled the screen with paper, a caption was sliced, a seam appeared, and a word was clipped
+  at 390 px.
+- Run throttled benchmarks 3+ times: on 2 runs, 09 showed p95 33 ms, which turned out to be noise.
+- The G.I.F.T amenity images are generic stock: pool = competition pool, spa = pebble texture. Fine as
+  lab placeholders, rejects for a real page.
+
+## 2026-12-21 — Neo Towers studied end to end
+
+Full breakdown in `references/websites/neo-towers/BREAKDOWN.md`; evidence in `references/websites/neo-towers/deep/`.
+
+**Learned (verified in their shipped code and frames):**
+- The whole thing runs without GSAP or WebGL: Next.js + Lenis + IntersectionObserver + rAF + 2D canvas.
+  Correction: Mission 1 recorded GSAP as "unknown".
+- A 6.5 s arrival intro driven by `html[data-intro]`: SVG mark → light orb on canvas → clouds part →
+  headline lit letter by letter (opacity + 10 px blur + y), all hidden from reduced motion.
+- The hero is a 63 s render film (4K 49.5 MB desktop, portrait 1080 16.5 MB phone).
+- Every amenity render is a CGI video loop; cut-out renders and a recurring natural motif carry the design.
+- Phone version redesigned, not shrunk: snap scenes, story bars, accordions, a vertical floor slider.
+
+**Corrected / not verified:**
+- Esc did not skip the intro in my headless test, and a repeat visit replayed it. This may differ on
+  a real device.
+- The window and card-expansion scroll mechanics are inferred from frames and class names; I did not
+  trace their code.
+
+**Not in our lab yet (candidates):** an arrival intro, a floor picker on a cut-out tower, a
+route-drawing map, a background-clip text window, phone story bars.

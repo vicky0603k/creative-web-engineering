@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creative Web Lab · Playground</title>
+<link rel="stylesheet" href="shared/lab.css">
+<style>
+  header { padding: 12vh var(--gutter) 4vh; display: grid; gap: 16px; }
+  header h1 { font-size: var(--step-h2); max-width: 20ch; }
+  header p { color: var(--muted); max-width: 64ch; }
+  .filters { position: sticky; top: 0; z-index: 5; background: rgb(243 239 231 / .94); backdrop-filter: blur(6px); padding: 12px var(--gutter); display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+  .filters button { flex: none; font: 500 .82rem/1 var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); min-height: 44px; padding: 0 14px; border-radius: 99px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .filters .sep { flex: none; width: 1px; background: var(--line); margin: 6px 4px; }
+  .cat { padding: 6vh var(--gutter) 0; }
+  .cat > h2 { font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem); display: flex; gap: 14px; align-items: baseline; }
+  .cat > h2 span { font: 500 .75rem/1 var(--sans); letter-spacing: .2em; color: var(--accent); }
+  .cat > p.empty { color: var(--muted); padding: 14px 0 0; font-size: .92rem; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding: 26px 0; border-top: 1px solid var(--line); margin-top: 18px; }
+  .item h3 { font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem); grid-column: 1; }
+  .item .tech { grid-column: 1; font-size: .92rem; }
+  .item .sum { grid-column: 1; color: var(--muted); max-width: 64ch; }
+  .meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .8rem; color: var(--muted); }
+  .badge { font: 600 .75rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 5px 8px; border-radius: 4px; color: #fff; }
+  .badge.keep { background: #3f6b45; } .badge.adapt { background: #8a6a3b; } .badge.replace { background: #5a4f8a; } .badge.disable { background: #8a3b3b; }
+  .perf { font-variant-numeric: tabular-nums; }
+  .links { grid-column: 2; grid-row: 1 / span 4; display: flex; gap: 8px; flex-wrap: wrap; justify-content: end; align-content: start; max-width: 340px; }
+  .links a, .links button { font: 500 .82rem/1 var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 99px; text-decoration: none; cursor: pointer; }
+  .links a:hover, .links button:hover { border-color: var(--ink); }
+  dialog { padding: 0; border: 0; background: transparent; }
+  dialog::backdrop { background: rgb(10 10 10 / .75); }
+  dialog iframe { width: 390px; height: min(844px, 86vh); border: 10px solid #111; border-radius: 36px; background: #fff; display: block; }
+  dialog form { text-align: center; margin-top: 10px; }
+  dialog form button { color: #fff; background: none; border: 1px solid #fff6; min-height: 44px; padding: 0 16px; border-radius: 99px; cursor: pointer; }
+  footer { padding: 10vh var(--gutter) 16vh; color: var(--muted); max-width: 70ch; display: grid; gap: 10px; }
+  @media (max-width: 760px) {
+    .item { grid-template-columns: 1fr; }
+    .links { grid-column: 1; grid-row: auto; justify-content: start; max-width: none; }
+    .mobile-btn { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="eyebrow">Creative Web Lab · Playground</span>
+  <h1>Scroll, image and section effects, each tested on desktop and phone.</h1>
+  <p>Every entry runs on native scroll, keeps content visible with reduced motion, was audited at 1440 and 390 px, proven to actually animate (anim-probe), and benchmarked at 390 px under 4x CPU throttling. The badge says what happens on phones: keep, adapt, replace or disable. Add <code>?lenis=1</code> to any page for smooth scroll.</p>
+</header>
+<nav class="filters" id="filters" aria-label="Filter"></nav>
+<main id="cats"></main>
+<footer>
+  <p>Perf column: frame time p95 in ms while scrolling the whole page at 390 px with CPU 4x slower (headless Chromium, a stand-in for a mid-range phone, not a real device). 16.7 ms = 60 fps. Full table: BENCH-4x-390.txt.</p>
+  <p>Not covered yet: page transitions (J) and WebGL (K). They are listed so the gap stays visible.</p>
+</footer>
+<dialog id="phone"><iframe title="Mobile preview"></iframe><form method="dialog"><button>Close</button></form></dialog>
+<script>
+  const CATS = { A: "Hero", B: "Image masking", C: "Image transitions", D: "Section transitions", E: "Horizontal scroll", F: "Sticky and pinned", G: "Parallax", H: "Typography", I: "Cursor", J: "Page transitions", K: "WebGL", L: "Mobile-only", M: "Mobile-adapted desktop" };
+  const DECISIONS = ["keep", "adapt", "replace", "disable"];
+  const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const cats = document.getElementById("cats");
+  const filters = document.getElementById("filters");
+  const dialog = document.getElementById("phone");
+  let filter = null;
+
+  const item = (x) => `
+    <li class="item" data-cat="${x.cat}" data-mobile="${x.mobile}">
+      <h3>${esc(x.title)}</h3>
+      <p class="tech">${esc(x.technique)}</p>
+      <p class="sum">${esc(x.summary)}</p>
+      <div class="meta">
+        <span><span class="badge ${x.mobile}">${x.mobile}</span> ${esc(x.mobileNote)}</span>
+        <span>${esc(x.stack)}</span>
+        ${x.perf ? `<span class="perf">4x CPU p95: ${esc(x.perf)}</span>` : ""}
+      </div>
+      <div class="links">
+        <a href="${x.slug}/">Open</a>
+        <a href="${x.slug}/?lenis=1">With Lenis</a>
+        ${(x.variants || []).map((v) => `<a href="${x.slug}/${v}">${esc(v)}</a>`).join("")}
+        <button class="mobile-btn" type="button" data-src="${x.slug}/">Phone preview</button>
+      </div>
+    </li>`;
+
+  function render(items) {
+    cats.innerHTML = Object.entries(CATS).map(([k, name]) => {
+      const mine = items.filter((x) => x.cat === k && (!filter || filter === k || filter === x.mobile));
+      if (filter && !mine.length) return "";
+      return `<section class="cat"><h2><span>${k}</span>${name}</h2>${mine.length ? `<ol class="list">${mine.map(item).join("")}</ol>` : `<p class="empty">Not built yet.</p>`}</section>`;
+    }).join("");
+  }
+
+  fetch("catalog.json").then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((items) => {
+    const used = Object.keys(CATS).filter((k) => items.some((x) => x.cat === k));
+    filters.innerHTML = `<button aria-pressed="true" data-f="">All (${items.length})</button>`
+      + used.map((k) => `<button aria-pressed="false" data-f="${k}">${k} · ${CATS[k]}</button>`).join("")
+      + `<span class="sep"></span>` + DECISIONS.map((d) => `<button aria-pressed="false" data-f="${d}">Phone: ${d}</button>`).join("");
+    filters.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      filter = b.dataset.f || null;
+      filters.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      render(items);
+    });
+    render(items);
+  }).catch((e) => { cats.textContent = `Could not load catalog.json (${e.message}). Serve this folder over HTTP: npm run lab`; });
+
+  cats.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-src]");
+    if (!btn) return;
+    dialog.querySelector("iframe").src = btn.dataset.src;
+    dialog.showModal();
+  });
+  dialog.addEventListener("close", () => { dialog.querySelector("iframe").src = "about:blank"; });
+</script>
+</body>
+</html>

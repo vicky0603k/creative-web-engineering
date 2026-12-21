@@ -1,0 +1,2114 @@
+{
+ "dom": {
+  "imgs": [
+   {
+    "sec": "sb",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "32x39",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "?",
+    "src": "flags/in.svg",
+    "nat": "200x150",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "cd-half",
+    "src": "flags/in.svg",
+    "nat": "200x150",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "hx-hero",
+    "src": "hero/film.jpg",
+    "nat": "1920x1080",
+    "shown": "406x878",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "hx-hero",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "44x53",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "hx-hero",
+    "src": "hero/dusk.webp",
+    "nat": "2400x1505",
+    "shown": "1025x643",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "tr-win",
+    "src": "neighbour/jac-tl.webp",
+    "nat": "273x171",
+    "shown": "328x206",
+    "alt": "",
+    "loading": "auto",
+    "srcset": true
+   },
+   {
+    "sec": "tr-win",
+    "src": "neighbour/jac-bl.webp",
+    "nat": "273x159",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "auto",
+    "srcset": true
+   },
+   {
+    "sec": "tr-win",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "44x53",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/jac-tl.webp",
+    "nat": "273x171",
+    "shown": "328x206",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/jac-bl.webp",
+    "nat": "273x159",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "nb-text",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "44x53",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/court-day.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "The arrival court by day: the jacaranda in full fl",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/aerial.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/aerial.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "Neo Towers by day amid the green, with Gandipet La",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/aerial.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/court-day.webp",
+    "nat": "366x476",
+    "shown": "364x453",
+    "alt": "The arrival court by day: the jacaranda in full fl",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/aerial.webp",
+    "nat": "585x359",
+    "shown": "737x453",
+    "alt": "Neo Towers by day amid the green, with Gandipet La",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/jac-tl.webp",
+    "nat": "273x171",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "neighbour/jac-bl.webp",
+    "nat": "273x159",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "life-podium",
+    "src": "neighbour/jac-tl.webp",
+    "nat": "1200x754",
+    "shown": "150x94",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-podium",
+    "src": "water/court.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-podium",
+    "src": "life-scenes/lounge.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-podium",
+    "src": "life-scenes/trackside.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-podium",
+    "src": "life-scenes/walkway.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-courts",
+    "src": "neighbour/jac-tr.webp",
+    "nat": "1200x643",
+    "shown": "150x80",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-courts",
+    "src": "courts/tennis.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-courts",
+    "src": "life-scenes/pickleball.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-courts",
+    "src": "life-scenes/petpark.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-courts",
+    "src": "life-scenes/amphitheatre.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-club",
+    "src": "neighbour/jac-tl.webp",
+    "nat": "1200x754",
+    "shown": "150x94",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-club",
+    "src": "club/club-outside.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-club",
+    "src": "life-scenes/pool.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-club",
+    "src": "life-scenes/theatre.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-club",
+    "src": "life-scenes/gym.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-sky",
+    "src": "neighbour/jac-tr.webp",
+    "nat": "1200x643",
+    "shown": "150x80",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-sky",
+    "src": "sky-offices/office.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-sky",
+    "src": "life-scenes/skycafe.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-sky",
+    "src": "life-scenes/skyscreen.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-sky",
+    "src": "life-scenes/starmap.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-homes",
+    "src": "neighbour/jac-tl.webp",
+    "nat": "1200x754",
+    "shown": "150x94",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-homes",
+    "src": "vr/hall.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-homes",
+    "src": "life-scenes/master.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-homes",
+    "src": "life-scenes/bed2.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "life-homes",
+    "src": "life-scenes/dining.webp",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "residences",
+    "src": "pool/cloud-near.webp",
+    "nat": "1280x720",
+    "shown": "468x263",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "residences",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "33x40",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "residences",
+    "src": "homes/aerial-cut.webp",
+    "nat": "1170x1203",
+    "shown": "1253x1288",
+    "alt": "Neo's two towers from the air by day: Tower B on t",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "residences",
+    "src": "homes/master-layout-sm.webp",
+    "nat": "360x327",
+    "shown": "48x44",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "41x50",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "views/orr-1280.webp",
+    "nat": "1280x720",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "views/orr-1280.webp",
+    "nat": "1280x720",
+    "shown": "0x0",
+    "alt": "The Outer Ring Road curving past Neo at dusk, the ",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/lake.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/lake.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "Sunset over Gandipet Lake",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/fd.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/fd.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "The Financial District's towers along the skyline ",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/rockwell.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/rockwell.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "Rockwell International School's building and sign",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/continental.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/continental.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "Continental Hospitals in Nanakramguda",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/amazon.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/amazon.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "Amazon's campus tower in Nanakramguda",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/microsoft.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/microsoft.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "The glass front of Microsoft's campus in Gachibowl",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/wipro.webp",
+    "nat": "446x334",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/wipro.webp",
+    "nat": "446x334",
+    "shown": "0x0",
+    "alt": "The sculpture at Wipro Circle, Gachibowli, glass o",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/oakridge.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/oakridge.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "The entrance of Oakridge International School",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/dps.webp",
+    "nat": "669x502",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/dps.webp",
+    "nat": "669x502",
+    "shown": "0x0",
+    "alt": "The Delhi Public School sign under bougainvillea",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/aig.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/aig.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "AIG Hospitals in Gachibowli at night",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/inorbit.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/inorbit.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "Inorbit Mall, Cyberabad, with its forecourt and ca",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/airport.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/airport.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "The terminal at Rajiv Gandhi International Airport",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/golf.webp",
+    "nat": "800x600",
+    "shown": "36x36",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "places/golf.webp",
+    "nat": "800x600",
+    "shown": "0x0",
+    "alt": "A green at the Hyderabad Golf Club, Golconda",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "location",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "33x40",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "specifications",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "33x40",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "vo-head",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "35x42",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "home-owners",
+    "src": "voices/narsimhulu.webp",
+    "nat": "480x600",
+    "shown": "59x59",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "home-owners",
+    "src": "voices/pradeep.webp",
+    "nat": "480x600",
+    "shown": "59x59",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "home-owners",
+    "src": "voices/shiva-indira.webp",
+    "nat": "480x514",
+    "shown": "59x59",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "home-owners",
+    "src": "voices/naveen.webp",
+    "nat": "480x600",
+    "shown": "59x59",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "home-owners",
+    "src": "voices/prabha-sundar.webp",
+    "nat": "480x600",
+    "shown": "59x59",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "ct-head",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "33x40",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "construction",
+    "src": "construction/yFjF61rpRfI.webp",
+    "nat": "960x540",
+    "shown": "296x167",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "construction",
+    "src": "construction/o0e9AcRLAsA.webp",
+    "nat": "960x540",
+    "shown": "296x167",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "construction",
+    "src": "construction/DcLylQDeUaE.webp",
+    "nat": "0x0",
+    "shown": "296x167",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "construction",
+    "src": "construction/nqj6vz598EY.webp",
+    "nat": "0x0",
+    "shown": "296x167",
+    "alt": "",
+    "loading": "lazy",
+    "srcset": false
+   },
+   {
+    "sec": "faq",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "33x40",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "?",
+    "src": "",
+    "nat": "0x0",
+    "shown": "0x0",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "ft",
+    "src": "chapters/neo-night.webp",
+    "nat": "390x487",
+    "shown": "359x1205",
+    "alt": "Neo Towers at night under the stars, above the gre",
+    "loading": "lazy",
+    "srcset": true
+   },
+   {
+    "sec": "ft",
+    "src": "brand/neo-tile.svg",
+    "nat": "82x99",
+    "shown": "28x34",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   },
+   {
+    "sec": "ft",
+    "src": "flags/in.svg",
+    "nat": "200x150",
+    "shown": "20x14",
+    "alt": "",
+    "loading": "auto",
+    "srcset": false
+   }
+  ],
+  "vids": [
+   {
+    "sec": "hx-hero",
+    "src": "hero/film-p1080.mp4?v=5",
+    "sources": "",
+    "poster": "film.jpg",
+    "dur": 63,
+    "size": "1080x1922",
+    "attrs": "muted loop playsinline preload=auto"
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "views/lake-p1080.mp4",
+    "sources": "",
+    "poster": "lake-p.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted loop playsinline preload=auto"
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "views/green-p1080.mp4",
+    "sources": "",
+    "poster": "green-p.webp",
+    "dur": 12,
+    "size": "1080x1350",
+    "attrs": "muted loop playsinline preload=auto"
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "views/orr-p1080.mp4",
+    "sources": "",
+    "poster": "orr-p.webp",
+    "dur": 12,
+    "size": "1080x1350",
+    "attrs": "muted loop playsinline preload=auto"
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "",
+    "sources": "",
+    "poster": "",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted loop playsinline preload=none"
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "",
+    "sources": "",
+    "poster": "",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted loop playsinline preload=none"
+   },
+   {
+    "sec": "tour-neighbour",
+    "src": "",
+    "sources": "",
+    "poster": "",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted loop playsinline preload=none"
+   },
+   {
+    "sec": "life-podium",
+    "src": "water/court-p1080.mp4",
+    "sources": "",
+    "poster": "court.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-podium",
+    "src": "sitout/lounge-p1080.mp4",
+    "sources": "",
+    "poster": "lounge.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-podium",
+    "src": "sitout/trackside-p1080.mp4",
+    "sources": "",
+    "poster": "trackside.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "life-podium",
+    "src": "life-day/walkway-p1080.mp4",
+    "sources": "",
+    "poster": "walkway.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "life-courts",
+    "src": "courts/tennis-p1080.mp4",
+    "sources": "",
+    "poster": "tennis.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-courts",
+    "src": "courts/pickleball-p1080.mp4",
+    "sources": "",
+    "poster": "pickleball.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-courts",
+    "src": "play/petpark-p1080.mp4?v=f1",
+    "sources": "",
+    "poster": "petpark.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "life-courts",
+    "src": "life-day/amphitheatre-p1080.mp4",
+    "sources": "",
+    "poster": "amphitheatre.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "life-club",
+    "src": "club/club-outside-p1080.mp4",
+    "sources": "",
+    "poster": "club-outside.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-club",
+    "src": "life-day/pool-p1080.mp4",
+    "sources": "",
+    "poster": "pool.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-club",
+    "src": "club/theatre-p1080.mp4",
+    "sources": "",
+    "poster": "theatre.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "life-club",
+    "src": "gym/gym-p1080.mp4",
+    "sources": "",
+    "poster": "gym.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "life-sky",
+    "src": "sky-offices/office-p1080.mp4",
+    "sources": "",
+    "poster": "office.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-sky",
+    "src": "life-day/skycafe-p1080.mp4",
+    "sources": "",
+    "poster": "skycafe.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-sky",
+    "src": "life-day/skyscreen-p1080.mp4",
+    "sources": "",
+    "poster": "skyscreen.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "life-sky",
+    "src": "life-day/starmap-p1080.mp4",
+    "sources": "",
+    "poster": "starmap.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "life-homes",
+    "src": "vr/hall-p1080.mp4",
+    "sources": "",
+    "poster": "hall.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-homes",
+    "src": "vr/master-p1080.mp4",
+    "sources": "",
+    "poster": "master.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=auto"
+   },
+   {
+    "sec": "life-homes",
+    "src": "vr/bed2-p1080.mp4",
+    "sources": "",
+    "poster": "bed2.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "life-homes",
+    "src": "vr/dining-p1080.mp4",
+    "sources": "",
+    "poster": "dining.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted playsinline preload=metadata"
+   },
+   {
+    "sec": "home-owners",
+    "src": "voices/narsimhulu-loop.mp4",
+    "sources": "",
+    "poster": "narsimhulu.webp",
+    "dur": 5,
+    "size": "480x600",
+    "attrs": "muted loop playsinline preload=none"
+   },
+   {
+    "sec": "home-owners",
+    "src": "",
+    "sources": "",
+    "poster": "pradeep.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted loop playsinline preload=none"
+   },
+   {
+    "sec": "home-owners",
+    "src": "",
+    "sources": "",
+    "poster": "shiva-indira.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted loop playsinline preload=none"
+   },
+   {
+    "sec": "home-owners",
+    "src": "",
+    "sources": "",
+    "poster": "naveen.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted loop playsinline preload=none"
+   },
+   {
+    "sec": "home-owners",
+    "src": "",
+    "sources": "",
+    "poster": "prabha-sundar.webp",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted loop playsinline preload=none"
+   },
+   {
+    "sec": "home-owners",
+    "src": "",
+    "sources": "",
+    "poster": "",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "playsinline preload=none"
+   },
+   {
+    "sec": "construction",
+    "src": "construction/neo-rising-720.mp4",
+    "sources": "",
+    "poster": "",
+    "dur": 23,
+    "size": "1281x720",
+    "attrs": "muted loop playsinline preload=auto"
+   },
+   {
+    "sec": "?",
+    "src": "",
+    "sources": "",
+    "poster": "",
+    "dur": 0,
+    "size": "0x0",
+    "attrs": "muted loop playsinline preload=none"
+   }
+  ],
+  "bgs": [
+   {
+    "sec": "hx-hero",
+    "cls": "hx-cloud hx-cloudFar",
+    "bg": "hero/cloud-far.webp"
+   },
+   {
+    "sec": "hx-hero",
+    "cls": "hx-cloud hx-cloudNear",
+    "bg": "hero/cloud-near.webp"
+   },
+   {
+    "sec": "hx-hero",
+    "cls": "hx-cloud hx-cloudVeil",
+    "bg": "hero/cloud-veil.webp"
+   },
+   {
+    "sec": "?",
+    "cls": "cl-shade cl-shade-a",
+    "bg": "club/shade-tr.webp"
+   },
+   {
+    "sec": "?",
+    "cls": "cl-shade cl-shade-b",
+    "bg": "club/shade-bl.webp"
+   },
+   {
+    "sec": "?",
+    "cls": "cl-shade cl-shade-c",
+    "bg": "club/shade-tl.webp"
+   },
+   {
+    "sec": "residences",
+    "cls": "hm-intro-title",
+    "bg": "chapters/ground-dusk-sm.webp"
+   },
+   {
+    "sec": "residences",
+    "cls": "",
+    "bg": "homes/cloud-1-soft.webp"
+   },
+   {
+    "sec": "residences",
+    "cls": "",
+    "bg": "homes/cloud-2-soft.webp"
+   },
+   {
+    "sec": "residences",
+    "cls": "",
+    "bg": "homes/cloud-3-soft.webp"
+   },
+   {
+    "sec": "residences",
+    "cls": "",
+    "bg": "homes/cloud-2-soft.webp"
+   },
+   {
+    "sec": "residences",
+    "cls": "",
+    "bg": "homes/cloud-3-soft.webp"
+   },
+   {
+    "sec": "location",
+    "cls": "cx-arrive",
+    "bg": "homes/aerial-cut-sm.webp"
+   }
+  ],
+  "audio": [],
+  "canv": [
+   {
+    "sec": "?",
+    "cls": "hx-fx",
+    "size": "487x1055",
+    "ctx": ""
+   },
+   {
+    "sec": "tr-win",
+    "cls": "tr-win-petals",
+    "size": "300x150",
+    "ctx": ""
+   },
+   {
+    "sec": "tour-neighbour",
+    "cls": "nb-petals",
+    "size": "300x150",
+    "ctx": ""
+   },
+   {
+    "sec": "location",
+    "cls": "cx-map",
+    "size": "780x1688",
+    "ctx": ""
+   },
+   {
+    "sec": "?",
+    "cls": "",
+    "size": "300x150",
+    "ctx": ""
+   }
+  ],
+  "H": 23321
+ },
+ "net": [
+  {
+   "u": "https://neotowers.in/brand/neo-tile.svg",
+   "t": "image",
+   "size": 4306,
+   "ct": "image/svg+xml",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/hero/film.jpg",
+   "t": "image",
+   "size": 67528,
+   "ct": "image/jpeg",
+   "n": 2,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/fonts/myriad-pro-regular.woff2",
+   "t": "font",
+   "size": 23877,
+   "ct": "font/woff2",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/fonts/myriad-pro-light.woff2",
+   "t": "font",
+   "size": 23100,
+   "ct": "font/woff2",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/fonts/myriad-pro-bold.woff2",
+   "t": "font",
+   "size": 24087,
+   "ct": "font/woff2",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/hero/cloud-far.webp",
+   "t": "image",
+   "size": 95862,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/hero/cloud-near.webp",
+   "t": "image",
+   "size": 99895,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/hero/cloud-veil.webp",
+   "t": "image",
+   "size": 115650,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/club/shade-bl.webp",
+   "t": "image",
+   "size": 36813,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/club/shade-tr.webp",
+   "t": "image",
+   "size": 37118,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/fonts/myriad-pro-semibold-italic.woff2",
+   "t": "font",
+   "size": 25367,
+   "ct": "font/woff2",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/fonts/myriad-pro-semibold.woff2",
+   "t": "font",
+   "size": 24119,
+   "ct": "font/woff2",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/neighbour/jac-bl.webp",
+   "t": "image",
+   "size": 351872,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/neighbour/aerial.webp",
+   "t": "image",
+   "size": 582747,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/neighbour/court-day.webp",
+   "t": "image",
+   "size": 307026,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/neighbour/jac-tl.webp",
+   "t": "image",
+   "size": 345704,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/flags/in.svg",
+   "t": "image",
+   "size": 746,
+   "ct": "image/svg+xml",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/chapters/ground-dusk-sm.webp",
+   "t": "image",
+   "size": 85978,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/hero/dusk.webp",
+   "t": "image",
+   "size": 182193,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://www.google-analytics.com/g/collect",
+   "t": "fetch",
+   "size": 554,
+   "ct": "text/plain",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/api/t",
+   "t": "fetch",
+   "size": 617,
+   "ct": "",
+   "n": 2,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/privacy",
+   "t": "fetch",
+   "size": 18454,
+   "ct": "text/x-component",
+   "n": 2,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/brand/meeka.png",
+   "t": "image",
+   "size": 11801,
+   "ct": "image/png",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/brand/globus.png",
+   "t": "image",
+   "size": 4042,
+   "ct": "image/png",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/brand/yula.png",
+   "t": "image",
+   "size": 2714,
+   "ct": "image/png",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/neighbour/views/orr-p.webp",
+   "t": "image",
+   "size": 109172,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/neighbour/views/lake-p.webp",
+   "t": "image",
+   "size": 89302,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/neighbour/views/green-p.webp",
+   "t": "image",
+   "size": 109528,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/walkway.webp",
+   "t": "image",
+   "size": 38341,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/trackside.webp",
+   "t": "image",
+   "size": 68045,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/lounge.webp",
+   "t": "image",
+   "size": 31067,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/neighbour/jac-tr.webp",
+   "t": "image",
+   "size": 260058,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/water/court.webp",
+   "t": "image",
+   "size": 187552,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/pickleball.webp",
+   "t": "image",
+   "size": 27247,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/petpark.webp",
+   "t": "image",
+   "size": 40019,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/amphitheatre.webp",
+   "t": "image",
+   "size": 45763,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/courts/tennis.webp",
+   "t": "image",
+   "size": 250285,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/hero/film-p1080.mp4",
+   "t": "media",
+   "size": 16913376,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-16913375/16913376"
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/gym.webp",
+   "t": "image",
+   "size": 36262,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/pool.webp",
+   "t": "image",
+   "size": 17090,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/theatre.webp",
+   "t": "image",
+   "size": 20186,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/club/club-outside.webp",
+   "t": "image",
+   "size": 205700,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/water/court-p1080.mp4",
+   "t": "media",
+   "size": 2666460,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-2666459/2666460"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/sitout/lounge-p1080.mp4",
+   "t": "media",
+   "size": 1474636,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1474635/1474636"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/sitout/trackside-p1080.mp4",
+   "t": "media",
+   "size": 1119125,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1119124/1119125"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/walkway-p1080.mp4",
+   "t": "media",
+   "size": 2072110,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-2072109/2072110"
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/skycafe.webp",
+   "t": "image",
+   "size": 34663,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/starmap.webp",
+   "t": "image",
+   "size": 38711,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/skyscreen.webp",
+   "t": "image",
+   "size": 57149,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/sky-offices/office.webp",
+   "t": "image",
+   "size": 173486,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/courts/tennis-p1080.mp4",
+   "t": "media",
+   "size": 1637582,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1637581/1637582"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/courts/pickleball-p1080.mp4",
+   "t": "media",
+   "size": 1465712,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1465711/1465712"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/play/petpark-p1080.mp4",
+   "t": "media",
+   "size": 2207074,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-2207073/2207074"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/amphitheatre-p1080.mp4",
+   "t": "media",
+   "size": 3054204,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-3054203/3054204"
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/master.webp",
+   "t": "image",
+   "size": 21167,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/bed2.webp",
+   "t": "image",
+   "size": 22067,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/residences/vr/hall.webp",
+   "t": "image",
+   "size": 67785,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/life-scenes/dining.webp",
+   "t": "image",
+   "size": 19732,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/club/club-outside-p1080.mp4",
+   "t": "media",
+   "size": 2066362,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-2066361/2066362"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/pool-p1080.mp4",
+   "t": "media",
+   "size": 2254705,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-2254704/2254705"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/club/theatre-p1080.mp4",
+   "t": "media",
+   "size": 944018,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-944017/944018"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/gym/gym-p1080.mp4",
+   "t": "media",
+   "size": 1051604,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1051603/1051604"
+  },
+  {
+   "u": "https://neotowers.in/media/homes/cloud-1-soft.webp",
+   "t": "image",
+   "size": 64105,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/homes/cloud-3-soft.webp",
+   "t": "image",
+   "size": 162376,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/homes/cloud-2-soft.webp",
+   "t": "image",
+   "size": 97960,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/homes/master-layout-sm.webp",
+   "t": "image",
+   "size": 17554,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/homes/aerial-cut.webp",
+   "t": "image",
+   "size": 410490,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/sky-offices/office-p1080.mp4",
+   "t": "media",
+   "size": 1861438,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1861437/1861438"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/skycafe-p1080.mp4",
+   "t": "media",
+   "size": 1462355,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1462354/1462355"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/skyscreen-p1080.mp4",
+   "t": "media",
+   "size": 853931,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-853930/853931"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/starmap-p1080.mp4",
+   "t": "media",
+   "size": 861259,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-861258/861259"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/bed2-p1080.mp4",
+   "t": "media",
+   "size": 1018030,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1018029/1018030"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/dining-p1080.mp4",
+   "t": "media",
+   "size": 2611115,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-2611114/2611115"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/hall-p1080.mp4",
+   "t": "media",
+   "size": 3160664,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-3160663/3160664"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/master-p1080.mp4",
+   "t": "media",
+   "size": 1603315,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1603314/1603315"
+  },
+  {
+   "u": "https://neotowers.in/media/tour/pool/cloud-near.webp",
+   "t": "image",
+   "size": 99895,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/lake.webp",
+   "t": "image",
+   "size": 58720,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/fd.webp",
+   "t": "image",
+   "size": 62982,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/oakridge.webp",
+   "t": "image",
+   "size": 37787,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/microsoft.webp",
+   "t": "image",
+   "size": 41048,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/wipro.webp",
+   "t": "image",
+   "size": 41094,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/airport.webp",
+   "t": "image",
+   "size": 47642,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/aig.webp",
+   "t": "image",
+   "size": 50300,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/golf.webp",
+   "t": "image",
+   "size": 57636,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/drive-map.json",
+   "t": "fetch",
+   "size": 56009,
+   "ct": "application/json",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/amazon.webp",
+   "t": "image",
+   "size": 66377,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/continental.webp",
+   "t": "image",
+   "size": 86195,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/homes/aerial-cut-sm.webp",
+   "t": "image",
+   "size": 115767,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/rockwell.webp",
+   "t": "image",
+   "size": 73800,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/tour/neighbour/views/orr-1280.webp",
+   "t": "image",
+   "size": 122924,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/dps.webp",
+   "t": "image",
+   "size": 100764,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/location/places/inorbit.webp",
+   "t": "image",
+   "size": 87856,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/voices/naveen.webp",
+   "t": "image",
+   "size": 16822,
+   "ct": "image/webp",
+   "n": 2,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/voices/shiva-indira.webp",
+   "t": "image",
+   "size": 22695,
+   "ct": "image/webp",
+   "n": 2,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/voices/pradeep.webp",
+   "t": "image",
+   "size": 15091,
+   "ct": "image/webp",
+   "n": 2,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/voices/narsimhulu.webp",
+   "t": "image",
+   "size": 16951,
+   "ct": "image/webp",
+   "n": 2,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/voices/prabha-sundar.webp",
+   "t": "image",
+   "size": 14416,
+   "ct": "image/webp",
+   "n": 2,
+   "range": ""
+  },
+  {
+   "u": "https://neotowers.in/media/construction/o0e9AcRLAsA.webp",
+   "t": "image",
+   "size": 99878,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/neighbour/views/green-p1080.mp4",
+   "t": "media",
+   "size": 1697175,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1696264/1696265"
+  },
+  {
+   "u": "https://neotowers.in/media/construction/yFjF61rpRfI.webp",
+   "t": "image",
+   "size": 79767,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/neighbour/views/orr-p1080.mp4",
+   "t": "media",
+   "size": 1591128,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-1590640/1590641"
+  },
+  {
+   "u": "https://d1h95xhi1qvyry.cloudfront.net/media/voices/narsimhulu-loop.mp4",
+   "t": "media",
+   "size": 123227,
+   "ct": "video/mp4",
+   "n": 1,
+   "range": "bytes 0-123226/123227"
+  },
+  {
+   "u": "https://neotowers.in/media/chapters/neo-night.webp",
+   "t": "image",
+   "size": 179567,
+   "ct": "image/webp",
+   "n": 1,
+   "range": ""
+  }
+ ]
+}

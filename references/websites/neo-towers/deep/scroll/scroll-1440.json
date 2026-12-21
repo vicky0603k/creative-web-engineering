@@ -1,0 +1,58 @@
+[
+ {
+  "i": 0,
+  "name": "e-1440-000.png",
+  "y": 23760,
+  "sec": "home-owners",
+  "html": "data-copy= data-hero-away="
+ },
+ {
+  "i": 1,
+  "name": "e-1440-001.png",
+  "y": 24300,
+  "sec": "construction",
+  "html": "data-copy= data-hero-away="
+ },
+ {
+  "i": 2,
+  "name": "e-1440-002.png",
+  "y": 24840,
+  "sec": "construction",
+  "html": "data-copy= data-hero-away="
+ },
+ {
+  "i": 3,
+  "name": "e-1440-003.png",
+  "y": 25380,
+  "sec": "construction",
+  "html": "data-copy= data-hero-away="
+ },
+ {
+  "i": 4,
+  "name": "e-1440-004.png",
+  "y": 25920,
+  "sec": "construction",
+  "html": "data-copy= data-hero-away="
+ },
+ {
+  "i": 5,
+  "name": "e-1440-005.png",
+  "y": 26460,
+  "sec": "faq",
+  "html": "data-copy= data-hero-away="
+ },
+ {
+  "i": 6,
+  "name": "e-1440-006.png",
+  "y": 27000,
+  "sec": "faq",
+  "html": "data-copy= data-hero-away="
+ },
+ {
+  "i": 7,
+  "name": "e-1440-007.png",
+  "y": 27540,
+  "sec": "?",
+  "html": "data-copy= data-hero-away="
+ }
+]

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17 · Video scrubbed by scroll (currentTime)</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .track { height: 400vh; height: 400svh; }
+  .stage { background: #0e0f11; }
+  video { object-position: 50% 40%; }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const video = document.querySelector("video");
+  gsap.matchMedia().add({
+    wide: "(min-width: 768px)",
+    narrow: "(max-width: 767.98px)",
+    reduced: "(prefers-reduced-motion: reduce)",
+  }, ({ conditions: c }) => {
+    if (c.reduced) return; // poster only: the film is never downloaded
+    video.src = c.wide ? "../assets/facade-scrub.mp4" : "../assets/facade-scrub-m.mp4";
+    // iOS Safari will not seek a video that has never played: play then pause once to unlock it.
+    video.play().then(() => video.pause()).catch(() => {});
+    let st;
+    const build = () => {
+      st = ScrollTrigger.create({
+        trigger: ".track", start: "top top", end: "bottom bottom", scrub: true,
+        // The file is all-intra (-g 1), so any seek decodes one frame; skip sub-frame moves anyway.
+        onUpdate: (self) => {
+          const t = self.progress * (video.duration - 0.05);
+          if (Math.abs(video.currentTime - t) > 1 / 30) video.currentTime = t;
+        },
+      });
+    };
+    if (video.readyState >= 1) build(); else video.addEventListener("loadedmetadata", build, { once: true });
+    return () => { st?.kill(); video.removeAttribute("src"); video.load(); };
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Hero · video scrub</span>
+    <h1>The same film, scrubbed as video instead of frames.</h1>
+    <p>Encoded all-intra (every frame a keyframe) so each seek decodes one frame. 3.3 MB desktop and 2.0 MB for the 4:5 mobile crop, against 3.9 / 2.3 MB for the 60-frame sequence in 16.</p>
+  </header>
+  <section class="track" aria-label="Facade film">
+    <div class="stage">
+      <video class="fill" muted playsinline preload="auto" poster="../assets/facade-poster.webp" aria-label="Camera tilts up the tower facade"></video>
+    </div>
+  </section>
+  <section class="note"><span class="eyebrow">Not verified on iOS</span><p>Real iOS Safari behaviour is not tested here (no device). Chromium results are in TEST-REPORT.md. If seeking stutters on a phone, use 16 instead.</p></section>
+</main>
+</body>
+</html>

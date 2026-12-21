@@ -1,0 +1,284 @@
+{
+  "url": "https://www.acretrader.com",
+  "probedAt": "2026-12-19T05:10:13.986Z",
+  "desktop": {
+    "loadMs": 31062,
+    "errors": [],
+    "title": "AcreTrader - Farmland Investing Simplified | Start Investing Today",
+    "pageHeightVh": 8,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "Roboto, \"Roboto Fallback\", sans-serif 700 48px/58px ls:0.3px",
+      "h2": "Roboto, \"Roboto Fallback\", sans-serif 600 24px/32px ls:0.3px",
+      "p": "Roboto, \"Roboto Fallback\", sans-serif 400 20px/30px ls:0.3px",
+      "body": "Roboto, \"Roboto Fallback\", sans-serif 400 16px/24px ls:0.3px",
+      "nav": "Roboto, \"Roboto Fallback\", sans-serif 400 16px/24px ls:0.3px"
+    },
+    "fontFaces": [
+      "Roboto 400",
+      "Roboto 500",
+      "Roboto 600",
+      "Roboto 700",
+      "Roboto Fallback normal"
+    ],
+    "headings": [
+      "Farmland Investing.Simplified.",
+      "Investors from every state are building their farmland portfolios with AcreTrade",
+      "Why Farmland?",
+      "Why AcreTrader?",
+      "Tailored Farmland Investing Strategies",
+      "Maximize your farming enterprise.",
+      "Learn About Investing in Farmland",
+      "Ready to get started?"
+    ],
+    "sections": 14,
+    "sticky": [
+      "div.osano-cm-info__info-dialog-header.osano-cm-info-dialog-header",
+      "p#705c57d3-c193-4bcd-899a-950e08ec5a68__label.osano-cm-info-dialog-header__header.osano-cm-header"
+    ],
+    "fixed": [
+      "div.fixed.w-full",
+      "div",
+      "div#hs-web-interactives-top-anchor.go2933276541.go2369186930",
+      "div#hs-web-interactives-bottom-anchor.go2933276541.go1348078617",
+      "div#hs-web-interactives-floating-top-left-anchor.go2417249464.go613305155",
+      "div#hs-web-interactives-floating-top-right-anchor.go2417249464.go471583506",
+      "div#hs-web-interactives-floating-bottom-left-anchor.go2417249464.go3921366393",
+      "div#hs-web-interactives-floating-bottom-right-anchor.go2417249464.go3967842156",
+      "div#d7581c1d-7631-4fd9-be1c-ce33095e5864.osano-cm-window__dialog.osano-cm-dialog",
+      "div#705c57d3-c193-4bcd-899a-950e08ec5a68.osano-cm-window__info-dialog.osano-cm-info-dialog",
+      "div.osano-cm-info-dialog__info.osano-cm-info"
+    ],
+    "clipPath": [
+      "image url(\"#circleView\")",
+      "caption.sr-only inset(50%)",
+      "span.sr-only inset(50%)",
+      "span.sr-only inset(50%)"
+    ],
+    "mixBlend": [
+      "source "
+    ],
+    "objectFit": [
+      "fill 50% 50%",
+      "cover 50% 50%"
+    ],
+    "images": {
+      "count": 30,
+      "lazy": 27,
+      "srcset": 9,
+      "formats": [
+        ".svg",
+        ".jpg"
+      ],
+      "upscaled": []
+    },
+    "videos": [
+      {
+        "src": "https://acretrader.com/video/introVideo.mp4",
+        "autoplay": false,
+        "muted": false,
+        "loop": false,
+        "poster": true
+      }
+    ],
+    "canvas": 1,
+    "iframes": [
+      "",
+      ""
+    ],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://js.hs-banner.com/v2/4542047/banner.js",
+      "https://js.hscollectedforms.net/collectedforms.js",
+      "https://js.hubspot.com/web-interactives-embed.js",
+      "https://js.hs-analytics.net/analytics/1797656700000/4542047.js",
+      "https://tags.srv.stackadapt.com/events.js",
+      "https://www.googletagmanager.com/gtm.js",
+      "https://www.googleadservices.com/pagead/conversion_async.js",
+      "https://connect.facebook.net/signals/config/696378654058548",
+      "https://connect.facebook.net/en_US/fbevents.js",
+      "//cdn.segment.com/next-integrations/integrations/vendor/commons.1b78f84a8c1751144d06.js.gz",
+      "https://js.hs-scripts.com/4542047.js",
+      "m/next-integrations/integrations/google-tag-manager/2.5.3/google-tag-manager.dynamic.js.gz",
+      "https://cdn.segment.com/next-integrations/integrations/adwords/2.5.3/adwords.dynamic.js.gz",
+      "ment.com/next-integrations/integrations/facebook-pixel/2.11.5/facebook-pixel.dynamic.js.gz",
+      "https://cdn.segment.com/next-integrations/actions/hubspot-web/2d7ac172c2469481acdb.js",
+      "ttps://cdn.segment.com/next-integrations/actions/google-ec-plugins/42b6bdc364f3619e68ee.js",
+      "https://acretrader.com/_next/static/chunks/3pctr4brg7c84.js",
+      "https://acretrader.com/_next/static/chunks/07i8j3yel-9g6.js",
+      "https://acretrader.com/_next/static/chunks/3u-f2o_jddyj1.js",
+      "https://acretrader.com/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "https://acretrader.com/_next/static/chunks/2h2xss7ncbag0.js",
+      "https://acretrader.com/_next/static/chunks/31_uwgaev-uof.js",
+      "https://acretrader.com/_next/static/chunks/2ji8edbvb1b5-.js",
+      "https://acretrader.com/_next/static/chunks/2191i_qosh9js.js",
+      "https://acretrader.com/_next/static/chunks/0c5826r_tym5n.js",
+      "https://acretrader.com/_next/static/chunks/0q65jb26vtstu.js",
+      "https://acretrader.com/_next/static/chunks/0f1jpjx7t7_be.js",
+      "https://acretrader.com/_next/static/chunks/0i3csnyr6xadr.js",
+      "https://acretrader.com/_next/static/chunks/21sw5h3pl5-yg.js",
+      "https://acretrader.com/osano.js",
+      "https://acretrader.com/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "https://acretrader.com/_next/static/chunks/2e-55jdpa8cir.js",
+      "https://acretrader.com/_next/static/chunks/0bshnxsjfhysq.js",
+      "https://acretrader.com/_next/static/chunks/0kvmzn8dmgz03.js",
+      "https://acretrader.com/_next/static/chunks/10ze8k0annyzs.js",
+      "https://acretrader.com/_next/static/chunks/0sf7pyjd-ibso.js",
+      "https://acretrader.com/_next/static/chunks/2tddk52qep_38.js",
+      "https://acretrader.com/_next/static/chunks/0jc3ha_pgxwrc.js",
+      "https://acretrader.com/_next/static/chunks/2yamd3k367jqt.js",
+      "https://acretrader.com/_next/static/chunks/2my1ubt61yf6s.js"
+    ]
+  },
+  "mobile": {
+    "loadMs": 22852,
+    "errors": [],
+    "title": "AcreTrader - Farmland Investing Simplified | Start Investing Today",
+    "pageHeightVh": 12.1,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "Roboto, \"Roboto Fallback\", sans-serif 700 30px/40px ls:0.3px",
+      "h2": "Roboto, \"Roboto Fallback\", sans-serif 600 20px/28px ls:0.3px",
+      "p": "Roboto, \"Roboto Fallback\", sans-serif 400 20px/30px ls:0.3px",
+      "body": "Roboto, \"Roboto Fallback\", sans-serif 400 16px/24px ls:0.3px",
+      "nav": "Roboto, \"Roboto Fallback\", sans-serif 400 16px/24px ls:0.3px"
+    },
+    "fontFaces": [
+      "Roboto 400",
+      "Roboto 500",
+      "Roboto 600",
+      "Roboto 700"
+    ],
+    "headings": [
+      "Farmland Investing.Simplified.",
+      "Investors from every state are building their farmland portfolios with AcreTrade",
+      "Why Farmland?",
+      "Why AcreTrader?",
+      "Tailored Farmland Investing Strategies"
+    ],
+    "sections": 8,
+    "sticky": [
+      "div.osano-cm-info__info-dialog-header.osano-cm-info-dialog-header",
+      "p#9787feb3-76a4-4bdd-b8ab-465c12382ce8__label.osano-cm-info-dialog-header__header.osano-cm-header"
+    ],
+    "fixed": [
+      "div.fixed.w-full",
+      "div",
+      "div#hs-web-interactives-top-anchor.go2933276541.go2369186930",
+      "div#hs-web-interactives-bottom-anchor.go2933276541.go1348078617",
+      "div#hs-web-interactives-floating-top-left-anchor.go2417249464.go613305155",
+      "div#hs-web-interactives-floating-top-right-anchor.go2417249464.go471583506",
+      "div#hs-web-interactives-floating-bottom-left-anchor.go2417249464.go3921366393",
+      "div#hs-web-interactives-floating-bottom-right-anchor.go2417249464.go3967842156",
+      "div#fecb0a90-6b38-4c0b-bf02-c3ef92de9a8c.osano-cm-window__dialog.osano-cm-dialog",
+      "div#9787feb3-76a4-4bdd-b8ab-465c12382ce8.osano-cm-window__info-dialog.osano-cm-info-dialog",
+      "div.osano-cm-info-dialog__info.osano-cm-info"
+    ],
+    "clipPath": [
+      "image url(\"#circleView\")",
+      "caption.sr-only inset(50%)"
+    ],
+    "mixBlend": [
+      "source "
+    ],
+    "objectFit": [
+      "fill 50% 50%",
+      "cover 50% 50%"
+    ],
+    "images": {
+      "count": 23,
+      "lazy": 20,
+      "srcset": 6,
+      "formats": [
+        ".svg",
+        ".jpg"
+      ],
+      "upscaled": []
+    },
+    "videos": [
+      {
+        "src": "https://acretrader.com/video/introVideo.mp4",
+        "autoplay": false,
+        "muted": false,
+        "loop": false,
+        "poster": true
+      }
+    ],
+    "canvas": 1,
+    "iframes": [
+      "",
+      ""
+    ],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://js.hs-banner.com/v2/4542047/banner.js",
+      "https://js.hscollectedforms.net/collectedforms.js",
+      "https://js.hubspot.com/web-interactives-embed.js",
+      "https://js.hs-analytics.net/analytics/1797656700000/4542047.js",
+      "https://tags.srv.stackadapt.com/events.js",
+      "https://www.googletagmanager.com/gtm.js",
+      "https://www.googleadservices.com/pagead/conversion_async.js",
+      "https://connect.facebook.net/signals/config/696378654058548",
+      "https://connect.facebook.net/en_US/fbevents.js",
+      "//cdn.segment.com/next-integrations/integrations/vendor/commons.1b78f84a8c1751144d06.js.gz",
+      "https://js.hs-scripts.com/4542047.js",
+      "m/next-integrations/integrations/google-tag-manager/2.5.3/google-tag-manager.dynamic.js.gz",
+      "https://cdn.segment.com/next-integrations/integrations/adwords/2.5.3/adwords.dynamic.js.gz",
+      "ment.com/next-integrations/integrations/facebook-pixel/2.11.5/facebook-pixel.dynamic.js.gz",
+      "https://cdn.segment.com/next-integrations/actions/hubspot-web/2d7ac172c2469481acdb.js",
+      "ttps://cdn.segment.com/next-integrations/actions/google-ec-plugins/42b6bdc364f3619e68ee.js",
+      "https://acretrader.com/_next/static/chunks/3pctr4brg7c84.js",
+      "https://acretrader.com/_next/static/chunks/07i8j3yel-9g6.js",
+      "https://acretrader.com/_next/static/chunks/3u-f2o_jddyj1.js",
+      "https://acretrader.com/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "https://acretrader.com/_next/static/chunks/2h2xss7ncbag0.js",
+      "https://acretrader.com/_next/static/chunks/31_uwgaev-uof.js",
+      "https://acretrader.com/_next/static/chunks/2ji8edbvb1b5-.js",
+      "https://acretrader.com/_next/static/chunks/2191i_qosh9js.js",
+      "https://acretrader.com/_next/static/chunks/0c5826r_tym5n.js",
+      "https://acretrader.com/_next/static/chunks/0q65jb26vtstu.js",
+      "https://acretrader.com/_next/static/chunks/0f1jpjx7t7_be.js",
+      "https://acretrader.com/_next/static/chunks/0i3csnyr6xadr.js",
+      "https://acretrader.com/_next/static/chunks/21sw5h3pl5-yg.js",
+      "https://acretrader.com/osano.js",
+      "https://acretrader.com/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "https://acretrader.com/_next/static/chunks/0kvmzn8dmgz03.js",
+      "https://acretrader.com/_next/static/chunks/10ze8k0annyzs.js",
+      "https://acretrader.com/_next/static/chunks/0sf7pyjd-ibso.js",
+      "https://acretrader.com/_next/static/chunks/2tddk52qep_38.js",
+      "https://acretrader.com/_next/static/chunks/2yamd3k367jqt.js",
+      "https://acretrader.com/_next/static/chunks/1frfahwt1ftbw.js",
+      "https://acretrader.com/_next/static/chunks/1mfetcnmv9xxg.js",
+      "https://acretrader.com/_next/static/chunks/2x9b97xq4r1rk.js",
+      "https://acretrader.com/_next/static/chunks/2pzr8c6-sg2xx.js"
+    ]
+  }
+}

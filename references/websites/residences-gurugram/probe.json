@@ -1,0 +1,217 @@
+{
+  "url": "https://www.theresidencesgurugram.com/",
+  "probedAt": "2026-12-18T15:34:55.344Z",
+  "desktop": {
+    "loadMs": 17073,
+    "errors": [],
+    "title": "Westin Residences Gurugram | Branded Premium Residences",
+    "pageHeightVh": 14.4,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "freigdisproboo, \"freigdisproboo Fallback\" 400 60px/66px ls:normal",
+      "h2": "freigdisproboo, \"freigdisproboo Fallback\" 400 60px/66px ls:normal",
+      "p": "graphikStarwood, \"graphikStarwood Fallback\" 400 16px/20px ls:-0.4px",
+      "body": "graphikStarwood, \"graphikStarwood Fallback\" 400 16px/24px ls:normal",
+      "nav": "graphikStarwood, \"graphikStarwood Fallback\" 400 16px/24px ls:normal"
+    },
+    "fontFaces": [
+      "freigdisproboo 400",
+      "graphikStarwood 400"
+    ],
+    "headings": [
+      "A Dynamic New Era",
+      "A Life And Legacy For Tomorrow",
+      "Home of India's Most Iconic Residential Lifestyle Experience",
+      "Welcome to Our Site",
+      "The Epicentre of India's Future of Commerce, Community and Connection",
+      "Explore India’s Finest Residence And The World’s First Of Its Kind",
+      "Life Without Compromise",
+      "The World at Your Reach",
+      "A Landmark FirstA Lifestyle Like No Other",
+      "World-class Amenities Centered Around Wellness, Recreation & Dining",
+      "Hotel-Inspired Concierge Services Tailored to Your Needs",
+      "Essence",
+      "of Well-being",
+      "Come home to a hotel-inspired residence and a way of life that harnesses the opt",
+      "Register Your Interest",
+      "Register Your Interest"
+    ],
+    "sections": 0,
+    "sticky": [],
+    "fixed": [
+      "nav.w-full.transition-all",
+      "div.fixed.right-0",
+      "button",
+      "div.fixed.inset-0",
+      "div.fixed.inset-0",
+      "button"
+    ],
+    "clipPath": [
+      "span.lyt-visually-hidden inset(50%)"
+    ],
+    "mixBlend": [],
+    "objectFit": [
+      "fill 50% 50%",
+      "cover 58% 18%",
+      "cover 50% 50%"
+    ],
+    "images": {
+      "count": 14,
+      "lazy": 13,
+      "srcset": 14,
+      "formats": [
+        ".webp"
+      ],
+      "upscaled": [
+        {
+          "src": "age?url=%2Fimages%2FWhiteland%2B103%2B-%2BClub%2BDrop%2BOff_Web.webp&w=1920&q=60",
+          "natural": 1200,
+          "shown": 1360
+        },
+        {
+          "src": "xt/image?url=%2Fimages%2FWhiteland%2B103%2B-%2BLilly%2BPond_Web.webp&w=1920&q=60",
+          "natural": 1200,
+          "shown": 1360
+        },
+        {
+          "src": "ext/image?url=%2Fimages%2FWestinRes%2B2-4-25-530-Enhanced-NR_Web.webp&w=750&q=70",
+          "natural": 720,
+          "shown": 816
+        }
+      ]
+    },
+    "videos": [],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://www.googletagmanager.com/gtag/js",
+      "https://www.googletagmanager.com/gtag/js",
+      "https://connect.facebook.net/signals/config/2480296015816497",
+      "https://connect.facebook.net/en_US/fbevents.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/4bd1b696-cf72ae8a39fa05aa.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/964-13036fef2dc48ea1.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/main-app-4386a9c7b0e384aa.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/73-d93f91331cec0487.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/874-88e24f0e286df0b2.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/790-cf7a3bbc9f9c9c7b.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/672-dcf8baf5eaad4305.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/app/layout-def886d2634abf61.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/polyfills-42372ed130431b0a.js",
+      "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18234073060/",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/webpack-d6f5c638603dd194.js",
+      "https://www.googletagmanager.com/gtm.js",
+      "https://www.googletagmanager.com/gtag/js",
+      "https://cdn.jsdelivr.net/gh/paulirish/lite-youtube-embed@master/src/lite-yt-embed.js"
+    ]
+  },
+  "mobile": {
+    "loadMs": 18750,
+    "errors": [],
+    "title": "Westin Residences Gurugram | Branded Premium Residences",
+    "pageHeightVh": 11.6,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": false,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "freigdisproboo, \"freigdisproboo Fallback\" 400 48px/48px ls:normal",
+      "h2": "freigdisproboo, \"freigdisproboo Fallback\" 400 48px/48px ls:normal",
+      "p": "graphikStarwood, \"graphikStarwood Fallback\" 400 16px/20px ls:-0.4px",
+      "body": "graphikStarwood, \"graphikStarwood Fallback\" 400 16px/24px ls:normal",
+      "nav": "graphikStarwood, \"graphikStarwood Fallback\" 400 16px/24px ls:normal"
+    },
+    "fontFaces": [
+      "freigdisproboo 400",
+      "graphikStarwood 400"
+    ],
+    "headings": [
+      "A Dynamic New Era",
+      "A Life And Legacy For Tomorrow",
+      "Home of India's Most Iconic Residential Lifestyle Experience",
+      "Welcome to Our Site",
+      "The Epicentre of India's Future of Commerce, Community and Connection",
+      "Explore India’s Finest Residence And The World’s First Of Its Kind",
+      "Life Without Compromise",
+      "The World at Your Reach",
+      "A Landmark FirstA Lifestyle Like No Other",
+      "World-class Amenities Centered Around Wellness, Recreation & Dining",
+      "Hotel-Inspired Concierge Services Tailored to Your Needs",
+      "Essence",
+      "of Well-being",
+      "Come home to a hotel-inspired residence and a way of life that harnesses the opt",
+      "Register Your Interest"
+    ],
+    "sections": 0,
+    "sticky": [],
+    "fixed": [
+      "nav.w-full.transition-all",
+      "div.fixed.right-0"
+    ],
+    "clipPath": [
+      "span.lyt-visually-hidden inset(50%)"
+    ],
+    "mixBlend": [],
+    "objectFit": [
+      "cover 58% 18%",
+      "cover 50% 50%"
+    ],
+    "images": {
+      "count": 13,
+      "lazy": 12,
+      "srcset": 13,
+      "formats": [
+        ".webp"
+      ],
+      "upscaled": []
+    },
+    "videos": [],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://www.googletagmanager.com/gtag/js",
+      "https://www.googletagmanager.com/gtag/js",
+      "https://connect.facebook.net/signals/config/2480296015816497",
+      "https://connect.facebook.net/en_US/fbevents.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/4bd1b696-cf72ae8a39fa05aa.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/964-13036fef2dc48ea1.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/main-app-4386a9c7b0e384aa.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/73-d93f91331cec0487.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/polyfills-42372ed130431b0a.js",
+      "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18234073060/",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/370b0802.c0f5ee9223473d58.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/437.c4efeb0bad4fd187.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/45.4a215f6735a15aa0.js",
+      "https://www.theresidencesgurugram.com/_next/static/chunks/webpack-d6f5c638603dd194.js",
+      "https://www.googletagmanager.com/gtm.js",
+      "https://www.googletagmanager.com/gtag/js",
+      "https://cdn.jsdelivr.net/gh/paulirish/lite-youtube-embed@master/src/lite-yt-embed.js"
+    ]
+  }
+}

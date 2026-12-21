@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Stacked amenity cards</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .lead { padding: 22vh var(--gutter) 10vh; display: grid; gap: 18px; }
+  .lead h1 { font-size: var(--step-h2); max-width: 16ch; }
+  .stack { padding: 0 var(--gutter) 20vh; display: grid; gap: 6vh; }
+  /* Pure CSS stacking: each card sticks a little lower than the previous one. */
+  .card { position: sticky; top: calc(8vh + var(--i) * 18px); height: 78vh; height: 78svh; }
+  .card__inner { height: 100%; display: grid; grid-template-columns: 1.4fr 1fr; background: #1d1b17; color: #efe9de; overflow: hidden; transform-origin: 50% 0; will-change: transform; }
+  .card__inner img { width: 100%; height: 100%; object-fit: cover; }
+  .card__text { padding: clamp(24px, 4vw, 56px); display: grid; align-content: space-between; gap: 24px; }
+  .card__text h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); }
+  .card__text p { color: #b9b1a3; max-width: 34ch; }
+  .card__shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  @media (max-width: 760px) {
+    .card { top: calc(70px + var(--i) * 10px); height: 72svh; }
+    .card__inner { grid-template-columns: 1fr; grid-template-rows: 1.3fr auto; min-height: 0; }
+    .card__inner img { min-height: 0; }
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Amenities</span>
+    <h1>Each space settles behind the next.</h1>
+  </header>
+  <section class="stack">
+    <article class="card" style="--i:0"><div class="card__inner"><img decoding="async" src="../assets/amenity-pool.webp" srcset="../assets/amenity-pool-s.webp 828w, ../assets/amenity-pool-l.webp 1170w, ../assets/amenity-pool.webp 1238w" sizes="100vw" width="1238" height="2200" alt="Pool deck" loading="lazy"><div class="card__text"><span class="eyebrow">01</span><div><h2>Pool deck</h2><p>Placeholder copy: describe the space in one sentence of real project facts.</p></div></div></div><div class="card__shade"></div></article>
+    <article class="card" style="--i:1"><div class="card__inner"><img decoding="async" src="../assets/amenity-spa.webp" srcset="../assets/amenity-spa-s.webp 828w, ../assets/amenity-spa-l.webp 1170w, ../assets/amenity-spa.webp 1238w" sizes="100vw" width="1238" height="2200" alt="Spa" loading="lazy"><div class="card__text"><span class="eyebrow">02</span><div><h2>Spa</h2><p>Placeholder copy: describe the space in one sentence of real project facts.</p></div></div></div><div class="card__shade"></div></article>
+    <article class="card" style="--i:2"><div class="card__inner"><img decoding="async" src="../assets/amenity-lounge.webp" srcset="../assets/amenity-lounge-s.webp 828w, ../assets/amenity-lounge-l.webp 1170w, ../assets/amenity-lounge.webp 1698w" sizes="100vw" width="1698" height="809" alt="Residents' lounge" loading="lazy"><div class="card__text"><span class="eyebrow">03</span><div><h2>Lounge</h2><p>Placeholder copy: describe the space in one sentence of real project facts.</p></div></div></div><div class="card__shade"></div></article>
+    <article class="card" style="--i:3"><div class="card__inner"><img decoding="async" src="../assets/amenity-garden.webp" srcset="../assets/amenity-garden-s.webp 828w, ../assets/amenity-garden-l.webp 1170w, ../assets/amenity-garden.webp 1600w" sizes="100vw" width="1600" height="1060" alt="Landscaped garden" loading="lazy"><div class="card__text"><span class="eyebrow">04</span><div><h2>Garden</h2><p>Placeholder copy: describe the space in one sentence of real project facts.</p></div></div></div><div class="card__shade"></div></article>
+  </section>
+</main>
+</body>
+</html>

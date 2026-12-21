@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>16 · Canvas image sequence scrubbed by scroll</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .track { height: 400vh; height: 400svh; }
+  .stage { background: #0e0f11; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .meter { position: absolute; right: var(--gutter); top: 6vh; color: #fff; font: 500 .75rem/1 var(--sans); letter-spacing: .16em; font-variant-numeric: tabular-nums; opacity: .8; }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+const FRAMES = 60;
+// Redraw cost scales with canvas pixels. Measured at 4x CPU, 390 px: dpr 1 -> p95 33 ms, 1.5 -> 50 ms, 2 -> 83 ms.
+// Default 1; ?dpr= overrides for comparison.
+const MAX_DPR = Number(new URLSearchParams(location.search).get("dpr")) || 1;
+
+addEventListener("DOMContentLoaded", () => {
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const meter = document.querySelector(".meter");
+
+  function fit() {
+    const dpr = Math.min(devicePixelRatio, MAX_DPR);
+    canvas.width = Math.round(canvas.clientWidth * dpr);
+    canvas.height = Math.round(canvas.clientHeight * dpr);
+  }
+
+  // object-fit: cover, drawn by hand.
+  function draw(bmp) {
+    const s = Math.max(canvas.width / bmp.width, canvas.height / bmp.height);
+    const w = bmp.width * s, h = bmp.height * s;
+    ctx.drawImage(bmp, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+  }
+
+  function run(dir, reduced) {
+    // Frames are decoded to ImageBitmaps off the main thread. Drawing a plain <img decoding="async"> decodes it on the main
+    // thread at first draw: measured p50 50 ms / p95 150 ms per frame at 4x CPU, 390 px. Bitmaps fix that.
+    const frames = new Array(FRAMES).fill(null);
+    let alive = true;
+    const state = { frame: reduced ? FRAMES - 1 : 0 };
+    const render = () => {
+      // Nearest decoded frame at or before the target: a slow network gives a coarser scrub, never a blank canvas.
+      for (let i = Math.round(state.frame); i >= 0; i--) if (frames[i]) { draw(frames[i]); break; }
+      meter.textContent = `${String(Math.round(state.frame) + 1).padStart(2, "0")} / ${FRAMES}`;
+    };
+    const load = (i) => fetch(`../assets/${dir}/f${String(i + 1).padStart(3, "0")}.webp`)
+      .then((r) => { if (!r.ok) throw new Error(`frame ${i + 1}: HTTP ${r.status}`); return r.blob(); })
+      .then(createImageBitmap)
+      .then((bmp) => { if (!alive) return bmp.close(); frames[i] = bmp; if (i === Math.round(state.frame) || i === 0) render(); })
+      .catch((e) => console.warn("image sequence:", e.message)); // a missing frame degrades the scrub, it must not break the page
+    fit();
+    const order = reduced ? [FRAMES - 1] : [0, FRAMES - 1, ...Array.from({ length: FRAMES - 2 }, (_, i) => i + 1)];
+    order.forEach(load);
+    const tween = reduced ? null : gsap.to(state, {
+      frame: FRAMES - 1, snap: "frame", ease: "none", onUpdate: render,
+      scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.5, onRefresh: () => { fit(); render(); } },
+    });
+    return () => { alive = false; tween?.kill(); frames.forEach((b) => b?.close()); };
+  }
+
+  gsap.matchMedia().add({
+    wide: "(min-width: 768px)",
+    narrow: "(max-width: 767.98px)", // matchMedia only fires when at least one condition matches
+    reduced: "(prefers-reduced-motion: reduce)",
+  }, (c) => run(c.conditions.wide ? "seq" : "seq-m", c.conditions.reduced));
+});
+</script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Hero · frame sequence</span>
+    <h1>Sixty frames of film, scrubbed by scroll on a canvas.</h1>
+    <p>Desktop loads 1280-wide landscape frames (3.9 MB); phones load a 720-wide 4:5 crop (2.3 MB). Reduced motion gets the final frame as a still.</p>
+  </header>
+  <section class="track" aria-label="Facade film">
+    <div class="stage">
+      <canvas role="img" aria-label="Camera tilts up the tower facade"></canvas>
+      <p class="meter" aria-hidden="true"></p>
+    </div>
+  </section>
+  <section class="note"><span class="eyebrow">Cost</span><p>Every frame downloads up front, so this belongs to one signature moment and never above the LCP. Frames are pre-decoded to ImageBitmaps and the canvas runs at 1x pixel ratio; even so, at 4x CPU it drops frames where the same film as video (17) holds 60 fps. On phones, prefer 17.</p></section>
+</main>
+</body>
+</html>

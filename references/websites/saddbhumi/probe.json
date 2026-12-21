@@ -1,0 +1,213 @@
+{
+  "url": "https://saddbhumi.com/",
+  "probedAt": "2026-12-18T15:34:50.197Z",
+  "desktop": {
+    "loadMs": 19901,
+    "errors": [
+      "Clerk: Failed to load Clerk JS, failed to load script: https://clerk.saddbhumi.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js\n\n(code=\"failed_to_load_"
+    ],
+    "title": "Saddbhumi — Land for Sale in Gandhinagar, Ahmedabad & Gujarat",
+    "pageHeightVh": 4.5,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, serif 400 69px/76.59px ls:-2.07px",
+      "h2": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, serif 400 37.44px/41.5584px ls:-1.1232px",
+      "p": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, \"Times New Roman\", serif 400 20.16px/30.24px ls:-0.4032px",
+      "body": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, \"Times New Roman\", serif 400 16px/24px ls:normal",
+      "nav": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, \"Times New Roman\", serif 400 16px/16px ls:normal"
+    },
+    "fontFaces": [
+      "interTight 400 700",
+      "interTight Fallback normal",
+      "gelasio 400 700",
+      "gelasio Fallback normal"
+    ],
+    "headings": [
+      "Some invest in property.You invest in legacy.",
+      "Explore the Growing Network of Premium Developments and Communities Across Gujar",
+      "Opportunities That Shape the Future"
+    ],
+    "sections": 4,
+    "sticky": [],
+    "fixed": [
+      "header.nav-shell.fixed",
+      "button.language-toggle"
+    ],
+    "clipPath": [
+      "image url(\"#pin-clip-gandhinagar\")",
+      "image url(\"#pin-clip-mehsana\")",
+      "image url(\"#pin-clip-sabarkantha\")",
+      "p.sr-only inset(50%)"
+    ],
+    "mixBlend": [
+      "source "
+    ],
+    "objectFit": [
+      "contain 50% 50%",
+      "cover 50% 82%"
+    ],
+    "images": {
+      "count": 9,
+      "lazy": 8,
+      "srcset": 9,
+      "formats": [
+        ".png"
+      ],
+      "upscaled": [
+        {
+          "src": "https://saddbhumi.com/_next/image?url=%2Ffooter.png&w=1920&q=75",
+          "natural": 1254,
+          "shown": 1440
+        }
+      ]
+    },
+    "videos": [
+      {
+        "src": "https://saddbhumi.com/video/hero-bg-1920.webm",
+        "autoplay": true,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      }
+    ],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://saddbhumi.com/_next/static/chunks/14ou3g8cu37fk.js",
+      "https://saddbhumi.com/_next/static/chunks/15i6l4xzphnxy.js",
+      "https://saddbhumi.com/_next/static/chunks/34udaucpi5k0-.js",
+      "https://saddbhumi.com/_next/static/chunks/26g4tn5b226u5.js",
+      "https://saddbhumi.com/_next/static/chunks/turbopack-2-lqs09m26n1-.js",
+      "https://saddbhumi.com/_next/static/chunks/33t46atd3n2zd.js",
+      "https://saddbhumi.com/_next/static/chunks/1pxh9fh4ioqeu.js",
+      "https://saddbhumi.com/_next/static/chunks/38q-m96lgxgsp.js",
+      "https://saddbhumi.com/_next/static/chunks/0kvfgi3h-79h4.js",
+      "https://saddbhumi.com/_next/static/chunks/1oudsy7gmuxco.js",
+      "https://saddbhumi.com/_next/static/chunks/2nf0a8dww_5ww.js",
+      "https://saddbhumi.com/_next/static/chunks/366i-vi05fifz.js",
+      "https://saddbhumi.com/_next/static/chunks/3kdbdm40ib8og.js",
+      "https://saddbhumi.com/_next/static/chunks/1q10-xn72c_cd.js",
+      "https://saddbhumi.com/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "https://saddbhumi.com/_next/static/chunks/0cd1inkfjlt0q.js",
+      "https://saddbhumi.com/_next/static/chunks/22t9tusvfib5g.js",
+      "https://saddbhumi.com/_next/static/chunks/1edfvwc5_eck-.js",
+      "static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "https://analytics.exlaso.in/script.js"
+    ]
+  },
+  "mobile": {
+    "loadMs": 20379,
+    "errors": [
+      "Clerk: Failed to load Clerk JS, failed to load script: https://clerk.saddbhumi.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js\n\n(code=\"failed_to_load_"
+    ],
+    "title": "Saddbhumi — Land for Sale in Gandhinagar, Ahmedabad & Gujarat",
+    "pageHeightVh": 5,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, serif 400 29.6px/32.856px ls:-0.888px",
+      "h2": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, serif 400 28px/31.08px ls:-0.84px",
+      "p": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, \"Times New Roman\", serif 400 16px/24px ls:-0.32px",
+      "body": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, \"Times New Roman\", serif 400 16px/24px ls:normal",
+      "nav": "gelasio, \"gelasio Fallback\", Gelasio, Georgia, \"Times New Roman\", serif 400 16px/16px ls:normal"
+    },
+    "fontFaces": [
+      "interTight 400 700",
+      "interTight Fallback normal",
+      "gelasio 400 700",
+      "gelasio Fallback normal"
+    ],
+    "headings": [
+      "Some invest in property.You invest in legacy.",
+      "Explore the Growing Network of Premium Developments and Communities Across Gujar",
+      "Opportunities That Shape the Future"
+    ],
+    "sections": 4,
+    "sticky": [],
+    "fixed": [
+      "header.nav-shell.fixed",
+      "button.language-toggle"
+    ],
+    "clipPath": [
+      "image url(\"#pin-clip-gandhinagar\")",
+      "image url(\"#pin-clip-mehsana\")",
+      "image url(\"#pin-clip-sabarkantha\")",
+      "p.sr-only inset(50%)"
+    ],
+    "mixBlend": [
+      "source "
+    ],
+    "objectFit": [
+      "cover 50% 82%"
+    ],
+    "images": {
+      "count": 9,
+      "lazy": 8,
+      "srcset": 9,
+      "formats": [
+        ".png"
+      ],
+      "upscaled": []
+    },
+    "videos": [
+      {
+        "src": "https://saddbhumi.com/video/hero-bg-1920.webm",
+        "autoplay": true,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      }
+    ],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://saddbhumi.com/_next/static/chunks/14ou3g8cu37fk.js",
+      "https://saddbhumi.com/_next/static/chunks/15i6l4xzphnxy.js",
+      "https://saddbhumi.com/_next/static/chunks/34udaucpi5k0-.js",
+      "https://saddbhumi.com/_next/static/chunks/26g4tn5b226u5.js",
+      "https://saddbhumi.com/_next/static/chunks/turbopack-2-lqs09m26n1-.js",
+      "https://saddbhumi.com/_next/static/chunks/33t46atd3n2zd.js",
+      "https://saddbhumi.com/_next/static/chunks/1pxh9fh4ioqeu.js",
+      "https://saddbhumi.com/_next/static/chunks/38q-m96lgxgsp.js",
+      "https://saddbhumi.com/_next/static/chunks/0kvfgi3h-79h4.js",
+      "https://saddbhumi.com/_next/static/chunks/1oudsy7gmuxco.js",
+      "https://saddbhumi.com/_next/static/chunks/2nf0a8dww_5ww.js",
+      "https://saddbhumi.com/_next/static/chunks/366i-vi05fifz.js",
+      "https://saddbhumi.com/_next/static/chunks/3kdbdm40ib8og.js",
+      "https://saddbhumi.com/_next/static/chunks/1q10-xn72c_cd.js",
+      "https://saddbhumi.com/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "https://saddbhumi.com/_next/static/chunks/1edfvwc5_eck-.js",
+      "static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "https://analytics.exlaso.in/script.js"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>18 · Mobile sticky enquiry bar</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .hero { position: relative; height: 100vh; height: 100svh; color: #fff; }
+  .hero h1 { position: absolute; left: var(--gutter); bottom: 14svh; font-size: var(--step-display); max-width: 10ch; text-shadow: 0 2px 30px rgb(0 0 0 / .4); }
+  .block { padding: 12vh var(--gutter); display: grid; gap: 16px; max-width: 64ch; }
+  .block p { color: var(--muted); }
+  .tall { height: 120vh; background: linear-gradient(#e9e3d7, #f3efe7); }
+  form { display: grid; gap: 12px; max-width: 420px; }
+  label { display: grid; gap: 6px; font-size: .9rem; }
+  input { font: inherit; padding: 14px; border: 1px solid var(--line); border-radius: 4px; background: #fff; min-height: 48px; }
+  form button { min-height: 48px; font: 600 1rem var(--sans); background: var(--ink); color: var(--paper); border: 0; border-radius: 4px; }
+
+  /* The bar: phones only. Off-screen until the hero has gone; off again while the form is on screen. */
+  .cta-bar { position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgb(22 20 15 / .94); backdrop-filter: blur(8px);
+    transform: translateY(110%); transition: transform .35s var(--ease-out); }
+  .cta-bar.is-on { transform: none; }
+  .cta-bar a { display: grid; place-items: center; min-height: 48px; border-radius: 4px; font: 600 .95rem/1 var(--sans); text-decoration: none; }
+  .cta-bar .primary { background: var(--paper); color: var(--ink); }
+  .cta-bar .secondary { color: var(--paper); border: 1px solid rgb(243 239 231 / .35); }
+  body:has(.cta-bar.is-on) .lab-bar { bottom: calc(80px + env(safe-area-inset-bottom)); } /* lab chrome only */
+  @media (min-width: 768px) { .cta-bar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .cta-bar { transition: none; } }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const bar = document.querySelector(".cta-bar");
+  const byDirection = new URLSearchParams(location.search).get("mode") === "direction";
+  let pastHero = false, formVisible = false, goingDown = false;
+  const update = () => bar.classList.toggle("is-on", pastHero && !formVisible && !(byDirection && goingDown));
+
+  // IntersectionObserver, not scroll listeners: no main-thread work while scrolling for the two big states.
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }, { rootMargin: "0px 0px -40% 0px" }).observe(document.querySelector(".hero"));
+  new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; update(); }).observe(document.querySelector("#enquire"));
+
+  if (byDirection) {
+    let lastY = scrollY, queued = false;
+    addEventListener("scroll", () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        const dy = scrollY - lastY;
+        if (Math.abs(dy) > 8) { goingDown = dy > 0; lastY = scrollY; update(); } // ignore tiny jitters
+        queued = false;
+      });
+    }, { passive: true });
+  }
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img decoding="async" class="fill" src="../assets/elevation-dusk-s.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w, ../assets/elevation-dusk.webp 2200w" sizes="100vw" width="1280" height="1195" alt="Towers at dusk" fetchpriority="high">
+    <h1>Enquiry, always one tap away.</h1>
+  </section>
+  <section class="block">
+    <span class="eyebrow">Mobile only · sticky CTA</span>
+    <h2>The bar arrives after the hero and leaves at the form.</h2>
+    <p>Phones only (under 768 px). It slides up once the hero is mostly gone, sits above the home indicator via safe-area insets, and hides while the enquiry form is on screen so it never covers the fields. Both targets are 48 px tall.</p>
+    <p>Variant ?mode=direction also hides it while scrolling down and brings it back on scroll up: less obstruction while reading, but absent half the time.</p>
+  </section>
+  <div class="tall" aria-hidden="true"></div>
+  <section class="block" id="enquire">
+    <span class="eyebrow">Enquire</span>
+    <h2>Book a site visit</h2>
+    <form onsubmit="event.preventDefault()">
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Phone <input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <button type="submit">Request a call back</button>
+    </form>
+  </section>
+  <div class="tall" aria-hidden="true"></div>
+</main>
+<nav class="cta-bar" aria-label="Quick enquiry">
+  <a class="secondary" href="#enquire">Brochure</a>
+  <a class="primary" href="#enquire">Enquire</a>
+</nav>
+</body>
+</html>

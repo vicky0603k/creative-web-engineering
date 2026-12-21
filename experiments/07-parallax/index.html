@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Image parallax (CSS scroll-driven, GSAP fallback)</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .lead { padding: 22vh var(--gutter) 10vh; display: grid; gap: 18px; }
+  .lead h1 { font-size: var(--step-h2); max-width: 18ch; }
+  .layout { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2vw; padding: 0 var(--gutter) 30vh; align-items: center; }
+  .par { overflow: hidden; overflow: clip; background: #d9d2c5; } /* clip, not hidden: hidden makes .par a scroll container and view() would track it instead of the page (measured: frozen) */
+  /* Image is taller than its frame; it travels the extra 20% as the frame crosses the viewport. */
+  .par img { width: 100%; height: 120%; object-fit: cover; }
+  .p1 { grid-column: 1 / 8; aspect-ratio: 4 / 3; }
+  .copy { grid-column: 9 / 13; display: grid; gap: 14px; }
+  .copy p { color: var(--muted); }
+  .p2 { grid-column: 6 / 13; aspect-ratio: 16 / 10; margin-top: 18vh; }
+  .p3 { grid-column: 1 / 5; aspect-ratio: 3 / 4; margin-top: -30vh; position: relative; z-index: 1; }
+  @media (max-width: 760px) {
+    .p1, .copy, .p2, .p3 { grid-column: 1 / -1; margin-top: 0; }
+    .p3 { width: 70%; margin-top: -12vh; }
+  }
+  /* Zero-JS path: compositor-driven scroll timeline where supported. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .par img { animation: drift linear both; animation-timeline: view(); }
+      .p3 img { animation-name: drift-fast; }
+    }
+  }
+  @keyframes drift { from { transform: translateY(-16.66%); } to { transform: translateY(0); } }
+  @keyframes drift-fast { from { transform: translateY(-16.66%) scale(1.08); } to { transform: translateY(0) scale(1); } }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Parallax</span>
+    <h1>Depth lives inside the frame, never in the text.</h1>
+  </header>
+  <div class="layout">
+    <div class="par p1"><img decoding="async" src="../assets/elevation-golden.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-l.webp 1170w, ../assets/elevation-golden.webp 1941w" sizes="(max-width: 760px) 90vw, 55vw" width="1941" height="2200" alt="Towers at golden hour" loading="lazy"></div>
+    <div class="copy"><span class="eyebrow">Technique</span><p>The frame stays put; only the photograph moves inside it, by a fifth of its height. Text never drifts, so reading is never disturbed.</p></div>
+    <div class="par p2"><img decoding="async" src="../assets/gift-city.webp" srcset="../assets/gift-city-s.webp 828w, ../assets/gift-city-l.webp 1170w, ../assets/gift-city.webp 1872w" sizes="(max-width: 760px) 90vw, 55vw" width="1872" height="1264" alt="GIFT City skyline" loading="lazy"></div>
+    <div class="par p3"><img decoding="async" src="../assets/amenity-garden-s.webp" srcset="../assets/amenity-garden-s.webp 828w, ../assets/amenity-garden-l.webp 1170w" width="1280" height="848" alt="Landscaped garden" loading="lazy"></div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,802 @@
+{
+  "url": "https://neotowers.in/",
+  "probedAt": "2026-12-18T15:35:19.674Z",
+  "desktop": {
+    "loadMs": 16442,
+    "errors": [],
+    "title": "NEO Towers Hyderabad | Luxury 3 & 4 BHK Apartments in Kokapet",
+    "pageHeightVh": 31.9,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 400 60.48px/63.504px ls:normal",
+      "h2": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 400 53.28px/59.6736px ls:0.2664px",
+      "p": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 350 15.5px/22.475px ls:0.31px",
+      "body": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 350 16px/24px ls:normal",
+      "nav": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 350 16px/24px ls:normal"
+    },
+    "fontFaces": [
+      "Myriad Pro 300",
+      "Myriad Pro 400",
+      "Myriad Pro 600",
+      "Myriad Pro 700"
+    ],
+    "headings": [
+      "The One Above All",
+      "Where architecture meets the horizon, and nature meets home.",
+      "Nature isyour neighbour.",
+      "A neighbourhood that rises, not spreads.",
+      "Close to everything.Measured by road.",
+      "Specifications.",
+      "“I choose Neo in Neopolis.”",
+      "Neo, rising.",
+      "What buyers ask first."
+    ],
+    "sections": 17,
+    "sticky": [
+      "section.hx-hero",
+      "div.tr-win-stage",
+      "div.nb-stick",
+      "div.cl-air",
+      "div.ls-stage",
+      "div.ls-stage",
+      "div.ls-stage",
+      "div.ls-stage",
+      "div.ls-stage",
+      "div.hm-intro-stage",
+      "div.hm-fly",
+      "div.hm-stick",
+      "div.cx-stick",
+      "div.ct-stage",
+      "div#fq-panel.fq-page"
+    ],
+    "fixed": [
+      "header.sb",
+      "dialog#brochure.br-dialog",
+      "dialog.br-dialog.cd",
+      "dialog.br-dialog.vd",
+      "button.snd.sb-still",
+      "button.snd.sb-music",
+      "aside.sb-rail",
+      "div#sb-panel.sb-panel",
+      "button.st-top",
+      "div.st-veil",
+      "canvas.hx-fx",
+      "div.hx-arrival",
+      "button.hx-skip",
+      "dialog.vo-dialog",
+      "div.cl-viewer"
+    ],
+    "clipPath": [
+      "div#sb-panel.sb-panel inset(0px 0px 100%)",
+      "section.hx-hero path(\"M 565.9 855.3 L 565.9 160.1 C 565.9 150.5 557.7 146.4 ",
+      "span.tr-win-sr inset(50%)",
+      "div.hm-stick inset(49.3px 391.5px 49.3px 391.4px round 157.7px)",
+      "ol.cx-list inset(50%)"
+    ],
+    "mixBlend": [],
+    "objectFit": [
+      "cover 50% 50%",
+      "fill 50% 50%",
+      "cover 50% 26%"
+    ],
+    "images": {
+      "count": 95,
+      "lazy": 76,
+      "srcset": 14,
+      "formats": [
+        ".jpg",
+        ".webp"
+      ],
+      "upscaled": [
+        {
+          "src": "https://neotowers.in/media/tour/pool/cloud-near.webp",
+          "natural": 1280,
+          "shown": 1728
+        }
+      ]
+    },
+    "videos": [
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/hero/film-2160.mp4?v=5",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/neighbour/views/lake-2160.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/neighbour/views/green-2160.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/neighbour/views/orr-2160.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/water/court.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/sitout/lounge.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/sitout/trackside.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/walkway.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/courts/tennis.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/courts/pickleball.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/play/petpark.mp4?v=f1",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/amphitheatre.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/club/club-outside.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/pool.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/club/theatre.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/gym/gym.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/sky-offices/office.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/skycafe.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/skyscreen.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/starmap.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/hall.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/master.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/bed2.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/dining.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/voices/narsimhulu-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/voices/pradeep-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": false,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/construction/neo-rising.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      }
+    ],
+    "canvas": 5,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://neotowers.in/_next/static/chunks/1xonfax3hcrx1.js",
+      "https://neotowers.in/_next/static/chunks/3e_c6pjm0p9oa.js",
+      "https://neotowers.in/_next/static/chunks/20c3kqrga35g_.js",
+      "https://neotowers.in/_next/static/chunks/3t6i_3lvi_934.js",
+      "https://neotowers.in/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "https://neotowers.in/_next/static/chunks/3e0gbtodc8km5.js",
+      "https://neotowers.in/_next/static/chunks/0gi-9knfbj7lt.js",
+      "https://neotowers.in/_next/static/chunks/0wjzj4q27_1md.js",
+      "https://neotowers.in/_next/static/chunks/2g3vkx7row5e-.js",
+      "https://neotowers.in/_next/static/chunks/3as3zunniux2k.js",
+      "https://neotowers.in/_next/static/chunks/2b4-kxr8uhtwc.js",
+      "https://neotowers.in/_next/static/chunks/08qqtb-2su3iw.js",
+      "https://neotowers.in/_next/static/chunks/3uoz5nfmnakpz.js",
+      "https://neotowers.in/_next/static/chunks/0r_ob8hj0j5d5.js",
+      "https://neotowers.in/_next/static/chunks/3b1fipic5kwcl.js",
+      "https://neotowers.in/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "https://neotowers.in/_next/static/chunks/2_5xghsp883s3.js",
+      "https://neotowers.in/_next/static/chunks/445qnze7z3sov.js",
+      "https://neotowers.in/_next/static/chunks/1w79n-ym5gdcz.js",
+      "https://neotowers.in/_next/static/chunks/09_lm2nxs3fx7.js",
+      "https://neotowers.in/_next/static/chunks/44kvip23f5-wv.js",
+      "https://neotowers.in/_next/static/chunks/2wgdkydp8-qae.js",
+      "https://neotowers.in/_next/static/chunks/0oc0pg7u5yvys.js",
+      "https://neotowers.in/_next/static/chunks/1v8ybgihs1gsn.js",
+      "https://neotowers.in/_next/static/chunks/0hqpprvwv60f7.js",
+      "https://neotowers.in/_next/static/chunks/2umwnkxz591gs.js",
+      "https://neotowers.in/_next/static/chunks/1u8ver01ors4w.js",
+      "https://neotowers.in/_next/static/chunks/1k0z1yjzr2x_m.js",
+      "https://neotowers.in/_next/static/chunks/16lm0kf6kdzhx.js",
+      "https://neotowers.in/_next/static/chunks/13wno0vi4ow_3.js",
+      "https://neotowers.in/_next/static/chunks/37c5a8si67e5x.js",
+      "https://www.googletagmanager.com/gtag/js"
+    ]
+  },
+  "mobile": {
+    "loadMs": 17216,
+    "errors": [],
+    "title": "NEO Towers Hyderabad | Luxury 3 & 4 BHK Apartments in Kokapet",
+    "pageHeightVh": 27.6,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 400 34px/35.7px ls:normal",
+      "h2": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 400 28.86px/32.3232px ls:0.1443px",
+      "p": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 350 14px/20.3px ls:0.28px",
+      "body": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 350 16px/24px ls:normal",
+      "nav": "\"Myriad Pro\", \"Helvetica Neue\", Arial, sans-serif 350 16px/24px ls:normal"
+    },
+    "fontFaces": [
+      "Myriad Pro 300",
+      "Myriad Pro 400",
+      "Myriad Pro 600",
+      "Myriad Pro 700"
+    ],
+    "headings": [
+      "The One Above All",
+      "Where architecture meets the horizon, and nature meets home.",
+      "Nature isyour neighbour.",
+      "A neighbourhood that rises, not spreads.",
+      "Close to everything.Measured by road.",
+      "Specifications.",
+      "“I choose Neo in Neopolis.”",
+      "Neo, rising.",
+      "What buyers ask first."
+    ],
+    "sections": 17,
+    "sticky": [
+      "section.hx-hero",
+      "div.tr-win-stage",
+      "div.nb-stick",
+      "div.cl-air",
+      "div.ls-stage",
+      "div.ls-stage",
+      "div.ls-stage",
+      "div.ls-stage",
+      "div.ls-stage",
+      "div.hm-intro-stage",
+      "div.hm-fly",
+      "div.hm-stick",
+      "div.cx-stick"
+    ],
+    "fixed": [
+      "header.sb",
+      "dialog#brochure.br-dialog",
+      "dialog.br-dialog.cd",
+      "dialog.br-dialog.vd",
+      "button.snd.sb-still",
+      "button.snd.sb-music",
+      "aside.sb-rail",
+      "div#sb-panel.sb-panel",
+      "button.st-top",
+      "div.st-veil",
+      "canvas.hx-fx",
+      "div.hx-arrival",
+      "button.hx-skip",
+      "dialog.vo-dialog",
+      "div.cl-viewer"
+    ],
+    "clipPath": [
+      "div#sb-panel.sb-panel inset(0px 0px 100%)",
+      "section.hx-hero path(\"M 102.6 824.4 L 102.6 370.1 C 102.6 364.1 97.5 361.5 9",
+      "span.tr-win-sr inset(50%)",
+      "ol.cx-list inset(50%)",
+      "label.flex.items-center inset(50%)",
+      "label.flex.items-center inset(50%)",
+      "label.flex.items-center inset(50%)",
+      "label.flex.items-center inset(50%)",
+      "label.flex.items-center inset(50%)"
+    ],
+    "mixBlend": [],
+    "objectFit": [
+      "cover 50% 50%",
+      "fill 50% 50%",
+      "cover 50% 12%"
+    ],
+    "images": {
+      "count": 95,
+      "lazy": 76,
+      "srcset": 14,
+      "formats": [
+        ".jpg",
+        ".webp"
+      ],
+      "upscaled": [
+        {
+          "src": "https://neotowers.in/media/tour/neighbour/jac-tl-sm.webp",
+          "natural": 273,
+          "shown": 328
+        },
+        {
+          "src": "https://neotowers.in/media/tour/neighbour/jac-tl-sm.webp",
+          "natural": 273,
+          "shown": 328
+        },
+        {
+          "src": "https://neotowers.in/media/tour/neighbour/aerial-sm.webp",
+          "natural": 585,
+          "shown": 737
+        }
+      ]
+    },
+    "videos": [
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/hero/film-p1080.mp4?v=5",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/neighbour/views/lake-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/neighbour/views/green-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/neighbour/views/orr-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/water/court-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/sitout/lounge-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/sitout/trackside-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/walkway-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/courts/tennis-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/courts/pickleball-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/play/petpark-p1080.mp4?v=f1",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/amphitheatre-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/club/club-outside-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/pool-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/club/theatre-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/gym/gym-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/tour/sky-offices/office-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/skycafe-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/skyscreen-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/life-day/starmap-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/hall-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/master-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/bed2-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/residences/vr/dining-p1080.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": false,
+        "poster": true
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/voices/narsimhulu-loop.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": true
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": false,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "https://d1h95xhi1qvyry.cloudfront.net/media/construction/neo-rising.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      }
+    ],
+    "canvas": 5,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://neotowers.in/_next/static/chunks/1xonfax3hcrx1.js",
+      "https://neotowers.in/_next/static/chunks/3e_c6pjm0p9oa.js",
+      "https://neotowers.in/_next/static/chunks/20c3kqrga35g_.js",
+      "https://neotowers.in/_next/static/chunks/3t6i_3lvi_934.js",
+      "https://neotowers.in/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "https://neotowers.in/_next/static/chunks/3e0gbtodc8km5.js",
+      "https://neotowers.in/_next/static/chunks/0gi-9knfbj7lt.js",
+      "https://neotowers.in/_next/static/chunks/0wjzj4q27_1md.js",
+      "https://neotowers.in/_next/static/chunks/2g3vkx7row5e-.js",
+      "https://neotowers.in/_next/static/chunks/3as3zunniux2k.js",
+      "https://neotowers.in/_next/static/chunks/2b4-kxr8uhtwc.js",
+      "https://neotowers.in/_next/static/chunks/08qqtb-2su3iw.js",
+      "https://neotowers.in/_next/static/chunks/3uoz5nfmnakpz.js",
+      "https://neotowers.in/_next/static/chunks/0r_ob8hj0j5d5.js",
+      "https://neotowers.in/_next/static/chunks/3b1fipic5kwcl.js",
+      "https://neotowers.in/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "https://neotowers.in/_next/static/chunks/2_5xghsp883s3.js",
+      "https://neotowers.in/_next/static/chunks/09_lm2nxs3fx7.js",
+      "https://neotowers.in/_next/static/chunks/44kvip23f5-wv.js",
+      "https://neotowers.in/_next/static/chunks/2wgdkydp8-qae.js",
+      "https://neotowers.in/_next/static/chunks/0oc0pg7u5yvys.js",
+      "https://neotowers.in/_next/static/chunks/1v8ybgihs1gsn.js",
+      "https://neotowers.in/_next/static/chunks/0hqpprvwv60f7.js",
+      "https://neotowers.in/_next/static/chunks/2umwnkxz591gs.js",
+      "https://neotowers.in/_next/static/chunks/1u8ver01ors4w.js",
+      "https://neotowers.in/_next/static/chunks/1k0z1yjzr2x_m.js",
+      "https://neotowers.in/_next/static/chunks/16lm0kf6kdzhx.js",
+      "https://neotowers.in/_next/static/chunks/13wno0vi4ow_3.js",
+      "https://neotowers.in/_next/static/chunks/445qnze7z3sov.js",
+      "https://neotowers.in/_next/static/chunks/1w79n-ym5gdcz.js",
+      "https://neotowers.in/_next/static/chunks/37c5a8si67e5x.js",
+      "https://www.googletagmanager.com/gtag/js"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>13 · Image-to-image transitions: diagonal, split, curtain</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .track { height: 420vh; height: 420svh; }
+  .stage { background: #111; }
+  .slide { position: absolute; inset: 0; overflow: hidden; }
+  .half { position: absolute; inset: 0; overflow: hidden; }
+  .half--l { clip-path: inset(0 50% 0 0); }  /* static clips: only transforms animate */
+  .half--r { clip-path: inset(0 0 0 50%); }
+  .cap { position: absolute; left: var(--gutter); bottom: 8vh; color: #fff; font: 400 clamp(1.6rem, 1rem + 2.4vw, 3rem)/1.05 var(--serif); text-shadow: 0 2px 24px rgb(0 0 0 / .45); }
+  .cap small { display: block; font: 500 .75rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 10px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 var(--gutter) 6vh; }
+  /* Reduced motion: no stage, just the three images in a column, so no image or caption is lost. */
+  @media (prefers-reduced-motion: reduce) {
+    .track { height: auto; }
+    .stage { position: relative; height: auto; }
+    .slide { position: relative; height: 100vh; height: 100svh; }
+    .half--r { display: none; }
+    .half--l { clip-path: none; }
+  }
+  .diagonal .slide:not(:first-child) { clip-path: polygon(calc(130% - var(--p, 1) * 160%) 0, 100% 0, 100% 100%, calc(100% - var(--p, 1) * 160%) 100%); }
+</style>
+<script>
+  const FX = ["diagonal", "split", "curtain"];
+  const q = new URLSearchParams(location.search).get("fx");
+  const fx = FX.includes(q) ? q : "diagonal";
+  document.documentElement.classList.add(fx);
+</script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".tabs a").forEach((a) => { if (a.textContent === fx) a.setAttribute("aria-current", "page"); });
+  const slides = gsap.utils.toArray(".slide");
+
+  // Split needs the OUTGOING image on top (its halves part); the others bring the INCOMING image on top.
+  slides.forEach((s, i) => { s.style.zIndex = fx === "split" ? slides.length - i : i + 1; });
+
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const tl = gsap.timeline({ defaults: { ease: "power2.inOut", duration: 1 }, scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.6 } });
+    // Captions crossfade on their own beat: a wipe or split must never slice through text.
+    const caps = slides.map((s) => s.querySelector(".cap"));
+    gsap.set(caps.slice(1), { autoAlpha: 0 });
+    tl.to({}, { duration: 0.35 }); // hold on the first image
+    slides.slice(1).forEach((next, k) => {
+      const prev = slides[k];
+      tl.to(caps[k], { autoAlpha: 0, y: -12, duration: 0.25 }).addLabel(`t${k}`, "<");
+      if (fx === "diagonal") tl.fromTo(next, { "--p": 0 }, { "--p": 1 });
+      if (fx === "split") tl.to(prev.querySelector(".half--l"), { xPercent: -52 }).to(prev.querySelector(".half--r"), { xPercent: 52 }, "<")
+                            .fromTo(next.querySelectorAll("img"), { scale: 1.15 }, { scale: 1 }, "<");
+      if (fx === "curtain") tl.fromTo(next, { xPercent: 100 }, { xPercent: 0 }).fromTo(next.querySelectorAll("img"), { xPercent: -60 }, { xPercent: 0 }, "<")
+                              .to(prev.querySelectorAll("img"), { xPercent: -25 }, "<");
+      tl.fromTo(caps[k + 1], { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.25 }, `t${k}+=1.05`);
+      tl.to({}, { duration: 0.35 });
+    });
+    return () => slides.forEach((s) => s.style.removeProperty("--p"));
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Image transitions</span>
+    <h1>One stage, three images, three ways to change the picture.</h1>
+    <p>diagonal: clip-path polygon driven by one CSS variable. split: the outgoing image parts down the middle (transforms only). curtain: the next image slides in while its content counter-slides.</p>
+  </header>
+  <nav class="tabs" aria-label="Effect"><a href="?fx=diagonal">diagonal</a><a href="?fx=split">split</a><a href="?fx=curtain">curtain</a></nav>
+  <section class="track" aria-label="Day to dusk">
+    <div class="stage">
+      <div class="slide">
+        <div class="half half--l"><img decoding="async" fetchpriority="high" class="fill" src="../assets/elevation-day.webp" srcset="../assets/elevation-day-s.webp 828w, ../assets/elevation-day-l.webp 1170w, ../assets/elevation-day.webp 2000w" sizes="100vw" width="2000" height="2200" alt=""></div>
+        <div class="half half--r" aria-hidden="true"><img decoding="async" fetchpriority="high" class="fill" src="../assets/elevation-day.webp" srcset="../assets/elevation-day-s.webp 828w, ../assets/elevation-day-l.webp 1170w, ../assets/elevation-day.webp 2000w" sizes="100vw" width="2000" height="2200" alt=""></div>
+        <p class="cap"><small>01 · Morning</small>Clear light on the facade.</p>
+      </div>
+      <div class="slide">
+        <div class="half half--l"><img decoding="async" fetchpriority="low" class="fill" src="../assets/elevation-golden.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-l.webp 1170w, ../assets/elevation-golden.webp 1941w" sizes="100vw" width="1941" height="2200" alt=""></div>
+        <div class="half half--r" aria-hidden="true"><img decoding="async" fetchpriority="low" class="fill" src="../assets/elevation-golden.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-l.webp 1170w, ../assets/elevation-golden.webp 1941w" sizes="100vw" width="1941" height="2200" alt=""></div>
+        <p class="cap"><small>02 · Golden hour</small>The towers turn warm.</p>
+      </div>
+      <div class="slide">
+        <div class="half half--l"><img decoding="async" fetchpriority="low" class="fill" src="../assets/elevation-dusk.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w, ../assets/elevation-dusk.webp 2200w" sizes="100vw" width="2200" height="2053" alt=""></div>
+        <div class="half half--r" aria-hidden="true"><img decoding="async" fetchpriority="low" class="fill" src="../assets/elevation-dusk.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w, ../assets/elevation-dusk.webp 2200w" sizes="100vw" width="2200" height="2053" alt=""></div>
+        <p class="cap"><small>03 · Dusk</small>Windows light up over the water.</p>
+      </div>
+    </div>
+  </section>
+  <section class="note"><span class="eyebrow">Note</span><p>The split effect needs each image twice (two halves); the browser decodes it once. Captions belong to each slide, so they leave with their image.</p></section>
+</main>
+</body>
+</html>

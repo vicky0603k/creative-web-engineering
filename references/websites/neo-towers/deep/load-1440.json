@@ -1,0 +1,1518 @@
+{
+ "frames": [
+  {
+   "ms": 168,
+   "fixed": [
+    "DIV.hx-arrival op=1 z=40"
+   ],
+   "anims": [],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "hidden/visible"
+  },
+  {
+   "ms": 4138,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "DIV.hx-arrival op=1 z=40",
+    "CANVAS. op=1 z=60"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "clip/visible"
+  },
+  {
+   "ms": 5417,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "DIV.hx-arrival op=1 z=40",
+    "CANVAS. op=1 z=60"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "clip/visible"
+  },
+  {
+   "ms": 6179,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "DIV.hx-arrival op=1 z=40",
+    "CANVAS. op=1 z=60"
+   ],
+   "anims": [
+    "CSSTransition:@DIV.hx-layer hx-on running",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "clip/visible"
+  },
+  {
+   "ms": 7015,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "DIV.hx-arrival op=1 z=40",
+    "CANVAS. op=1 z=60"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "clip/visible"
+  },
+  {
+   "ms": 7890,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "DIV.hx-arrival op=1 z=40",
+    "CANVAS. op=1 z=60"
+   ],
+   "anims": [
+    "CSSTransition:@IMG.hx-logo running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@DIV.hx-bottom running",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "clip/visible"
+  },
+  {
+   "ms": 8679,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "DIV.hx-arrival op=1 z=40",
+    "CANVAS. op=1 z=60"
+   ],
+   "anims": [
+    "CSSTransition:@DIV.hx-copy running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running",
+    "CSSTransition:@SPAN.hx-ch hx-lit running"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 9786,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60"
+   ],
+   "anims": [
+    "CSSTransition:@DIV.sb-bar running",
+    "CSSTransition:@DIV.sb-bar running",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 10694,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSTransition:@DIV.fl-ring running",
+    "CSSTransition:@DIV.fl-ring running",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 11878,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 12759,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 13642,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 14454,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 15320,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 16205,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 17241,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 18190,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 19153,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 20140,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 21060,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 22255,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 23470,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 24724,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 25970,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 27192,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 28520,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 29942,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 31314,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 32725,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 34018,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 35223,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 36344,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 37556,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 38976,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 40354,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 41603,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 42873,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 43970,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 45163,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  },
+  {
+   "ms": 46236,
+   "fixed": [
+    "CANVAS.hx-fx op=1 z=39",
+    "CANVAS. op=1 z=60",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40",
+    "DIV.cm-layer op=1 z=40"
+   ],
+   "anims": [
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-a paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-b paused",
+    "CSSAnimation:cl-sway@DIV.cl-shade cl-shade-c paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-0 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-1 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-2 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-3 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-4 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-5 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-6 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-7 paused",
+    "CSSAnimation:cl-fall@I.cl-petal cl-petal-8 paused"
+   ],
+   "text": "NEOPOLIS KOKAPET Life at Neo Club Neo Residences Progress Location Blogs Book a visit Download brochure TG RERA No. P02",
+   "scrollLocked": "visible/visible"
+  }
+ ],
+ "lcp": [
+  {
+   "t": 3848,
+   "el": "H1.hx-headline",
+   "url": ""
+  }
+ ],
+ "globals": [
+  "scrollbars",
+  "scrollX",
+  "scrollY",
+  "onscroll",
+  "onscrollend",
+  "scroll",
+  "scrollBy",
+  "scrollTo",
+  "ondevicemotion",
+  "onscrollsnapchange",
+  "onscrollsnapchanging",
+  "lenisVersion",
+  "nxLenis",
+  "google_tag_data",
+  "google_tag_manager"
+ ],
+ "reqs": [
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/hero/film.jpg",
+   "s": 200,
+   "size": 68046,
+   "ct": "image/jpeg"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/flags/in.svg",
+   "s": 200,
+   "size": 672,
+   "ct": "image/svg+xml"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/hero/film.jpg",
+   "s": 200,
+   "size": -518,
+   "ct": "image/jpeg"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/brand/neo-tile.svg",
+   "s": 200,
+   "size": 4305,
+   "ct": "image/svg+xml"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/37c5a8si67e5x.js",
+   "s": 200,
+   "size": 2678,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "font",
+   "u": "https://neotowers.in/fonts/myriad-pro-regular.woff2",
+   "s": 200,
+   "size": 23877,
+   "ct": "font/woff2"
+  },
+  {
+   "t": "document",
+   "u": "https://neotowers.in/",
+   "s": 200,
+   "size": 141741,
+   "ct": "text/html; charset=utf-8"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/0gi-9knfbj7lt.js",
+   "s": 200,
+   "size": 1073,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/3e0gbtodc8km5.js",
+   "s": 200,
+   "size": 3896,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+   "s": 200,
+   "size": 4110,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/3as3zunniux2k.js",
+   "s": 200,
+   "size": 1625,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/2b4-kxr8uhtwc.js",
+   "s": 200,
+   "size": 736,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/1xonfax3hcrx1.js",
+   "s": 200,
+   "size": 8466,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/3t6i_3lvi_934.js",
+   "s": 200,
+   "size": 8876,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "font",
+   "u": "https://neotowers.in/fonts/myriad-pro-light.woff2",
+   "s": 200,
+   "size": 23103,
+   "ct": "font/woff2"
+  },
+  {
+   "t": "font",
+   "u": "https://neotowers.in/fonts/myriad-pro-bold.woff2",
+   "s": 200,
+   "size": 24087,
+   "ct": "font/woff2"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/3b1fipic5kwcl.js",
+   "s": 200,
+   "size": 10842,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/0wjzj4q27_1md.js",
+   "s": 200,
+   "size": 12421,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/0r_ob8hj0j5d5.js",
+   "s": 200,
+   "size": 13525,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/2g3vkx7row5e-.js",
+   "s": 200,
+   "size": 17023,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/08qqtb-2su3iw.js",
+   "s": 200,
+   "size": 16542,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/3uoz5nfmnakpz.js",
+   "s": 200,
+   "size": 18769,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/20c3kqrga35g_.js",
+   "s": 200,
+   "size": 34431,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/3e_c6pjm0p9oa.js",
+   "s": 200,
+   "size": 70009,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "font",
+   "u": "https://neotowers.in/fonts/myriad-pro-semibold-italic.woff2",
+   "s": 200,
+   "size": 25366,
+   "ct": "font/woff2"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/hero/cloud-near.webp",
+   "s": 200,
+   "size": 99894,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/hero/cloud-far.webp",
+   "s": 200,
+   "size": 95860,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/hero/cloud-veil.webp",
+   "s": 200,
+   "size": 115648,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/neighbour/court-day-sm.webp",
+   "s": 200,
+   "size": 94694,
+   "ct": "image/webp"
+  },
+  {
+   "t": "font",
+   "u": "https://neotowers.in/fonts/myriad-pro-semibold.woff2",
+   "s": 200,
+   "size": 24118,
+   "ct": "font/woff2"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/club/shade-tl.webp",
+   "s": 200,
+   "size": 37349,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/club/shade-tr.webp",
+   "s": 200,
+   "size": 37118,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/club/shade-bl.webp",
+   "s": 200,
+   "size": 36811,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/neighbour/jac-tl.webp",
+   "s": 200,
+   "size": 345279,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/neighbour/jac-bl.webp",
+   "s": 200,
+   "size": 351437,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/neighbour/aerial.webp",
+   "s": 200,
+   "size": 582748,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/chapters/ground-dusk.webp",
+   "s": 200,
+   "size": 370668,
+   "ct": "image/webp"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/2_5xghsp883s3.js",
+   "s": 200,
+   "size": 778,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/brand/meeka.png",
+   "s": 200,
+   "size": 11801,
+   "ct": "image/png"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/brand/globus.png",
+   "s": 200,
+   "size": 4042,
+   "ct": "image/png"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/brand/yula.png",
+   "s": 200,
+   "size": 2713,
+   "ct": "image/png"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/neighbour/views/lake-film.webp",
+   "s": 200,
+   "size": 198505,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/neighbour/views/green-film.webp",
+   "s": 200,
+   "size": 235201,
+   "ct": "image/webp"
+  },
+  {
+   "t": "image",
+   "u": "https://neotowers.in/media/tour/neighbour/views/orr-film.webp",
+   "s": 200,
+   "size": 172280,
+   "ct": "image/webp"
+  },
+  {
+   "t": "script",
+   "u": "https://www.googletagmanager.com/gtag/js?id=G-VC7EW3Z5D2",
+   "s": 200,
+   "size": 185608,
+   "ct": "application/javascript; charset=UTF-8"
+  },
+  {
+   "t": "fetch",
+   "u": "https://www.google-analytics.com/g/collect?v=2&tid=G-V2RL41YFGR&gtm=45je6cg1h1v9257627771za208zd9257627771xf1&_p=1797830387207&gcs=G100&gcd=13p3p3p3p5l1&npa=1&dma_cps=-&dma=0&cid=318770109.1797830388&frm=0&ngs=1&pscdl=denied&rcb=18&sr=1440x900&uaa=x86&uab=64&uafvl=Chromium%3B160.0.8195.19%7CHeadlessChrome%3B160.0.8195.19%7CNot)A%253BBrand%3B99.0.0.0&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938466~115938468~118012007~120213116~120385423~125040403~125040411&sid=1797830387&sct=1&seg=0&dl=https%3A%2F%2Fneotowers.in%2F&dt=NEO%20Towers%20Hyderabad%20%7C%20Luxury%203%20%26%204%20BHK%20Apartments%20in%20Kokapet&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=5799",
+   "s": 204,
+   "size": 554,
+   "ct": "text/plain"
+  },
+  {
+   "t": "fetch",
+   "u": "https://neotowers.in/api/t",
+   "s": 204,
+   "size": 309,
+   "ct": ""
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/2wgdkydp8-qae.js",
+   "s": 200,
+   "size": 7497,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/1v8ybgihs1gsn.js",
+   "s": 200,
+   "size": 10434,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/44kvip23f5-wv.js",
+   "s": 200,
+   "size": 30827,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/09_lm2nxs3fx7.js",
+   "s": 200,
+   "size": 14686,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/0oc0pg7u5yvys.js",
+   "s": 200,
+   "size": 2825,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/0hqpprvwv60f7.js",
+   "s": 200,
+   "size": 9577,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/2umwnkxz591gs.js",
+   "s": 200,
+   "size": 5668,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/1u8ver01ors4w.js",
+   "s": 200,
+   "size": 3217,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "fetch",
+   "u": "https://neotowers.in/privacy?_rsc=teAXa_xClwee3E4F",
+   "s": 200,
+   "size": 562,
+   "ct": "text/x-component"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/1k0z1yjzr2x_m.js",
+   "s": 200,
+   "size": 3560,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "fetch",
+   "u": "https://neotowers.in/privacy?_rsc=dVaqBARSoMjmob9I",
+   "s": 200,
+   "size": 17894,
+   "ct": "text/x-component"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/1w79n-ym5gdcz.js",
+   "s": 200,
+   "size": 11883,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/445qnze7z3sov.js",
+   "s": 200,
+   "size": 10820,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/16lm0kf6kdzhx.js",
+   "s": 200,
+   "size": 2316,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "script",
+   "u": "https://neotowers.in/_next/static/chunks/13wno0vi4ow_3.js",
+   "s": 200,
+   "size": 6048,
+   "ct": "text/javascript"
+  },
+  {
+   "t": "fetch",
+   "u": "https://neotowers.in/api/t",
+   "s": 204,
+   "size": 309,
+   "ct": ""
+  },
+  {
+   "t": "fetch",
+   "u": "https://neotowers.in/api/t",
+   "s": 204,
+   "size": 308,
+   "ct": ""
+  }
+ ]
+}

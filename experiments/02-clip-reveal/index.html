@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Clip-path image reveals</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .intro { padding: 22vh var(--gutter) 12vh; display: grid; gap: 18px; }
+  .intro h1 { font-size: var(--step-h2); max-width: 18ch; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4vw 2vw; padding: 0 var(--gutter) 30vh; align-items: start; }
+  figure { margin: 0; display: grid; gap: 12px; }
+  /* aspect-ratio reserves space: zero layout shift while images load */
+  .frame { overflow: hidden; aspect-ratio: var(--ar); background: #d9d2c5; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  figcaption { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); }
+  .a { grid-column: 1 / 8; --ar: 4 / 3; }
+  .b { grid-column: 9 / 13; --ar: 3 / 4; margin-top: 30vh; }
+  .c { grid-column: 3 / 11; --ar: 16 / 9; }
+  @media (max-width: 760px) {
+    .a, .b, .c { grid-column: 1 / -1; margin-top: 0; }
+    .b { --ar: 4 / 5; width: 78%; justify-self: end; }
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <span class="eyebrow">Image reveals</span>
+    <h1>Three masks, one rule: the image arrives already in place.</h1>
+  </header>
+  <div class="grid">
+    <figure class="a" data-reveal="up">
+      <div class="frame"><img decoding="async" src="../assets/elevation-dusk.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w, ../assets/elevation-dusk.webp 2200w" sizes="(max-width: 760px) 90vw, 55vw" width="2200" height="2053" alt="Tower elevation at dusk" loading="lazy"></div>
+      <figcaption><span>Curtain up · inset()</span><span>01</span></figcaption>
+    </figure>
+    <figure class="b" data-reveal="center">
+      <div class="frame"><img decoding="async" src="../assets/amenity-spa.webp" srcset="../assets/amenity-spa-s.webp 828w, ../assets/amenity-spa-l.webp 1170w, ../assets/amenity-spa.webp 1238w" width="1238" height="2200" sizes="(max-width: 760px) 70vw, 30vw" alt="Spa interior" loading="lazy"></div>
+      <figcaption><span>Split from centre · inset()</span><span>02</span></figcaption>
+    </figure>
+    <figure class="c" data-reveal="circle">
+      <div class="frame"><img decoding="async" src="../assets/gift-city.webp" srcset="../assets/gift-city-s.webp 828w, ../assets/gift-city-l.webp 1170w, ../assets/gift-city.webp 1872w" sizes="(max-width: 760px) 90vw, 66vw" width="1872" height="1264" alt="GIFT City skyline" loading="lazy"></div>
+      <figcaption><span>Iris · circle()</span><span>03</span></figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

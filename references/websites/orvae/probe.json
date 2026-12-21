@@ -1,0 +1,180 @@
+{
+  "url": "https://orvae.undreamstudio.com/",
+  "probedAt": "2026-12-19T11:15:47.833Z",
+  "desktop": {
+    "loadMs": 5754,
+    "errors": [],
+    "title": "ORVAE — Where Vision Becomes Legacy · Immersive 3D Concept",
+    "pageHeightVh": 10,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "\"Times New Roman\" 700 32px/normal ls:normal",
+      "h2": "\"Times New Roman\" 700 24px/normal ls:normal",
+      "p": "\"Times New Roman\" 400 16px/normal ls:normal",
+      "body": "\"Times New Roman\" 400 16px/normal ls:normal",
+      "nav": null
+    },
+    "fontFaces": [
+      "Inter 400",
+      "Inter 500",
+      "Inter 600",
+      "Inter 700",
+      "Marcellus 400",
+      "Marcellus SC 400",
+      "Sora 100 800"
+    ],
+    "headings": [
+      "ORVAE — Where Vision Becomes Legacy",
+      "Chapters",
+      "About",
+      ""
+    ],
+    "sections": 1,
+    "sticky": [],
+    "fixed": [
+      "canvas#webgl",
+      "div#preloader.has-veil",
+      "div#ui-root",
+      "div#cinematic-overlay",
+      "div.ox-cursor",
+      "svg",
+      "div.ox-cursor__core",
+      "span.ox-cursor__label",
+      "div.ehud",
+      "div#story-shade",
+      "div#story-subtitles",
+      "div#story-grade",
+      "button#story-close",
+      "div.orvae-scene-transition"
+    ],
+    "clipPath": [],
+    "mixBlend": [
+      "div screen",
+      "div overlay",
+      "div.orvae-scene-transition__smoke multiply"
+    ],
+    "objectFit": [
+      "fill 50% 50%"
+    ],
+    "images": {
+      "count": 2,
+      "lazy": 0,
+      "srcset": 0,
+      "formats": [
+        ".svg"
+      ],
+      "upscaled": []
+    },
+    "videos": [],
+    "canvas": 1,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://orvae.undreamstudio.com/assets/index-D_MY-mfj.js",
+      "https://www.googletagmanager.com/gtag/js",
+      "static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ]
+  },
+  "mobile": {
+    "loadMs": 11647,
+    "errors": [],
+    "title": "ORVAE — Where Vision Becomes Legacy · Immersive 3D Concept",
+    "pageHeightVh": 10,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "\"Times New Roman\" 700 32px/normal ls:normal",
+      "h2": "\"Times New Roman\" 700 24px/normal ls:normal",
+      "p": "\"Times New Roman\" 400 16px/normal ls:normal",
+      "body": "\"Times New Roman\" 400 16px/normal ls:normal",
+      "nav": null
+    },
+    "fontFaces": [
+      "Inter 400",
+      "Inter 500",
+      "Inter 600",
+      "Inter 700",
+      "Marcellus 400",
+      "Marcellus SC 400",
+      "Sora 100 800"
+    ],
+    "headings": [
+      "ORVAE — Where Vision Becomes Legacy",
+      "Chapters",
+      "About",
+      ""
+    ],
+    "sections": 1,
+    "sticky": [],
+    "fixed": [
+      "canvas#webgl",
+      "div#preloader.has-veil",
+      "div#ui-root",
+      "div#cinematic-overlay",
+      "div.ox-cursor",
+      "svg",
+      "div.ox-cursor__core",
+      "span.ox-cursor__label",
+      "div.ehud",
+      "div#story-shade",
+      "div#story-subtitles",
+      "div#story-grade",
+      "button#story-close",
+      "div.orvae-scene-transition"
+    ],
+    "clipPath": [],
+    "mixBlend": [
+      "div screen",
+      "div overlay",
+      "div.orvae-scene-transition__smoke multiply"
+    ],
+    "objectFit": [
+      "fill 50% 50%"
+    ],
+    "images": {
+      "count": 2,
+      "lazy": 0,
+      "srcset": 0,
+      "formats": [
+        ".svg"
+      ],
+      "upscaled": []
+    },
+    "videos": [],
+    "canvas": 1,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://orvae.undreamstudio.com/assets/index-D_MY-mfj.js",
+      "https://www.googletagmanager.com/gtag/js",
+      "static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ]
+  }
+}

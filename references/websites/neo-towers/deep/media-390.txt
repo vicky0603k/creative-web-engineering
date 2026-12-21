@@ -1,0 +1,178 @@
+page height 23321 px = 27.6 viewports
+
+VIDEOS
+ [hx-hero] hero/film-p1080.mp4?v=5 1080x1922 63s muted loop playsinline preload=auto poster=film.jpg 
+ [tour-neighbour] views/lake-p1080.mp4 0x0 0s muted loop playsinline preload=auto poster=lake-p.webp 
+ [tour-neighbour] views/green-p1080.mp4 1080x1350 12s muted loop playsinline preload=auto poster=green-p.webp 
+ [tour-neighbour] views/orr-p1080.mp4 1080x1350 12s muted loop playsinline preload=auto poster=orr-p.webp 
+ [tour-neighbour]  0x0 0s muted loop playsinline preload=none poster= 
+ [tour-neighbour]  0x0 0s muted loop playsinline preload=none poster= 
+ [tour-neighbour]  0x0 0s muted loop playsinline preload=none poster= 
+ [life-podium] water/court-p1080.mp4 0x0 0s muted playsinline preload=auto poster=court.webp 
+ [life-podium] sitout/lounge-p1080.mp4 0x0 0s muted playsinline preload=auto poster=lounge.webp 
+ [life-podium] sitout/trackside-p1080.mp4 0x0 0s muted playsinline preload=metadata poster=trackside.webp 
+ [life-podium] life-day/walkway-p1080.mp4 0x0 0s muted playsinline preload=metadata poster=walkway.webp 
+ [life-courts] courts/tennis-p1080.mp4 0x0 0s muted playsinline preload=auto poster=tennis.webp 
+ [life-courts] courts/pickleball-p1080.mp4 0x0 0s muted playsinline preload=auto poster=pickleball.webp 
+ [life-courts] play/petpark-p1080.mp4?v=f1 0x0 0s muted playsinline preload=metadata poster=petpark.webp 
+ [life-courts] life-day/amphitheatre-p1080.mp4 0x0 0s muted playsinline preload=metadata poster=amphitheatre.webp 
+ [life-club] club/club-outside-p1080.mp4 0x0 0s muted playsinline preload=auto poster=club-outside.webp 
+ [life-club] life-day/pool-p1080.mp4 0x0 0s muted playsinline preload=auto poster=pool.webp 
+ [life-club] club/theatre-p1080.mp4 0x0 0s muted playsinline preload=metadata poster=theatre.webp 
+ [life-club] gym/gym-p1080.mp4 0x0 0s muted playsinline preload=metadata poster=gym.webp 
+ [life-sky] sky-offices/office-p1080.mp4 0x0 0s muted playsinline preload=auto poster=office.webp 
+ [life-sky] life-day/skycafe-p1080.mp4 0x0 0s muted playsinline preload=auto poster=skycafe.webp 
+ [life-sky] life-day/skyscreen-p1080.mp4 0x0 0s muted playsinline preload=metadata poster=skyscreen.webp 
+ [life-sky] life-day/starmap-p1080.mp4 0x0 0s muted playsinline preload=metadata poster=starmap.webp 
+ [life-homes] vr/hall-p1080.mp4 0x0 0s muted playsinline preload=auto poster=hall.webp 
+ [life-homes] vr/master-p1080.mp4 0x0 0s muted playsinline preload=auto poster=master.webp 
+ [life-homes] vr/bed2-p1080.mp4 0x0 0s muted playsinline preload=metadata poster=bed2.webp 
+ [life-homes] vr/dining-p1080.mp4 0x0 0s muted playsinline preload=metadata poster=dining.webp 
+ [home-owners] voices/narsimhulu-loop.mp4 480x600 5s muted loop playsinline preload=none poster=narsimhulu.webp 
+ [home-owners]  0x0 0s muted loop playsinline preload=none poster=pradeep.webp 
+ [home-owners]  0x0 0s muted loop playsinline preload=none poster=shiva-indira.webp 
+ [home-owners]  0x0 0s muted loop playsinline preload=none poster=naveen.webp 
+ [home-owners]  0x0 0s muted loop playsinline preload=none poster=prabha-sundar.webp 
+ [home-owners]  0x0 0s playsinline preload=none poster= 
+ [construction] construction/neo-rising-720.mp4 1281x720 23s muted loop playsinline preload=auto poster= 
+ [?]  0x0 0s muted loop playsinline preload=none poster= 
+
+CANVAS
+ [?] hx-fx 487x1055
+ [tr-win] tr-win-petals 300x150
+ [tour-neighbour] nb-petals 300x150
+ [location] cx-map 780x1688
+ [?]  300x150
+
+AUDIO 
+
+BG IMAGES
+ [hx-hero] .hx-cloud hx-cloudFar hero/cloud-far.webp
+ [hx-hero] .hx-cloud hx-cloudNear hero/cloud-near.webp
+ [hx-hero] .hx-cloud hx-cloudVeil hero/cloud-veil.webp
+ [?] .cl-shade cl-shade-a club/shade-tr.webp
+ [?] .cl-shade cl-shade-b club/shade-bl.webp
+ [?] .cl-shade cl-shade-c club/shade-tl.webp
+ [residences] .hm-intro-title chapters/ground-dusk-sm.webp
+ [residences] . homes/cloud-1-soft.webp
+ [residences] . homes/cloud-2-soft.webp
+ [residences] . homes/cloud-3-soft.webp
+ [residences] . homes/cloud-2-soft.webp
+ [residences] . homes/cloud-3-soft.webp
+ [location] .cx-arrive homes/aerial-cut-sm.webp
+
+IMAGES 96
+ [sb] brand/neo-tile.svg nat 82x99 shown 32x39 auto ""
+ [?] flags/in.svg nat 200x150 shown 0x0 auto ""
+ [cd-half] flags/in.svg nat 200x150 shown 0x0 auto ""
+ [hx-hero] hero/film.jpg nat 1920x1080 shown 406x878 auto ""
+ [hx-hero] brand/neo-tile.svg nat 82x99 shown 44x53 auto ""
+ [hx-hero] hero/dusk.webp nat 2400x1505 shown 1025x643 auto ""
+ [tr-win] neighbour/jac-tl.webp nat 273x171 shown 328x206 auto srcset ""
+ [tr-win] neighbour/jac-bl.webp nat 273x159 shown 0x0 auto srcset ""
+ [tr-win] brand/neo-tile.svg nat 82x99 shown 44x53 auto ""
+ [tour-neighbour] neighbour/jac-tl.webp nat 273x171 shown 328x206 lazy srcset ""
+ [tour-neighbour] neighbour/jac-bl.webp nat 273x159 shown 0x0 lazy srcset ""
+ [nb-text] brand/neo-tile.svg nat 82x99 shown 44x53 auto ""
+ [tour-neighbour] neighbour/court-day.webp nat 0x0 shown 0x0 lazy srcset "The arrival court by day: the jacaranda in full fl"
+ [tour-neighbour] neighbour/aerial.webp nat 0x0 shown 0x0 lazy srcset ""
+ [tour-neighbour] neighbour/aerial.webp nat 0x0 shown 0x0 lazy srcset "Neo Towers by day amid the green, with Gandipet La"
+ [tour-neighbour] neighbour/aerial.webp nat 0x0 shown 0x0 lazy srcset ""
+ [tour-neighbour] neighbour/court-day.webp nat 366x476 shown 364x453 lazy srcset "The arrival court by day: the jacaranda in full fl"
+ [tour-neighbour] neighbour/aerial.webp nat 585x359 shown 737x453 lazy srcset "Neo Towers by day amid the green, with Gandipet La"
+ [tour-neighbour] neighbour/jac-tl.webp nat 273x171 shown 0x0 lazy srcset ""
+ [tour-neighbour] neighbour/jac-bl.webp nat 273x159 shown 0x0 lazy srcset ""
+ [life-podium] neighbour/jac-tl.webp nat 1200x754 shown 150x94 lazy ""
+ [life-podium] water/court.webp nat 0x0 shown 0x0 lazy ""
+ [life-podium] life-scenes/lounge.webp nat 0x0 shown 0x0 lazy ""
+ [life-podium] life-scenes/trackside.webp nat 0x0 shown 0x0 lazy ""
+ [life-podium] life-scenes/walkway.webp nat 0x0 shown 0x0 lazy ""
+ [life-courts] neighbour/jac-tr.webp nat 1200x643 shown 150x80 lazy ""
+ [life-courts] courts/tennis.webp nat 0x0 shown 0x0 lazy ""
+ [life-courts] life-scenes/pickleball.webp nat 0x0 shown 0x0 lazy ""
+ [life-courts] life-scenes/petpark.webp nat 0x0 shown 0x0 lazy ""
+ [life-courts] life-scenes/amphitheatre.webp nat 0x0 shown 0x0 lazy ""
+ [life-club] neighbour/jac-tl.webp nat 1200x754 shown 150x94 lazy ""
+ [life-club] club/club-outside.webp nat 0x0 shown 0x0 lazy ""
+ [life-club] life-scenes/pool.webp nat 0x0 shown 0x0 lazy ""
+ [life-club] life-scenes/theatre.webp nat 0x0 shown 0x0 lazy ""
+ [life-club] life-scenes/gym.webp nat 0x0 shown 0x0 lazy ""
+ [life-sky] neighbour/jac-tr.webp nat 1200x643 shown 150x80 lazy ""
+ [life-sky] sky-offices/office.webp nat 0x0 shown 0x0 lazy ""
+ [life-sky] life-scenes/skycafe.webp nat 0x0 shown 0x0 lazy ""
+ [life-sky] life-scenes/skyscreen.webp nat 0x0 shown 0x0 lazy ""
+ [life-sky] life-scenes/starmap.webp nat 0x0 shown 0x0 lazy ""
+ [life-homes] neighbour/jac-tl.webp nat 1200x754 shown 150x94 lazy ""
+ [life-homes] vr/hall.webp nat 0x0 shown 0x0 lazy ""
+ [life-homes] life-scenes/master.webp nat 0x0 shown 0x0 lazy ""
+ [life-homes] life-scenes/bed2.webp nat 0x0 shown 0x0 lazy ""
+ [life-homes] life-scenes/dining.webp nat 0x0 shown 0x0 lazy ""
+ [residences] pool/cloud-near.webp nat 1280x720 shown 468x263 lazy ""
+ [residences] brand/neo-tile.svg nat 82x99 shown 33x40 auto ""
+ [residences] homes/aerial-cut.webp nat 1170x1203 shown 1253x1288 lazy srcset "Neo's two towers from the air by day: Tower B on t"
+ [residences] homes/master-layout-sm.webp nat 360x327 shown 48x44 lazy ""
+ [location] brand/neo-tile.svg nat 82x99 shown 41x50 auto ""
+ [location] views/orr-1280.webp nat 1280x720 shown 36x36 lazy ""
+ [location] views/orr-1280.webp nat 1280x720 shown 0x0 lazy "The Outer Ring Road curving past Neo at dusk, the "
+ [location] places/lake.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/lake.webp nat 800x600 shown 0x0 lazy "Sunset over Gandipet Lake"
+ [location] places/fd.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/fd.webp nat 800x600 shown 0x0 lazy "The Financial District's towers along the skyline "
+ [location] places/rockwell.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/rockwell.webp nat 800x600 shown 0x0 lazy "Rockwell International School's building and sign"
+ [location] places/continental.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/continental.webp nat 800x600 shown 0x0 lazy "Continental Hospitals in Nanakramguda"
+ [location] places/amazon.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/amazon.webp nat 800x600 shown 0x0 lazy "Amazon's campus tower in Nanakramguda"
+ [location] places/microsoft.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/microsoft.webp nat 800x600 shown 0x0 lazy "The glass front of Microsoft's campus in Gachibowl"
+ [location] places/wipro.webp nat 446x334 shown 36x36 lazy ""
+ [location] places/wipro.webp nat 446x334 shown 0x0 lazy "The sculpture at Wipro Circle, Gachibowli, glass o"
+ [location] places/oakridge.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/oakridge.webp nat 800x600 shown 0x0 lazy "The entrance of Oakridge International School"
+ [location] places/dps.webp nat 669x502 shown 36x36 lazy ""
+ [location] places/dps.webp nat 669x502 shown 0x0 lazy "The Delhi Public School sign under bougainvillea"
+ [location] places/aig.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/aig.webp nat 800x600 shown 0x0 lazy "AIG Hospitals in Gachibowli at night"
+ [location] places/inorbit.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/inorbit.webp nat 800x600 shown 0x0 lazy "Inorbit Mall, Cyberabad, with its forecourt and ca"
+ [location] places/airport.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/airport.webp nat 800x600 shown 0x0 lazy "The terminal at Rajiv Gandhi International Airport"
+ [location] places/golf.webp nat 800x600 shown 36x36 lazy ""
+ [location] places/golf.webp nat 800x600 shown 0x0 lazy "A green at the Hyderabad Golf Club, Golconda"
+ [location] brand/neo-tile.svg nat 82x99 shown 33x40 auto ""
+ [specifications] brand/neo-tile.svg nat 82x99 shown 33x40 auto ""
+ [vo-head] brand/neo-tile.svg nat 82x99 shown 35x42 auto ""
+ [home-owners] voices/narsimhulu.webp nat 480x600 shown 59x59 lazy ""
+ [home-owners] voices/pradeep.webp nat 480x600 shown 59x59 lazy ""
+ [home-owners] voices/shiva-indira.webp nat 480x514 shown 59x59 lazy ""
+ [home-owners] voices/naveen.webp nat 480x600 shown 59x59 lazy ""
+ [home-owners] voices/prabha-sundar.webp nat 480x600 shown 59x59 lazy ""
+ [ct-head] brand/neo-tile.svg nat 82x99 shown 33x40 auto ""
+ [construction] construction/yFjF61rpRfI.webp nat 960x540 shown 296x167 lazy ""
+ [construction] construction/o0e9AcRLAsA.webp nat 960x540 shown 296x167 lazy ""
+ [construction] construction/DcLylQDeUaE.webp nat 0x0 shown 296x167 lazy ""
+ [construction] construction/nqj6vz598EY.webp nat 0x0 shown 296x167 lazy ""
+ [faq] brand/neo-tile.svg nat 82x99 shown 33x40 auto ""
+ [?]  nat 0x0 shown 0x0 auto ""
+ [ft] chapters/neo-night.webp nat 390x487 shown 359x1205 lazy srcset "Neo Towers at night under the stars, above the gre"
+ [ft] brand/neo-tile.svg nat 82x99 shown 28x34 auto ""
+ [ft] flags/in.svg nat 200x150 shown 20x14 auto ""
+
+NET by type {"image":"6495K","font":"118K","fetch":"74K","media":"54463K"}
+BIGGEST
+  16517K media video/mp4 hero/film-p1080.mp4 (range)
+   3087K media video/mp4 vr/hall-p1080.mp4 (range)
+   2983K media video/mp4 life-day/amphitheatre-p1080.mp4 (range)
+   2604K media video/mp4 water/court-p1080.mp4 (range)
+   2550K media video/mp4 vr/dining-p1080.mp4 (range)
+   2202K media video/mp4 life-day/pool-p1080.mp4 (range)
+   2155K media video/mp4 play/petpark-p1080.mp4 (range)
+   2024K media video/mp4 life-day/walkway-p1080.mp4 (range)
+   2018K media video/mp4 club/club-outside-p1080.mp4 (range)
+   1818K media video/mp4 sky-offices/office-p1080.mp4 (range)
+   1657K media video/mp4 views/green-p1080.mp4 (range)
+   1599K media video/mp4 courts/tennis-p1080.mp4 (range)
+   1566K media video/mp4 vr/master-p1080.mp4 (range)
+   1554K media video/mp4 views/orr-p1080.mp4 (range)
+   1440K media video/mp4 sitout/lounge-p1080.mp4 (range)

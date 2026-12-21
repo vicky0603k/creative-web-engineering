@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>19 · Swipe story: snap cards with a scroll-driven progress bar</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .story { padding: 10vh 0 18vh; }
+  .story header { padding: 0 var(--gutter) 4vh; display: grid; gap: 14px; }
+  .story h1 { font-size: var(--step-h2); max-width: 16ch; }
+  .story header p { color: var(--muted); max-width: 52ch; }
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-inline: var(--gutter); scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .card { scroll-snap-align: start; margin: 0; display: grid; gap: 12px; align-content: start; }
+  .card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+  .card figcaption { display: grid; gap: 4px; }
+  .card b { font: 400 1.35rem/1.15 var(--serif); }
+  .card span { color: var(--muted); font-size: .92rem; }
+  @media (min-width: 768px) { .strip { grid-auto-columns: calc((100% - 2 * var(--gutter) - 24px) / 3); } }
+
+  .controls { display: flex; align-items: center; gap: 16px; padding: 22px var(--gutter) 0; }
+  .track-line { flex: 1; height: 2px; background: var(--line); overflow: hidden; }
+  .track-line i { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(var(--p, .2)); }
+  .count { font: 500 .8rem/1 var(--sans); letter-spacing: .14em; font-variant-numeric: tabular-nums; min-width: 7ch; }
+  .controls button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: transparent; font-size: 1.1rem; cursor: pointer; color: var(--ink); }
+  .controls button:disabled { opacity: .3; cursor: default; }
+  .controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: none) { .controls button { display: none; } } /* touch: swiping is the control */
+
+  /* Progress from the strip's own scroll position: no JS, and off the main thread where supported. */
+  @supports (animation-timeline: scroll()) {
+    .story { timeline-scope: --strip; }
+    .strip { scroll-timeline: --strip inline; }
+    .track-line i { animation: fill linear both; animation-timeline: --strip; }
+    @keyframes fill { from { transform: scaleX(.2); } to { transform: scaleX(1); } }
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const strip = document.querySelector(".strip");
+  const cards = [...strip.children];
+  const count = document.querySelector(".count");
+  const [prev, next] = document.querySelectorAll(".controls button");
+  const line = document.querySelector(".track-line i");
+  const cssTimeline = CSS.supports("animation-timeline: scroll()");
+  let current = 0;
+
+  const show = (i) => {
+    current = i;
+    count.textContent = `${String(i + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+    if (!cssTimeline) line.style.setProperty("--p", (i + 1) / cards.length); // stepped fallback
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) show(cards.indexOf(e.target));
+  }, { root: strip, threshold: 0.6 });
+  cards.forEach((c) => io.observe(c));
+  const go = (d) => cards[Math.max(0, Math.min(cards.length - 1, current + d))].scrollIntoView({
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", inline: "start", block: "nearest",
+  });
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+  show(0);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="story" aria-labelledby="story-title">
+    <header>
+      <span class="eyebrow">Mobile-first · swipe</span>
+      <h1 id="story-title">Amenities, one swipe at a time.</h1>
+      <p>Native scroll-snap: the phone's own momentum and edge bounce, no library. The progress line is a CSS scroll timeline on the strip; the counter is an IntersectionObserver. Arrow buttons appear only on devices that hover.</p>
+    </header>
+    <div class="strip" tabindex="0" role="region" aria-label="Amenities, scroll horizontally">
+      <figure class="card"><img fetchpriority="high" src="../assets/amenity-lounge-s.webp" srcset="../assets/amenity-lounge-s.webp 828w, ../assets/amenity-lounge-l.webp 1170w" width="1280" height="610" alt="Residents' lounge" decoding="async"><figcaption><b>Residents' lounge</b><span>A living room for the building.</span></figcaption></figure>
+      <figure class="card"><img loading="lazy" src="../assets/amenity-pool-s.webp" srcset="../assets/amenity-pool-s.webp 828w, ../assets/amenity-pool-l.webp 1170w" width="1238" height="2200" alt="Pool deck" decoding="async"><figcaption><b>Pool deck</b><span>Water at the centre of the podium.</span></figcaption></figure>
+      <figure class="card"><img src="../assets/amenity-spa-s.webp" srcset="../assets/amenity-spa-s.webp 828w, ../assets/amenity-spa-l.webp 1170w" width="1238" height="2200" alt="Spa" loading="lazy" decoding="async"><figcaption><b>Spa</b><span>Quiet rooms away from the street.</span></figcaption></figure>
+      <figure class="card"><img src="../assets/amenity-theatre-s.webp" srcset="../assets/amenity-theatre-s.webp 828w, ../assets/amenity-theatre-l.webp 1170w" width="1280" height="1706" alt="Private theatre" loading="lazy" decoding="async"><figcaption><b>Private theatre</b><span>Film nights without leaving home.</span></figcaption></figure>
+      <figure class="card"><img src="../assets/amenity-garden-s.webp" srcset="../assets/amenity-garden-s.webp 828w, ../assets/amenity-garden-l.webp 1170w" width="1280" height="848" alt="Garden" loading="lazy" decoding="async"><figcaption><b>Gardens</b><span>Shade and long walks.</span></figcaption></figure>
+    </div>
+    <div class="controls">
+      <span class="count" aria-live="polite"></span>
+      <div class="track-line" aria-hidden="true"><i></i></div>
+      <button type="button" aria-label="Previous amenity">←</button>
+      <button type="button" aria-label="Next amenity">→</button>
+    </div>
+  </section>
+  <section class="note"><span class="eyebrow">Why not a JS carousel</span><p>Native snapping keeps the platform's physics, works with the keyboard (the strip is focusable) and screen readers, and costs nothing on the main thread. A JS carousel only earns its place for infinite loops or synced captions.</p></section>
+</main>
+</body>
+</html>

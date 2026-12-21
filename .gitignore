@@ -1,0 +1,13 @@
+node_modules/
+_vendor/
+# client renders: local test material only, never redistribute
+experiments/assets/
+**/audit/
+test-results/
+# third-party full-page captures: large, regenerate with tools/site-probe.mjs
+references/websites/*/*-full.jpg
+references/websites/*/scroll-*.png
+experiments/sweep*/
+references/websites/*/deep/load-*.png
+references/websites/*/deep/scroll/s-*.png
+references/websites/*/deep/scroll/e-*.png

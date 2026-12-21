@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Hero image expansion (sticky vs pin)</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .lead { padding: 22vh var(--gutter) 10vh; display: grid; gap: 18px; }
+  .lead h1 { font-size: var(--step-display); max-width: 12ch; }
+  /* Default: CSS sticky track. The section's height is the scroll distance. */
+  .expand { height: 260vh; position: relative; }
+  .expand__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+  .expand__frame { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+  .expand__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .expand__title { position: relative; color: #fff; font-size: var(--step-h2); text-align: center; text-shadow: 0 2px 30px rgb(0 0 0 / 0.35); max-width: 16ch; }
+  /* ?mode=pin: same visual, driven by ScrollTrigger pin:true (for the CLS comparison) */
+  .is-pin .expand { height: auto; }
+  .is-pin .expand__stage { position: relative; }
+  .after { padding: 20vh var(--gutter); max-width: 60ch; display: grid; gap: 12px; }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Signature moment</span>
+    <h1>The view opens as you arrive.</h1>
+  </header>
+  <section class="expand">
+    <div class="expand__stage">
+      <div class="expand__frame"><img decoding="async" src="../assets/elevation-sunset.webp" srcset="../assets/elevation-sunset-s.webp 828w, ../assets/elevation-sunset-l.webp 1170w, ../assets/elevation-sunset.webp 2200w" sizes="100vw" width="2200" height="2200" alt="Towers at sunset over the river"></div>
+      <h2 class="expand__title">Every floor faces the light.</h2>
+    </div>
+  </section>
+  <section class="after">
+    <span class="eyebrow">Why sticky, not pin</span>
+    <p>The default build uses CSS position: sticky with a scrubbed timeline. Open this page with ?mode=pin to drive the same motion with ScrollTrigger's pin and compare layout shift in the test report.</p>
+  </section>
+</main>
+</body>
+</html>

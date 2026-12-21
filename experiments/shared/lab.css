@@ -1,0 +1,40 @@
+/* Lab base: tokens + type. Experiments add only what their effect needs. */
+:root {
+  --ink: #16140f;
+  --paper: #f3efe7;
+  --muted: #6d665a;
+  --line: rgb(22 20 15 / 0.14);
+  --accent: #8a6a3b;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(20px, 5vw, 72px);
+  --step-display: clamp(2.6rem, 1.4rem + 5.2vw, 7rem);
+  --step-h2: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--sans); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.eyebrow { font: 500 0.75rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.wrap { padding-inline: var(--gutter); }
+.spacer { height: 80vh; display: grid; place-items: center; color: var(--muted); }
+
+/* Shared scroll primitives */
+.track { position: relative; }                 /* tall wrapper: its height is the scroll distance */
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lead { padding: 20vh var(--gutter) 10vh; display: grid; gap: 18px; }
+.lead h1 { font-size: var(--step-h2); max-width: 18ch; }
+.lead p { color: var(--muted); max-width: 52ch; }
+.note { padding: 14vh var(--gutter) 30vh; display: grid; gap: 12px; max-width: 64ch; color: var(--muted); }
+
+/* Lab chrome injected by lab.js */
+.lab-bar { position: fixed; z-index: 100; bottom: 12px; left: 12px; display: flex; gap: 8px; font: 500 12px/1 var(--sans); }
+.lab-bar a { color: var(--ink); background: rgb(255 255 255 / 0.85); padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 99px; text-decoration: none; border: 1px solid var(--line); }
+.lab-bar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Variant switch on pages with ?tech= / ?fx= (11, 13, 21). 44 px: it is a touch target on phones. */
+.tabs a { font: 500 .85rem/1 var(--sans); color: var(--ink); border: 1px solid var(--line); padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 99px; text-decoration: none; }
+.tabs a[aria-current] { background: var(--ink); color: var(--paper); }

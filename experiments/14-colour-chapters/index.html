@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>14 · Colour chapters: the page changes colour per chapter</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  body { background: var(--bg, #f3efe7); color: var(--fg, #1c1a17); transition: background-color .7s ease, color .7s ease; }
+  @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+  .chapter { min-height: 100vh; min-height: 100svh; padding: 18vh var(--gutter); display: grid; align-content: center; gap: 4vh; }
+  .chapter h2 { font: 400 var(--step-display)/.95 var(--serif); letter-spacing: -.03em; max-width: 12ch; margin-top: 16px; }
+  .chapter .eyebrow { color: inherit; opacity: .75; }
+  .chapter > div { display: grid; gap: 20px; align-content: start; }
+  @media (max-width: 899.98px) { .chapter { padding-block: 12vh; } }
+  .chapter p { max-width: 46ch; opacity: .8; }
+  .chapter figure { margin: 0; aspect-ratio: 4 / 5; max-width: min(520px, 100%); overflow: hidden; border-radius: 2px; }
+  .chapter figure img { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) {
+    .chapter { grid-template-columns: 1fr 1fr; align-items: center; }
+    .chapter:nth-child(even) figure { order: -1; }
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  // One trigger per chapter; the CSS transition does the blending, so reduced motion gets an instant swap, not a broken page.
+  const set = (el) => { document.body.style.setProperty("--bg", el.dataset.bg); document.body.style.setProperty("--fg", el.dataset.fg); };
+  document.querySelectorAll(".chapter").forEach((el) => ScrollTrigger.create({ trigger: el, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && set(el) }));
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="chapter" data-bg="#f3efe7" data-fg="#1c1a17">
+    <div><span class="eyebrow">01 · Arrival</span><h2>Morning on the riverfront.</h2><p>The page itself carries the mood. Each chapter owns a background and ink colour, set as CSS variables when it crosses the middle of the screen.</p></div>
+    <figure><img fetchpriority="high" src="../assets/elevation-day-s.webp" srcset="../assets/elevation-day-s.webp 828w, ../assets/elevation-day-l.webp 1170w" width="1280" height="1408" alt="Towers in daylight" decoding="async"></figure>
+  </section>
+  <section class="chapter" data-bg="#2f3527" data-fg="#ece6d6">
+    <div><span class="eyebrow">02 · Gardens</span><h2>Shade, water and green.</h2><p>Dark olive for the landscape chapter. The change is a body background transition: no extra layers and no image repaint.</p></div>
+    <figure><img fetchpriority="low" src="../assets/amenity-garden-s.webp" srcset="../assets/amenity-garden-s.webp 828w, ../assets/amenity-garden-l.webp 1170w" width="1280" height="848" alt="Landscaped garden" loading="lazy" decoding="async"></figure>
+  </section>
+  <section class="chapter" data-bg="#8f4a2b" data-fg="#fbf1e6">
+    <div><span class="eyebrow">03 · Evening</span><h2>Terracotta hour.</h2><p>A warm chapter for the lifestyle story. Pick every background/ink pair so body text passes 4.5:1.</p></div>
+    <figure><img fetchpriority="low" src="../assets/elevation-golden-s.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-l.webp 1170w" width="1280" height="1451" alt="Towers at golden hour" loading="lazy" decoding="async"></figure>
+  </section>
+  <section class="chapter" data-bg="#14161a" data-fg="#e8e4dc">
+    <div><span class="eyebrow">04 · Night</span><h2>The city lights up.</h2><p>Near-black for the closing chapter, which makes the enquiry form after it feel like a destination.</p></div>
+    <figure><img fetchpriority="low" src="../assets/elevation-dusk-s.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-l.webp 1170w" width="1280" height="1195" alt="Towers at dusk" loading="lazy" decoding="async"></figure>
+  </section>
+</main>
+</body>
+</html>

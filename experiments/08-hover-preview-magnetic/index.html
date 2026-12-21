@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Hover image preview + magnetic CTA</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  .lead { padding: 22vh var(--gutter) 8vh; display: grid; gap: 18px; }
+  .lead h1 { font-size: var(--step-h2); max-width: 18ch; }
+  .rows { list-style: none; margin: 0; padding: 0 var(--gutter); }
+  .rows li { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .rows li:last-child { border-bottom: 1px solid var(--line); }
+  .rows h2 { font-size: clamp(1.6rem, 1rem + 2.4vw, 3.4rem); transition: transform 0.4s var(--ease-out), color 0.3s; }
+  .rows .num { color: var(--muted); font-size: 0.8rem; }
+  .rows .thumb { width: 84px; aspect-ratio: 1; object-fit: cover; }
+  /* Pointer version: thumbnails give way to the floating preview. Decided in CSS with the same query as main.js,
+     not by a JS class, so rows never change height after first paint (the class version measured CLS 0.13). */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .rows .thumb { display: none; }
+    .rows li:hover h2 { transform: translateX(18px); color: var(--accent); }
+  }
+  .preview { position: fixed; left: 0; top: 0; width: 300px; aspect-ratio: 4 / 5; margin: -190px 0 0 -150px; pointer-events: none; z-index: 50; visibility: hidden; opacity: 0; transform: scale(0.85); overflow: hidden; }
+  .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .enquire { padding: 26vh var(--gutter); display: grid; justify-items: start; gap: 28px; }
+  .cta { display: inline-grid; place-items: center; width: 168px; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; letter-spacing: 0.04em; }
+  .cta span { display: block; pointer-events: none; }
+  .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  #enquire-form { padding: 10vh var(--gutter) 30vh; border-top: 1px solid var(--line); }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <span class="eyebrow">Hover preview</span>
+    <h1>Point at a view to see it. Touch shows it inline.</h1>
+  </header>
+  <ul class="rows">
+    <li><span class="num">01</span><h2>Daylight elevation</h2><img decoding="async" class="thumb" src="../assets/elevation-day-s.webp" width="1280" height="1408" alt="" loading="lazy"></li>
+    <li><span class="num">02</span><h2>Sunset over the river</h2><img decoding="async" class="thumb" src="../assets/elevation-sunset-s.webp" width="1280" height="1280" alt="" loading="lazy"></li>
+    <li><span class="num">03</span><h2>Pool deck</h2><img decoding="async" class="thumb" src="../assets/amenity-pool-s.webp" width="1238" height="2200" alt="" loading="lazy"></li>
+    <li><span class="num">04</span><h2>Residents' lounge</h2><img decoding="async" class="thumb" src="../assets/amenity-lounge-s.webp" width="1280" height="610" alt="" loading="lazy"></li>
+  </ul>
+  <div class="preview" aria-hidden="true">
+    <img decoding="async" src="../assets/elevation-day-s.webp" srcset="../assets/elevation-day-s.webp 828w, ../assets/elevation-day-l.webp 1170w" alt="" loading="lazy"><img decoding="async" src="../assets/elevation-sunset-s.webp" srcset="../assets/elevation-sunset-s.webp 828w, ../assets/elevation-sunset-l.webp 1170w" alt="" loading="lazy"><img decoding="async" src="../assets/amenity-pool-s.webp" srcset="../assets/amenity-pool-s.webp 828w, ../assets/amenity-pool-l.webp 1170w" alt="" loading="lazy"><img decoding="async" src="../assets/amenity-lounge-s.webp" srcset="../assets/amenity-lounge-s.webp 828w, ../assets/amenity-lounge-l.webp 1170w" alt="" loading="lazy">
+  </div>
+  <section class="enquire">
+    <span class="eyebrow">Magnetic CTA (pointer only)</span>
+    <a class="cta" href="#enquire-form"><span>Enquire</span></a>
+  </section>
+  <section id="enquire-form"><h2>Enquiry form goes here</h2></section>
+</main>
+</body>
+</html>

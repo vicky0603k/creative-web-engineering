@@ -1,0 +1,257 @@
+{
+  "url": "https://pda.archi/en",
+  "probedAt": "2026-12-19T11:14:22.516Z",
+  "desktop": {
+    "loadMs": 22256,
+    "errors": [],
+    "title": "Architecture firm in Paris: renovation, refurbishment — PDA",
+    "pageHeightVh": 1,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "SequelSans, sans-serif 600 60px/60px ls:normal",
+      "h2": "SequelSans, sans-serif 600 36px/36px ls:normal",
+      "p": "SequelSans, sans-serif 600 48px/57.6px ls:normal",
+      "body": "SequelSans, sans-serif 500 15px/16.5px ls:normal",
+      "nav": "SequelSans, sans-serif 500 15px/16.5px ls:normal"
+    },
+    "fontFaces": [
+      "SequelSans 500",
+      "SequelSans 600"
+    ],
+    "headings": [
+      "PDA, Partners & Dalous Architecture, an architecture and interior architecture f",
+      "Refurbishment, transformation, vertical extension, change of use: our projects.",
+      "Refurbishment, transformation, vertical extension, change of use: our projects.",
+      "Bioclimatic design, low-carbon thinking, reuse: discover the expertise we bring ",
+      "Property companies, asset managers, investors and occupiers entrust us with the ",
+      "Our news",
+      "Contact",
+      "Navigation",
+      "Social networks",
+      "Newsletter"
+    ],
+    "sections": 6,
+    "sticky": [
+      "div.sticky.top-0",
+      "div.sticky.top-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-margin"
+    ],
+    "fixed": [
+      "div.fixed.top-0",
+      "header.header.fixed",
+      "div.fixed.top-0",
+      "div#contact.fixed.top-0"
+    ],
+    "clipPath": [
+      "a.sr-only.focus:not-sr-only inset(50%)",
+      "div.w-full.h-full inset(20px)",
+      "h3.sr-only inset(50%)",
+      "h3.sr-only inset(50%)",
+      "h3.sr-only inset(50%)",
+      "h3.sr-only inset(50%)",
+      "h3.sr-only inset(50%)"
+    ],
+    "mixBlend": [],
+    "objectFit": [
+      "cover 50% 45.713%",
+      "cover 50% 47.8048%",
+      "cover 50% 50%"
+    ],
+    "images": {
+      "count": 25,
+      "lazy": 21,
+      "srcset": 25,
+      "formats": [
+        ".webp",
+        ".jpg"
+      ],
+      "upscaled": []
+    },
+    "videos": [
+      {
+        "src": "-17T15-52-12.478Z-pda-architecture-ag2r-redman-68-faubourg-saint-honore-film.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "-17T15-52-12.478Z-pda-architecture-ag2r-redman-68-faubourg-saint-honore-film.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "4c2c124155a2007833883a25f3.r2.dev/2026-06-17T15-03-06.541Z-cbdd1521-a9600678.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": false,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      }
+    ],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://pda.archi/_nuxt/BPdaeD0G.js",
+      "static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ]
+  },
+  "mobile": {
+    "loadMs": 5840,
+    "errors": [],
+    "title": "Architecture firm in Paris: renovation, refurbishment — PDA",
+    "pageHeightVh": 1,
+    "libs": {
+      "gsap": false,
+      "ScrollTrigger": false,
+      "lenis": true,
+      "locomotive": false,
+      "swiper": false,
+      "slick": false,
+      "three": false,
+      "barba": false,
+      "aos": false,
+      "webflow": false,
+      "wordpress": false,
+      "elementor": false,
+      "nextjs": false
+    },
+    "fonts": {
+      "h1": "SequelSans, sans-serif 600 36px/36px ls:normal",
+      "h2": "SequelSans, sans-serif 600 36px/36px ls:normal",
+      "p": "SequelSans, sans-serif 600 36px/43.2px ls:normal",
+      "body": "SequelSans, sans-serif 500 15px/16.5px ls:normal",
+      "nav": "SequelSans, sans-serif 500 15px/16.5px ls:normal"
+    },
+    "fontFaces": [
+      "SequelSans 500",
+      "SequelSans 600"
+    ],
+    "headings": [
+      "PDA, Partners & Dalous Architecture, an architecture and interior architecture f",
+      "Refurbishment, transformation, vertical extension, change of use: our projects.",
+      "Refurbishment, transformation, vertical extension, change of use: our projects.",
+      "Bioclimatic design, low-carbon thinking, reuse: discover the expertise we bring ",
+      "Property companies, asset managers, investors and occupiers entrust us with the ",
+      "Our news",
+      "Contact",
+      "Navigation",
+      "Social networks",
+      "Newsletter"
+    ],
+    "sections": 6,
+    "sticky": [
+      "div.sticky.top-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-0",
+      "div.sticky.bottom-margin"
+    ],
+    "fixed": [
+      "div.fixed.top-0",
+      "header.header.fixed",
+      "div.fixed.top-0",
+      "div#contact.fixed.top-0"
+    ],
+    "clipPath": [
+      "a.sr-only.focus:not-sr-only inset(50%)"
+    ],
+    "mixBlend": [],
+    "objectFit": [
+      "cover 50% 45.713%",
+      "cover 50% 47.8048%",
+      "cover 50% 50%"
+    ],
+    "images": {
+      "count": 26,
+      "lazy": 22,
+      "srcset": 26,
+      "formats": [
+        ".webp",
+        ".jpg"
+      ],
+      "upscaled": []
+    },
+    "videos": [
+      {
+        "src": "-17T15-52-12.478Z-pda-architecture-ag2r-redman-68-faubourg-saint-honore-film.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "-17T15-52-12.478Z-pda-architecture-ag2r-redman-68-faubourg-saint-honore-film.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "4c2c124155a2007833883a25f3.r2.dev/2026-06-17T15-03-06.541Z-cbdd1521-a9600678.mp4",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": false,
+        "loop": false,
+        "poster": false
+      },
+      {
+        "src": "",
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "poster": false
+      }
+    ],
+    "canvas": 0,
+    "iframes": [],
+    "horizontalOverflow": false,
+    "scripts": [
+      "https://pda.archi/_nuxt/BPdaeD0G.js",
+      "static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>09 · Next section slides over the previous one</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* The hero is sticky with z-index 0; the next section has a solid background and z-index 1,
+     so plain scrolling makes it slide OVER the hero. Works with JS off. JS only adds depth (scale + dim). */
+  .hero { position: sticky; top: 0; height: 100vh; height: 100svh; z-index: 0; overflow: hidden; background: #111; }
+  .hero__media { position: absolute; inset: 0; will-change: transform; }
+  .hero__shade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .hero h1 { position: absolute; left: var(--gutter); bottom: 12vh; color: #fff; font-size: var(--step-display); max-width: 11ch; text-shadow: 0 2px 40px rgb(0 0 0 / .35); }
+  .over { position: relative; z-index: 1; background: var(--paper); min-height: 100svh; padding: 16vh var(--gutter); display: grid; gap: 24px; align-content: start;
+          box-shadow: 0 -30px 60px rgb(0 0 0 / .25); }
+  .over h2 { font-size: var(--step-h2); max-width: 16ch; }
+  .over p { max-width: 52ch; color: var(--muted); }
+  .over--dark { background: #1b1a16; color: #efe9de; }
+  .over--dark p { color: #b9b1a3; }
+  .frame { aspect-ratio: 16 / 9; overflow: hidden; max-width: 1100px; }
+  @media (max-width: 760px) { .frame { aspect-ratio: 4 / 5; } .hero h1 { bottom: 16svh; } }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    // As section 2 covers the hero, the hero recedes: scale down + darken. Transform + opacity only.
+    gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".over", start: "top bottom", end: "top top", scrub: true } })
+      .to(".hero__media", { scale: 0.88, yPercent: -6 }, 0)
+      .to(".hero__shade", { opacity: 0.55 }, 0);
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="hero__media"><img decoding="async" class="fill" src="../assets/elevation-sunset.webp" srcset="../assets/elevation-sunset-s.webp 828w, ../assets/elevation-sunset-l.webp 1170w, ../assets/elevation-sunset.webp 2200w" sizes="100vw" width="2200" height="2200" alt="Towers at sunset" fetchpriority="high"></div>
+    <div class="hero__shade"></div>
+    <h1>The next chapter arrives on top.</h1>
+  </section>
+  <section class="over">
+    <span class="eyebrow">Section overlap · CSS sticky</span>
+    <h2>This section slides over the hero instead of pushing it away.</h2>
+    <p>The hero is position: sticky; this section has a solid background and a higher z-index. The overlap is plain CSS and works without JavaScript. GSAP only makes the hero recede (scale 0.88, 55% dim) while it is covered.</p>
+    <div class="frame"><img decoding="async" class="fill" style="position:static" src="../assets/amenity-lounge.webp" srcset="../assets/amenity-lounge-s.webp 828w, ../assets/amenity-lounge-l.webp 1170w, ../assets/amenity-lounge.webp 1698w" sizes="100vw" width="1698" height="809" alt="Residents' lounge" loading="lazy"></div>
+  </section>
+  <section class="over over--dark">
+    <span class="eyebrow">Repeatable</span>
+    <h2>Chain it: every chapter can cover the last.</h2>
+    <p>Make each section sticky in turn for a deck of chapters. Keep it to two or three per page; more feels like a slideshow.</p>
+  </section>
+</main>
+</body>
+</html>

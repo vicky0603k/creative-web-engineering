@@ -1,0 +1,12 @@
+{
+  "name": "creative-web-engineering",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lab": "node tools/serve.mjs experiments 5190",
+    "test:lab": "node tools/test-experiments.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
