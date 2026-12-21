@@ -1,0 +1,99 @@
+{
+  "url": "https://www.baseline.agency/",
+  "probed": "2026-12-21T12:42:36.974Z",
+  "steps": 14,
+  "runs": [
+    {
+      "width": 1440,
+      "loadMs": 521221,
+      "cookies": false,
+      "stack": {
+        "gsap": null,
+        "scrollTrigger": false,
+        "triggers": 0,
+        "pins": 0,
+        "scrubbed": 0,
+        "pinSpacers": 1,
+        "lenis": true,
+        "locomotive": false,
+        "three": false,
+        "bigCanvases": 2,
+        "cssScrollTimelineRules": 2,
+        "crossOriginSheets": 0,
+        "sticky": 0,
+        "scrollSnap": 30,
+        "clipPathEls": 76,
+        "videos": 8,
+        "framework": null,
+        "bodyOverflowHidden": false,
+        "scrollHeight": 17164,
+        "vh": 900
+      },
+      "wheelMoved": 400,
+      "keyMoved": 787,
+      "total": 16264,
+      "viewports": 18.1,
+      "landed": {
+        "down": [
+          0,
+          1254,
+          2502,
+          3753,
+          5004,
+          6255,
+          7509,
+          8757,
+          10011,
+          11262,
+          12510,
+          13761,
+          15012,
+          16263
+        ],
+        "up": [
+          0,
+          1251,
+          2502,
+          3753,
+          5004,
+          6255,
+          7506,
+          8757,
+          10008,
+          11259,
+          12510,
+          13761,
+          15012,
+          16263
+        ]
+      },
+      "overflowX": 0,
+      "cls": 2.868,
+      "p50": 49.9,
+      "p95": 1516.5,
+      "framesOver50": 791,
+      "loafMax": 3985,
+      "errors": [],
+      "diff": [
+        0,
+        2,
+        23,
+        0,
+        0,
+        0,
+        3,
+        7,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "width": 390,
+      "failed": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.baseline.agency/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    }
+  ]
+}

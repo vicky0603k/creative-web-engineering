@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30 · Giant word scales down to reveal the image</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* The stage opens on one word filling the screen, cut out of an ink layer (an SVG mask). Scrubbing scales the ink layer up around the stem of the "I" until the
+     stem is wider than the screen and the render behind shows through them, then the ink fades.
+     Without JS or under reduced motion: the image with the word as a plain caption. */
+  .track { height: 260vh; height: 260svh; }
+  .stage { background: #15130f; }
+  .ink { position: absolute; inset: 0; width: 100%; height: 100%; display: none; transform-origin: 50% 50%; }
+  .js .ink { display: block; }
+  .ink text { font: 800 300px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; }
+  .cap { position: absolute; left: var(--gutter); bottom: 8vh; color: #fff; font: 400 var(--step-h2)/1 var(--serif); text-shadow: 0 2px 24px rgb(0 0 0 / .5); }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  if (lab.reduced) return;
+  // Zoom into the stem of the "I" (a hole in the ink), not the screen centre, which falls between letters.
+  // svgOrigin = the point in SVG user units; getExtentOfChar measures the glyph after layout.
+  const r = document.querySelector(".ink text").getExtentOfChar(1);
+  gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.6 } })
+    .fromTo(".ink g", { scale: 1 }, { scale: 40, svgOrigin: `${r.x + r.width / 2} ${r.y + r.height * 0.6}`, ease: "power3.in" }, 0)
+    .fromTo(".stage img", { scale: 1.25 }, { scale: 1, ease: "none" }, 0)
+    .to(".ink", { autoAlpha: 0, duration: 0.12 }, 0.85)
+    .from(".cap", { autoAlpha: 0, y: 24, duration: 0.15 }, 0.85);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">30 · Typography · scale through the word</span>
+    <h1>Fly through the name into the picture.</h1>
+    <p>The page is dark except for one word, and the word is a hole. Scrolling pushes you through its letters into the render behind. Scroll back and the word closes around you again.</p>
+  </section>
+  <section class="track" aria-label="Arrival">
+    <div class="stage">
+      <img class="fill" decoding="async" loading="lazy" src="../assets/elevation-sky-m.webp" srcset="../assets/elevation-sky-s.webp 828w, ../assets/elevation-sky-m.webp 1280w, ../assets/elevation-sky.webp 2200w" sizes="100vw" width="1280" height="1693" alt="A white tower against a summer sky">
+      <svg class="ink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><mask id="word"><rect x="-800" y="-450" width="3200" height="1800" fill="#fff"/><text x="800" y="560" text-anchor="middle" fill="#000">LIGHT</text></mask></defs>
+        <g><rect x="-800" y="-450" width="3200" height="1800" fill="#15130f" mask="url(#word)"/></g>
+      </svg>
+      <p class="cap">Open sky, all the way up.</p>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>The word is an SVG mask, so the edges stay sharp at any scale (a scaled HTML heading would be rasterised and soften). The ink layer is decorative and aria-hidden; the image and caption are the content.</p>
+  </section>
+</main>
+</body>
+</html>

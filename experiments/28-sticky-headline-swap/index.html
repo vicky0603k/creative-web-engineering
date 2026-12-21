@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>28 · Sticky headline that swaps with the image beside it</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* Desktop: a sticky left column holds one headline per image; the right column scrolls natively.
+     Each image's ScrollTrigger (centre line) picks the active headline; CSS does the swap, so reversing is free.
+     The figcaptions are the real content; the sticky headlines are a decorative copy (aria-hidden).
+     Phones: no sticky column; each image shows its own caption. */
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 0 var(--gutter); }
+  .side { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; }
+  .heads { display: grid; }
+  .heads h2 { grid-area: 1 / 1; font-size: var(--step-h2); max-width: 11ch; opacity: 0; translate: 0 24px; clip-path: inset(0 0 100% 0);
+    transition: opacity .5s var(--ease-out), translate .7s var(--ease-out), clip-path .7s var(--ease-out); }
+  .heads h2.on { opacity: 1; translate: 0 0; clip-path: inset(0 0 -10% 0); }
+  .heads b { display: block; font: 500 .75rem/1 var(--sans); letter-spacing: .2em; color: var(--accent); margin-bottom: 16px; }
+  .shots { display: grid; gap: 18vh; padding: 20vh 0; }
+  .shots img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .shots figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 767.98px) {
+    .split { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .shots { gap: 10vh; padding: 4vh 0 12vh; }
+    .shots figcaption { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font: 400 1.6rem/1.1 var(--serif); margin-top: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .heads h2 { transition: none; } }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const heads = [...document.querySelectorAll(".heads h2")];
+  const set = (i) => heads.forEach((h, j) => h.classList.toggle("on", i === j));
+  set(0);
+  gsap.matchMedia().add("(min-width: 768px)", () => {
+    document.querySelectorAll(".shots figure").forEach((fig, i) => {
+      ScrollTrigger.create({ trigger: fig, start: "top center", end: "bottom center", onToggle: (self) => self.isActive && set(i) });
+    });
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">28 · Sticky · headline follows the image</span>
+    <h1>The words stay. The pictures move past them.</h1>
+    <p>A sticky headline changes as each picture crosses the middle of the screen. Scroll back and it changes back. On a phone each picture carries its own caption.</p>
+  </section>
+  <section class="split" aria-label="Elevations">
+    <div class="side" aria-hidden="true">
+      <div class="heads">
+        <h2 class="on"><b>01</b>Blue hour on the facade.</h2>
+        <h2><b>02</b>Bronze in the last sun.</h2>
+        <h2><b>03</b>Lit, floor by floor.</h2>
+      </div>
+    </div>
+    <div class="shots">
+      <figure><img decoding="async" loading="lazy" src="../assets/elevation-day-m.webp" srcset="../assets/elevation-day-s.webp 828w, ../assets/elevation-day-m.webp 1280w" sizes="(min-width: 768px) 55vw, 90vw" width="1280" height="1408" alt="A tower against a deep blue evening sky"><figcaption>Blue hour on the facade.</figcaption></figure>
+      <figure><img decoding="async" loading="lazy" src="../assets/elevation-golden-m.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-m.webp 1280w" sizes="(min-width: 768px) 55vw, 90vw" width="1280" height="1451" alt="A bronze tower in golden light"><figcaption>Bronze in the last sun.</figcaption></figure>
+      <figure><img decoding="async" loading="lazy" src="../assets/elevation-dusk-m.webp" srcset="../assets/elevation-dusk-s.webp 828w, ../assets/elevation-dusk-m.webp 1280w" sizes="(min-width: 768px) 55vw, 90vw" width="1280" height="1195" alt="Towers at dusk with lit balconies"><figcaption>Lit, floor by floor.</figcaption></figure>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>The swap is a CSS class toggled by ScrollTrigger's onToggle, not a scrubbed tween: headlines should never be half-visible. Without JavaScript only the first headline shows, and the captions still carry the text.</p>
+  </section>
+</main>
+</body>
+</html>

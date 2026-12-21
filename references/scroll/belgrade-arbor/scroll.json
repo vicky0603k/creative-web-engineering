@@ -1,0 +1,15 @@
+{
+  "url": "https://belgradearbor.rs/en",
+  "probed": "2026-12-21T11:00:34.915Z",
+  "steps": 14,
+  "runs": [
+    {
+      "width": 1440,
+      "failed": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://belgradearbor.rs/en\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "width": 390,
+      "failed": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://belgradearbor.rs/en\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    }
+  ]
+}

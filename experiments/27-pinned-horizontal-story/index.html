@@ -6,6 +6,7 @@
 <title>27 · Pinned horizontal story with inner reveals</title>
 <link rel="stylesheet" href="../shared/lab.css">
 <style>
+  /* No loading="lazy" on the panels: off-screen in a translated track they only start loading as they slide in, so the snap lands on an empty frame (seen in QC). Four images, so eager is cheap. */
   /* Desktop: the section pins and vertical scroll drives a horizontal track (ease "none": required for
      containerAnimation). Each panel's image wipe and text are their own ScrollTriggers measured against the
      horizontal tween. Snap is on the pinning trigger (containerAnimation triggers cannot snap).
@@ -76,10 +77,10 @@ addEventListener("DOMContentLoaded", () => {
   <section class="story" aria-label="Four renders">
     <div class="head"><span>Elevations</span><span class="count" aria-live="off">1 / 4</span></div>
     <div class="row" tabindex="0" aria-label="Panels, scroll horizontally">
-      <article class="panel"><figure><img decoding="async" loading="lazy" src="../assets/elevation-golden-l.webp" width="1170" height="1326" alt="A bronze tower in golden light"></figure><div><b>01</b><h2>Golden hour</h2><p>The facade catches the last direct light of the day.</p></div></article>
-      <article class="panel"><figure><img decoding="async" loading="lazy" src="../assets/elevation-dusk-l.webp" width="1170" height="1092" alt="Towers at dusk with lit balconies"></figure><div><b>02</b><h2>Dusk</h2><p>Balconies light up one by one as the sky drops.</p></div></article>
-      <article class="panel"><figure><img decoding="async" loading="lazy" src="../assets/elevation-sky-l.webp" width="1170" height="1546" alt="A tower against a summer sky"></figure><div><b>03</b><h2>Midday</h2><p>Summer cloud stacked behind a white tower.</p></div></article>
-      <article class="panel"><figure><img decoding="async" loading="lazy" src="../assets/elevation-sunset-l.webp" width="1170" height="1170" alt="A tower at sunset over an avenue"></figure><div><b>04</b><h2>Sunset</h2><p>Warm light along the avenue below.</p></div></article>
+      <article class="panel"><figure><img decoding="async" src="../assets/elevation-golden-l.webp" width="1170" height="1326" alt="A bronze tower in golden light"></figure><div><b>01</b><h2>Golden hour</h2><p>The facade catches the last direct light of the day.</p></div></article>
+      <article class="panel"><figure><img decoding="async" src="../assets/elevation-dusk-l.webp" width="1170" height="1092" alt="Towers at dusk with lit balconies"></figure><div><b>02</b><h2>Dusk</h2><p>Balconies light up one by one as the sky drops.</p></div></article>
+      <article class="panel"><figure><img decoding="async" src="../assets/elevation-sky-l.webp" width="1170" height="1546" alt="A tower against a summer sky"></figure><div><b>03</b><h2>Midday</h2><p>Summer cloud stacked behind a white tower.</p></div></article>
+      <article class="panel"><figure><img decoding="async" src="../assets/elevation-sunset-l.webp" width="1170" height="1170" alt="A tower at sunset over an avenue"></figure><div><b>04</b><h2>Sunset</h2><p>Warm light along the avenue below.</p></div></article>
     </div>
     <div class="bar" aria-hidden="true"><i></i></div>
   </section>

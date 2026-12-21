@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>29 · Letters that assemble with scroll</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* A statement whose letters arrive scattered (offset, turned, faint) and settle into place as the sticky stage
+     is scrubbed. SplitText aria:"auto" puts the full text in aria-label, so screen readers read words, not letters.
+     The text is laid out normally first: with JS off or reduced motion it is simply a heading. */
+  .track { height: 260vh; height: 260svh; }
+  .stage { display: grid; place-items: center; background: #1b1a17; color: #efe9de; padding: 0 var(--gutter); }
+  .stage h2 { font: 400 clamp(2.4rem, 1rem + 6vw, 7.5rem)/1 var(--serif); letter-spacing: -.03em; text-align: center; max-width: 13ch; }
+  .stage h2 em { color: #c9a46a; }
+  .stage p { position: absolute; bottom: 9vh; left: 0; right: 0; text-align: center; color: #9d9586; font-size: .95rem; }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/SplitText.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  if (lab.reduced) return;
+  // Wait for fonts: SplitText measures glyphs, and a late font swap would leave letters mis-placed.
+  document.fonts.ready.then(() => {
+    gsap.matchMedia().add({ phone: "(max-width: 767.98px)", wide: "(min-width: 768px)" }, ({ conditions: { phone } }) => {
+      const split = SplitText.create(".stage h2", { type: "words,chars" });
+      const spread = phone ? 0.5 : 1; // less travel on a narrow screen, where letters would leave the viewport
+      gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.8 } })
+        .from(split.chars, {
+          x: () => gsap.utils.random(-260, 260) * spread, y: () => gsap.utils.random(-220, 220) * spread,
+          rotation: () => gsap.utils.random(-70, 70), opacity: 0.08, ease: "power3.out", stagger: { each: 0.02, from: "random" },
+        })
+        .from(".stage p", { autoAlpha: 0, duration: 0.2 }, ">-0.1");
+      return () => split.revert();
+    });
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">29 · Typography · SplitText chars, scrubbed</span>
+    <h1>A sentence that comes together as you read down.</h1>
+    <p>Letters start scattered and settle into place while the stage is held. Scroll back and they drift apart again. Use it once per page, on a short line.</p>
+  </section>
+  <section class="track" aria-label="Statement">
+    <div class="stage">
+      <h2>Every room finds the <em>light</em>.</h2>
+      <p>Twenty-one residential levels, each with a corner aspect.</p>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>Keep the line short (under 30 letters): each letter is a separate transform, and long lines turn into noise. Phones halve the travel so letters stay inside the screen. Under reduced motion the heading is static.</p>
+  </section>
+</main>
+</body>
+</html>
