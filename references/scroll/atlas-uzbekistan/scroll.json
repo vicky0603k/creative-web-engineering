@@ -1,0 +1,99 @@
+{
+  "url": "https://lab.dbit.one/atlas/",
+  "probed": "2026-12-21T14:26:07.175Z",
+  "steps": 14,
+  "runs": [
+    {
+      "width": 1440,
+      "loadMs": 3146806,
+      "cookies": false,
+      "stack": {
+        "gsap": null,
+        "scrollTrigger": false,
+        "triggers": 0,
+        "pins": 0,
+        "scrubbed": 0,
+        "pinSpacers": 0,
+        "lenis": false,
+        "locomotive": false,
+        "three": true,
+        "bigCanvases": 4,
+        "cssScrollTimelineRules": 6,
+        "crossOriginSheets": 1,
+        "sticky": 0,
+        "scrollSnap": 0,
+        "clipPathEls": 1,
+        "videos": 0,
+        "framework": null,
+        "bodyOverflowHidden": false,
+        "scrollHeight": 36000,
+        "vh": 900
+      },
+      "wheelMoved": 400,
+      "keyMoved": 787,
+      "total": 35100,
+      "viewports": 39,
+      "landed": {
+        "down": [
+          0,
+          2700,
+          5400,
+          8100,
+          10867,
+          13655,
+          16237,
+          19065,
+          21745,
+          24452,
+          27149,
+          29850,
+          32550,
+          35250
+        ],
+        "up": [
+          0,
+          2700,
+          5250,
+          7950,
+          10650,
+          13350,
+          16050,
+          18750,
+          21450,
+          24151,
+          26848,
+          29556,
+          32231,
+          35058
+        ]
+      },
+      "overflowX": 0,
+      "cls": 0.113,
+      "p50": 33.3,
+      "p95": 4033.1,
+      "framesOver50": 1119,
+      "loafMax": 14140,
+      "errors": [],
+      "diff": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 390,
+      "failed": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://lab.dbit.one/atlas/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    }
+  ]
+}
