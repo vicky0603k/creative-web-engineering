@@ -3,19 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>27 · Pinned horizontal story with inner reveals</title>
+<title>27 · Horizontal story with inner reveals</title>
 <link rel="stylesheet" href="../shared/lab.css">
 <style>
   /* No loading="lazy" on the panels: off-screen in a translated track they only start loading as they slide in, so the snap lands on an empty frame (seen in QC). Four images, so eager is cheap. */
-  /* Desktop: the section pins and vertical scroll drives a horizontal track (ease "none": required for
-     containerAnimation). Each panel's image wipe and text are their own ScrollTriggers measured against the
-     horizontal tween. Snap is on the pinning trigger (containerAnimation triggers cannot snap).
+  /* Desktop: a tall section with a CSS sticky stage; vertical scroll drives a horizontal track (ease "none":
+     required for containerAnimation). Sticky, not GSAP pin: test:lab measured CLS 1.36 with pin (its spacer
+     and fixed switch count as shifts), the lab 03 lesson again. Each panel's wipe and text are their own
+     ScrollTriggers measured against the horizontal tween. Snap is on the section trigger (containerAnimation
+     triggers cannot snap).
      Phones: no pin. A native horizontal scroll-snap row the thumb drives; a CSS scroll timeline fills the bar. */
   .story { position: relative; background: #1a1916; color: #efe9de; overflow: clip; }
   .head { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gutter); font: 500 .75rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #b9b1a3; }
   .bar { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 26px; height: 2px; background: rgb(255 255 255 / .18); }
   .bar i { position: absolute; inset: 0; background: #efe9de; transform-origin: 0 50%; transform: scaleX(0); }
   .row { display: flex; height: 100vh; height: 100svh; width: max-content; }
+  /* 4 panels of 100vw = 3 widths of sideways travel. Without JS (no .js) the row is a plain sideways scroller. */
+  .story { overflow-x: auto; }
+  @media (min-width: 768px) {
+    .js .story { overflow: clip; height: calc(100svh + 300vw); }
+    .js .pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  }
   .panel { width: 100vw; height: 100%; flex: none; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 5vw; align-items: center; padding: 12vh var(--gutter) 10vh; }
   .panel figure { margin: 0; height: 100%; overflow: clip; }
   .panel figure img { width: 100%; height: 100%; object-fit: cover; }
@@ -36,6 +44,7 @@
 <script src="../vendor/ScrollTrigger.min.js" defer></script>
 <script src="../vendor/lenis.min.js" defer></script>
 <script src="../shared/lab.js" defer></script>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
 <script defer>
 addEventListener("DOMContentLoaded", () => {
   const row = document.querySelector(".row"), bar = document.querySelector(".bar i"), panels = gsap.utils.toArray(".panel");
@@ -52,7 +61,7 @@ addEventListener("DOMContentLoaded", () => {
     if (reduced) { row.style.cssText = "flex-direction:column;width:auto;height:auto"; panels.forEach((p) => (p.style.height = "100svh")); return () => { row.style.cssText = ""; panels.forEach((p) => (p.style.height = "")); }; }
     const move = gsap.to(row, {
       x: () => -(row.scrollWidth - innerWidth), ease: "none",
-      scrollTrigger: { trigger: ".story", pin: true, start: "top top", end: () => "+=" + (row.scrollWidth - innerWidth), scrub: 0.6, invalidateOnRefresh: true,
+      scrollTrigger: { trigger: ".story", start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true,
         snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.1 },
         onUpdate: (self) => { bar.style.transform = `scaleX(${self.progress})`; setCount(self.progress); } },
     });
@@ -70,11 +79,12 @@ addEventListener("DOMContentLoaded", () => {
 <body>
 <main>
   <section class="lead">
-    <span class="eyebrow">27 · Horizontal · pin + containerAnimation</span>
+    <span class="eyebrow">27 · Horizontal · sticky stage + containerAnimation</span>
     <h1>Four renders, walked sideways.</h1>
-    <p>On desktop the section pins and your scroll walks it sideways; each panel wipes in as it arrives and the track snaps to panels when you stop. On a phone it is a native swipe row.</p>
+    <p>On desktop the section holds still and your scroll walks it sideways; each panel wipes in as it arrives and the track snaps to panels when you stop. On a phone it is a native swipe row.</p>
   </section>
   <section class="story" aria-label="Four renders">
+    <div class="pin">
     <div class="head"><span>Elevations</span><span class="count" aria-live="off">1 / 4</span></div>
     <div class="row" tabindex="0" aria-label="Panels, scroll horizontally">
       <article class="panel"><figure><img decoding="async" src="../assets/elevation-golden-l.webp" width="1170" height="1326" alt="A bronze tower in golden light"></figure><div><b>01</b><h2>Golden hour</h2><p>The facade catches the last direct light of the day.</p></div></article>
@@ -83,10 +93,11 @@ addEventListener("DOMContentLoaded", () => {
       <article class="panel"><figure><img decoding="async" src="../assets/elevation-sunset-l.webp" width="1170" height="1170" alt="A tower at sunset over an avenue"></figure><div><b>04</b><h2>Sunset</h2><p>Warm light along the avenue below.</p></div></article>
     </div>
     <div class="bar" aria-hidden="true"><i></i></div>
+    </div>
   </section>
   <section class="note">
     <span class="eyebrow">Notes</span>
-    <p>Four panels is plenty: every panel adds a viewport of pinned scroll. The row is focusable, so arrow keys work on the phone version. Each render is a different project, presented as elevations, not as one building through the day.</p>
+    <p>Four panels is plenty: every panel adds a viewport of held scroll. The row is focusable, so arrow keys work on the phone version. Each render is a different project, presented as elevations, not as one building through the day.</p>
   </section>
 </main>
 </body>

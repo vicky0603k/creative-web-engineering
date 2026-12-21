@@ -46,3 +46,7 @@ desktop horizontal/sticky effect has a designed mobile version (see `motion-lab`
 - Copy in the voice of a place, not a spec sheet; specs live in one tidy block.
 - Max one signature effect; reveals consistent; a third of sections static.
 - Real assets only; flag placeholders before launch.
+
+## Related
+
+- Scroll storytelling per section (route on a map, site plan in layers, floors rising, construction story): `scroll-real-estate-stories` (15 patterns) and the router `scroll-engineering`.

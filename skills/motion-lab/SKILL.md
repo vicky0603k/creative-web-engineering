@@ -1,6 +1,6 @@
 ---
 name: motion-lab
-description: Our own browser-tested scroll, image and section effects for landing pages, 22 experiments with measured 4x-CPU mobile frame times - text reveals, image masking (clip-path, mask-image, SVG text window), image-to-image transitions, section transitions (section slides over the hero, reveal from behind, colour chapters, hero closes into a card), sticky storytelling, horizontal gallery, parallax, canvas image sequence vs video scrub, word fill, cursor effects, mobile CTA bar, swipe story, chapter navigation - with copyable code and a keep/adapt/replace/disable call for phones. Use when adding any scroll animation, masking or section transition to a page, or when choosing between techniques for the same effect.
+description: Our own browser-tested scroll, image and section effects for landing pages, 38 experiments with measured 4x-CPU mobile frame times - text reveals, image masking (clip-path, mask-image, SVG text window), image-to-image transitions, section transitions (section slides over the hero, reveal from behind, colour chapters, hero closes into a card), sticky storytelling, horizontal gallery, parallax, canvas image sequence vs video scrub, word fill, cursor effects, mobile CTA bar, swipe story, chapter navigation - with copyable code and a keep/adapt/replace/disable call for phones. Use when adding any scroll animation, masking or section transition to a page, or when choosing between techniques for the same effect.
 ---
 
 # Motion lab
@@ -41,6 +41,25 @@ Perf = scroll frame p95 at 390 px, CPU 4x (16.7 ms = 60 fps). Phone = keep / ada
 | 20 | Chapter progress: rail / bottom pill | M | Pages with 5+ chapters | adapt | 16.8 |
 | 21 | Grade-in (grey+soft → colour) | C | Image-heavy sections | keep | 16.7 |
 | 22 | Hero closes into a card | A | Hero → intro seam with text | adapt | 16.7 |
+| 23 | Curtain that parts | D | Hero → first chapter seam | adapt | 16.8 |
+| 24 | Circle iris opens | B | Chapter opening, once per page | keep | 16.7 |
+| 25 | Columns in opposite directions | G | Gallery of many renders | adapt | 16.7 |
+| 26 | 2.5D depth from one render | G | Building in front of its name | adapt | 16.7 |
+| 27 | Horizontal story | E | Elevations / phases, desktop | replace | 16.7 |
+| 28 | Sticky headline swaps | F | Short image series with one line each | replace | 16.7 |
+| 29 | Letters assemble | H | One brand sentence | adapt | 33.3 |
+| 30 | Zoom through a word | H | Opening a chapter through a word | keep | 16.8 |
+| 31 | Text rows in opposite directions | H | Typology list as texture | keep | 16.7 |
+| 32 | Split screen to full bleed | D | Intro copy → full-bleed image | adapt | 16.7 |
+| 33 | Route draws itself | N | Location (real places only) | adapt | 16.7 |
+| 34 | Site plan builds in layers | N | Site plan in layers | adapt | 16.8 |
+| 35 | Floor-by-floor reveal | N | Construction progress / height | keep | 16.8 |
+| 36 | Massing model built by scroll | K | Massing model, desktop only | disable | 50.0 |
+| 37 | Cards stand up (CSS 3D) | K | Card grids without script | keep | 16.7 |
+| 38 | Background video, text layers | C | Atmosphere behind facts | adapt | 16.8 |
+
+Labs 23-38 (Mission 05): verdicts, visual/perf scores and the a11y checklist in `experiments/SCROLL-REVIEW.md`;
+29 and 38 are Conditional, 36 is Hold on phones. Routing between them: `scroll-engineering`.
 
 ## Choosing a section transition (the seam between two sections)
 
@@ -111,4 +130,4 @@ Use `visual-qa`: frames mid-scroll, `anim-probe` per effect, responsive sweep, 4
 
 Built and tested in the hero lab since (see `hero-engineering`): View Transitions (h17), shader image transition (h15),
 intro gate with SVG stroke drawing (h19), scroll-velocity marquee (h07). Still not in any lab:
-Flip layout transitions, custom cursor. Test before trusting.
+Flip layout transitions, custom cursor, horizontal construction timeline. Test before trusting.

@@ -48,3 +48,7 @@ Reject or flag when:
   (water, foliage, gravel) compress badly: the pool render is 279 KB even at 1170 px q65; crop it tighter
   or do not lead with it.
 - Large decodes cause long frames (measured 114-132 ms in lab for 2000 px+ images): never swap in a full-size image during a scrub.
+
+## Related
+
+- Images that move on scroll (masks, wipes, parallax, 2.5D depth): `scroll-image-reveals` and `scroll-parallax-depth`. Same-image layers must move as one plane; images in a translated track must load eagerly (labs 26, 27).

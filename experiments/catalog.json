@@ -278,8 +278,9 @@
   "stack": "GSAP scrub + matchMedia",
   "mobile": "adapt",
   "mobileNote": "Phones part top/bottom: side panels on portrait are slivers.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.8 ms",
+  "a11y": "axe 0 · reduced motion: static image",
+  "review": "Approved"
  },
  {
   "slug": "24-circle-iris",
@@ -290,8 +291,9 @@
   "stack": "CSS view-timeline (GSAP fallback)",
   "mobile": "keep",
   "mobileNote": "Same effect; ring label moved below the circle.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS (after CLS fix) · 4x CPU 390 p95 16.7 ms",
+  "a11y": "axe 0",
+  "review": "Approved"
  },
  {
   "slug": "25-opposite-columns",
@@ -302,8 +304,9 @@
   "stack": "GSAP scrub",
   "mobile": "adapt",
   "mobileNote": "Two columns at +-8%; third column hidden.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.7 ms",
+  "a11y": "axe 0",
+  "review": "Approved"
  },
  {
   "slug": "26-depth-layers",
@@ -314,20 +317,22 @@
   "stack": "SVG clipPath + GSAP scrub",
   "mobile": "adapt",
   "mobileNote": "Portrait screens drop the cut-out (no sky beside the tower).",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.7 ms",
+  "a11y": "axe 0",
+  "review": "Approved"
  },
  {
   "slug": "27-pinned-horizontal-story",
   "cat": "E",
-  "title": "Pinned horizontal story",
-  "technique": "pin + x tween (ease none) + containerAnimation inner reveals + snap",
+  "title": "Horizontal story",
+  "technique": "sticky stage + x tween (ease none) + containerAnimation inner reveals + snap",
   "summary": "Vertical scroll walks four panels sideways; each wipes in as it arrives.",
-  "stack": "GSAP pin, containerAnimation, snap",
+  "stack": "CSS sticky + GSAP ScrollTrigger, containerAnimation, snap",
   "mobile": "replace",
   "mobileNote": "Phones: native overflow-x scroll-snap row with a CSS scroll-timeline bar.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS after pin → sticky (CLS 1.36 → 0) · 4x CPU 390 p95 16.7 ms",
+  "a11y": "axe 0 · focusable row on phones",
+  "review": "Approved"
  },
  {
   "slug": "28-sticky-headline-swap",
@@ -338,8 +343,9 @@
   "stack": "GSAP ScrollTrigger (no scrub) + CSS",
   "mobile": "replace",
   "mobileNote": "Phones: no sticky column; each image shows its own caption.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.7 ms",
+  "a11y": "axe 0 after accent token fix",
+  "review": "Approved"
  },
  {
   "slug": "29-kinetic-words",
@@ -350,8 +356,9 @@
   "stack": "GSAP SplitText + scrub",
   "mobile": "adapt",
   "mobileNote": "Half the travel so letters stay on screen.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 33.3 ms, one 55 ms frame",
+  "a11y": "axe 0 · SplitText aria",
+  "review": "Conditional"
  },
  {
   "slug": "30-type-scale-down",
@@ -362,8 +369,9 @@
   "stack": "SVG mask + GSAP scrub",
   "mobile": "keep",
   "mobileNote": "Same; the mask scales with the viewport.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.8 ms, one 56 ms frame",
+  "a11y": "axe 0",
+  "review": "Approved"
  },
  {
   "slug": "31-opposite-text-rows",
@@ -374,8 +382,9 @@
   "stack": "GSAP scrub",
   "mobile": "keep",
   "mobileNote": "xPercent of each row: travel scales with the text.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.7 ms",
+  "a11y": "axe: outline rows flagged (aria-hidden, stroke not measurable); real h2 passes",
+  "review": "Approved"
  },
  {
   "slug": "32-split-screen-transform",
@@ -386,8 +395,9 @@
   "stack": "GSAP scrub + matchMedia",
   "mobile": "adapt",
   "mobileNote": "Phones start from a rounded card below the copy.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.7 ms",
+  "a11y": "axe 0",
+  "review": "Approved"
  },
  {
   "slug": "33-route-draw",
@@ -398,8 +408,9 @@
   "stack": "GSAP scrub + SVG",
   "mobile": "adapt",
   "mobileNote": "Map above, list below.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.7 ms",
+  "a11y": "axe 0 after muted token fix · placeholder stops",
+  "review": "Approved"
  },
  {
   "slug": "34-masterplan-reveal",
@@ -410,8 +421,9 @@
   "stack": "GSAP timeline scrub + SVG",
   "mobile": "adapt",
   "mobileNote": "Plan above, caption below.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.8 ms",
+  "a11y": "axe 0 after accent token fix",
+  "review": "Approved"
  },
  {
   "slug": "35-floors-build-up",
@@ -422,8 +434,9 @@
   "stack": "GSAP scrub (stepped)",
   "mobile": "keep",
   "mobileNote": "Same.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.8 ms",
+  "a11y": "axe 0 · placeholder floor count",
+  "review": "Approved"
  },
  {
   "slug": "36-scroll-3d-tower",
@@ -432,10 +445,11 @@
   "technique": "three.js InstancedMesh slabs grow and the model turns; lazy import, draws only on scroll",
   "summary": "A simple massing model stacks floor by floor and turns as you scroll.",
   "stack": "three.js + ScrollTrigger",
-  "mobile": "keep",
-  "mobileNote": "DPR capped at 1.5; camera pulls back on portrait.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "mobile": "disable",
+  "mobileNote": "4x CPU at 390: p95 50 ms, 4 frames over 50 ms. Show the still render on phones; keep the model for desktop.",
+  "perf": "desktop: one 101-114 ms frame on first build · 4x CPU 390 p95 50 ms (phones Hold)",
+  "a11y": "axe 0 · img fallback without WebGL2",
+  "review": "Conditional"
  },
  {
   "slug": "37-css-3d-cards",
@@ -446,8 +460,9 @@
   "stack": "CSS view timeline",
   "mobile": "keep",
   "mobileNote": "Smaller perspective, one column.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "test:lab PASS · 4x CPU 390 p95 16.7 ms",
+  "a11y": "axe 0 settled; mid-rotation contrast not measurable",
+  "review": "Approved"
  },
  {
   "slug": "38-bg-video-layers",
@@ -458,7 +473,8 @@
   "stack": "CSS sticky + IntersectionObserver + GSAP parallax",
   "mobile": "adapt",
   "mobileNote": "Portrait clip on phones.",
-  "perf": "pending test:lab",
-  "a11y": "pending test:lab"
+  "perf": "one 150-258 ms frame at 1440 when the wide clip first plays · 4x CPU 390 p95 16.8 ms",
+  "a11y": "axe 0 with heading in view · pause button 44 px",
+  "review": "Conditional"
  }
 ]

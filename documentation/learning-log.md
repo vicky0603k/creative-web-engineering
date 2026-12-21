@@ -160,3 +160,39 @@ the playground filter, phone preview and source viewer (incl. a path-traversal a
 **Since:** 4x-CPU bench run: only h06, h14, h17 hold 60 fps; 12 heroes drop to p95 67-267 ms (entrances at DPR 3,
 inferred), now Conditional for phones. axe clean except h07's aria-hidden marquee. **Not done:** real devices. Scores in REVIEW.md are my
 judgement except loading, which is measured.
+
+## 2026-12-21 — Mission 05: scroll engineering (labs 23-38, 14 scroll skills, reference library)
+
+**Studied:** 40 reference sites probed with `tools/scroll-probe.mjs` (22 analysed, 18 not, with reasons) plus 9 technical
+sources: `skills/scroll-engineering/research/scroll-reference-library.md`. GSAP containerAnimation/snap/SplitText/svgOrigin,
+Lenis wiring and CSS scroll timelines read through Context7. Field: Lenis on 26 of 36 loaded award sites, GSAP on 5, and
+13 of 36 did not move for a plain wheel or PageDown.
+
+**Built:** labs 23-38 (curtain, iris, columns, 2.5D depth, horizontal story, headline swap, kinetic letters, zoom through a
+word, text rows, split screen, route draw, masterplan, floors, three.js massing, CSS 3D cards, background video); lab
+index search, source viewer, desktop/phone compare; prev/next, source link and a CSS scroll-timeline progress bar in
+`shared/lab.js`; `scroll-engineering` router plus 13 modular `scroll-*` skills; 54-effect catalog; technical research.
+
+**Tested:** test:lab on all 16 (12 PASS first run, 14 after fixes); contact sheets looked at for all 16; 4x CPU bench at
+390; responsive sweep at 8 widths (128 page-widths); axe-core WCAG 2.2 AA at 1440 and 390. Verdicts: `experiments/SCROLL-REVIEW.md`.
+
+**Worked / learned (each from a failure):**
+- GSAP `pin` on a horizontal track: CLS 1.36. A CSS sticky stage plus the same tween and containerAnimation: CLS 0.
+- A label filled by JS after paint wrapped a paragraph on phones and shifted the next section (CLS 0.103): reserve its line.
+- Shared tokens failed contrast: `--muted` 4.48:1 on the stage tint and `--accent` 4.35:1 on paper. Fixed once in `lab.css`.
+- Lazy images inside a translated track load as they slide in: the snap lands on a blank panel (27).
+- Zooming at the screen centre lands between letters: measure the glyph and use `svgOrigin` (30).
+- Tweening `stroke-dasharray` to none draws dashes: fix the dasharray, tween only the offset (34).
+- A zero-height instanced box still draws faces: scale unbuilt instances to 0 on all axes (36).
+- A sticky stage is a stacking context that covered the pause button; a grid stretched the button (38).
+- The new lab bar covered 38's pause button on phones: phones show only Lab and prev/next.
+- axe false positives to know: text-stroke outline text, 3D-rotated cards mid-animation, headings scrolled off screen.
+
+**Failed / open:**
+- 36 (three.js): 4x p95 50 ms, so Hold on phones; a 101-114 ms frame on the first desktop build (cause inferred).
+- 38: a 150-258 ms frame at 1440 when the wide clip first plays (inferred); source is 920 px.
+- 29: p95 33.3 ms at 4x, Conditional.
+- The responsive sweep reports 1 px overflow at 375x667 on every lab page, old ones included, even with the committed
+  shared files. Not reproduced in an isolated check. Tool or emulation issue suspected, not proven.
+- Not done: real phones, Safari/Firefox, screen readers, a JS-disabled run.
+- Full report: `documentation/mission-05-report.md`.

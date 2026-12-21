@@ -2,9 +2,9 @@
 :root {
   --ink: #16140f;
   --paper: #f3efe7;
-  --muted: #6d665a;
+  --muted: #655e52; /* 5.0:1 on #eae4d8, 5.6:1 on paper (axe, Mission 05; was #6d665a at 4.48) */
   --line: rgb(22 20 15 / 0.14);
-  --accent: #8a6a3b;
+  --accent: #7a5d32; /* 5.3:1 on paper for small labels (was #8a6a3b at 4.35) */
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -35,6 +35,13 @@ p { margin: 0; text-wrap: pretty; }
 .lab-bar { position: fixed; z-index: 100; bottom: 12px; left: 12px; display: flex; gap: 8px; font: 500 12px/1 var(--sans); }
 .lab-bar a { color: var(--ink); background: rgb(255 255 255 / 0.85); padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 99px; text-decoration: none; border: 1px solid var(--line); }
 .lab-bar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Phones: only Lab and prev/next, so the bar stays clear of page controls (lab 38 pause button). */
+@media (max-width: 767.98px) { .lab-bar .lab-wide { display: none; } }
+.lab-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .lab-progress { display: block; position: fixed; z-index: 100; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); animation: lab-progress linear both; animation-timeline: scroll(root); pointer-events: none; }
+  @keyframes lab-progress { to { transform: scaleX(1); } }
+}
 /* Variant switch on pages with ?tech= / ?fx= (11, 13, 21). 44 px: it is a touch target on phones. */
 .tabs a { font: 500 .85rem/1 var(--sans); color: var(--ink); border: 1px solid var(--line); padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 99px; text-decoration: none; }
 .tabs a[aria-current] { background: var(--ink); color: var(--paper); }

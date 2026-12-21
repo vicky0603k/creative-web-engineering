@@ -32,3 +32,23 @@ p50   p95    max    >50ms  LoAF(max)    LCP    url
 16.7  16.7   17     0      0(0)         608    http://localhost:5192/21-grade-in/
 16.7  16.7   17     0      0(0)         536    http://localhost:5192/21-grade-in/?tech=crossfade
 16.7  16.8   33     0      1(54)        576    http://localhost:5192/22-hero-to-card/
+
+## 2026-12-21 · labs 23-38 (Mission 05) · server :5195
+CPU 4x · 390px · median of 3 runs · frame ms (60 fps = 16.7)
+p50   p95    max    >50ms  LoAF(max)    LCP    url
+16.7  16.8   17     0      0(0)         564    http://localhost:5195/23-scroll-curtain/
+16.7  16.7   17     0      0(0)         380    http://localhost:5195/24-circle-iris/
+16.7  16.7   17     0      0(0)         400    http://localhost:5195/25-opposite-columns/
+16.7  16.7   17     0      0(0)         436    http://localhost:5195/26-depth-layers/
+16.7  16.7   17     0      0(0)         380    http://localhost:5195/27-pinned-horizontal-story/
+16.7  16.7   17     0      0(0)         524    http://localhost:5195/28-sticky-headline-swap/
+16.7  33.3   33     0      1(55)        544    http://localhost:5195/29-kinetic-words/
+16.7  16.8   33     0      1(56)        416    http://localhost:5195/30-type-scale-down/
+16.7  16.7   17     0      0(0)         296    http://localhost:5195/31-opposite-text-rows/
+16.7  16.7   17     0      0(0)         312    http://localhost:5195/32-split-screen-transform/
+16.7  16.7   17     0      0(0)         308    http://localhost:5195/33-route-draw/
+16.7  16.8   17     0      0(0)         340    http://localhost:5195/34-masterplan-reveal/
+16.7  16.8   17     0      0(0)         340    http://localhost:5195/35-floors-build-up/
+16.7  50.0   67     4      0(0)         416    http://localhost:5195/36-scroll-3d-tower/
+16.7  16.7   17     0      0(0)         344    http://localhost:5195/37-css-3d-cards/
+16.7  16.8   17     0      0(0)         328    http://localhost:5195/38-bg-video-layers/

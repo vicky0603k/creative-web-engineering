@@ -91,3 +91,8 @@ render as another; reject generic stock amenity images.
   image scaling during the entrance (inferred, not traced). Bench a hero this way before shipping it to phones.
 - h13's loupe needs 4K sources to stay sharp at 2x. h16 ships three.js (195 KB gz) after the entrance.
 - View Transitions (h17) need both pages same-origin and a supporting browser; otherwise a plain navigation.
+
+## Related
+
+- After the hero: `scroll-engineering` routes every scroll effect below the first screen (13 modular `scroll-*` skills).
+- A hero that scales or closes into the next section: `scroll-section-transitions` and `scroll-image-reveals`.

@@ -11,13 +11,13 @@ Browser support lives in `browser-support.md`.
 
 | Tool | Version | Licence | Ring | Why |
 |---|---|---|---|---|
-| CSS scroll-driven animations (`scroll()`, `view()`) | platform | — | **Adopt** | Lab 07, 11, 15, 20; off main thread. Gate with `@supports`. |
-| GSAP + ScrollTrigger + SplitText | 3.15.1 (2026-11-04) | GSAP standard licence (free, all plugins) | **Adopt** | Lab 01-06, 09-22. Our default for timelines. |
-| Lenis | 1.3.32 (2026-12-18) | MIT | **Adopt** (opt-in) | Lab 04; only when smooth scroll serves the design. |
-| View Transitions API | platform | — | **Trial** | Not yet built in our lab (Mission 02 gap). |
+| CSS scroll-driven animations (`scroll()`, `view()`) | platform | — | **Adopt** | Lab 07, 11, 15, 20, 21, 24 (iris), 27 (phone progress bar), 37 (3D cards); off main thread. Gate with `@supports`. |
+| GSAP + ScrollTrigger + SplitText | 3.15.1 (2026-11-04) | GSAP standard licence (free, all plugins) | **Adopt** | Lab 01-06, 09-36. Our default for timelines. Field: GSAP on 5 of 36 award sites probed (2026-12-21). |
+| Lenis | 1.3.32 (2026-12-18) | MIT | **Adopt** (opt-in) | Every lab page with `?lenis=1`; only when smooth scroll serves the design. Field: Lenis on 26 of 36 award sites probed. |
+| View Transitions API | platform | — | **Trial** | Built in hero h17 (cross-document, `@view-transition`); not yet on a client page. |
 | Motion (`motion`) | 15.0.3 (2026-12-15) | MIT | **Trial** | For React builds only; most registries depend on it. |
 | raw WebGL / OGL | ogl 1.0.11 (2025-01-27) | Unlicense | **Trial** | Image shader transitions without a 600 KB engine. OGL repo has had no push since 2025-04. |
-| three.js | 0.188.0 (2026-12-21) | MIT | **Trial** | Real 3D only (tower model, massing). |
+| three.js | 0.188.0 (2026-12-21) | MIT | **Trial** | Real 3D only: hero h16 floor picker, lab 36 massing model (lazy import, render on scroll only, DPR 1.5). |
 | React Three Fiber / drei | 9.8.2 / 10.7.9 | MIT | Assess | Only inside a React project that needs 3D. |
 | Rive web runtime | @rive-app/canvas 2.61.0 | MIT | Assess | Interactive designer-made state machines; needs a .riv from a designer. |
 | dotLottie web (Rust/WASM) | 0.84.0 | MIT | Assess | Preferred over lottie-web for new Lottie work. |
@@ -29,7 +29,8 @@ Browser support lives in `browser-support.md`.
 | Barba.js | 2.10.3 (2024-08-12; repo push 2024-12) | MIT | Hold | Unmaintained for 2 years; use View Transitions (cross-document) instead. |
 | Theatre.js | 0.7.2 (2024-05-19; repo push 2024-08) | Apache-2.0 | Hold | Stalled. |
 | lottie-web | 5.13.0 (2025-05-21) | MIT | Hold | Superseded by dotLottie web. |
-| GSAP `pin: true` for LP sections | — | — | **Deprecated** | CLS 1.43-1.49 in lab 03; sticky stage instead. |
+| GSAP `pin: true` for LP sections | — | — | **Deprecated** | CLS 1.43-1.49 in lab 03; sticky stage instead. Exception: horizontal tracks (lab 27), desktop only. |
+| Virtual scroll / `normalizeScroll` / scroll hijacking | — | — | **Hold** | 13 of 36 award sites did not move for a plain wheel or PageDown in our probe (Mission 05). Native scroll only. |
 | Canvas image sequence on phones | — | — | **Deprecated** | Lab 16/17: video scrub holds 60 fps at 6x CPU; canvas drops frames. |
 
 ### Frameworks and build
