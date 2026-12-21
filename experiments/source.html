@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab source</title>
+<link rel="stylesheet" href="shared/lab.css">
+<style>
+  header { padding: 6vh var(--gutter) 2vh; display: grid; gap: 12px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a { font: 500 .82rem/1 var(--sans); color: var(--ink); border: 1px solid var(--line); min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 99px; text-decoration: none; }
+  nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+  .about { color: var(--muted); max-width: 70ch; }
+  pre { margin: 0 var(--gutter) 10vh; padding: 20px; background: #15130f; color: #efe9dd; border-radius: 8px; overflow: auto; font: .8rem/1.55 ui-monospace, Consolas, monospace; tab-size: 2; }
+</style>
+</head>
+<body>
+<header>
+  <a href="./">← All experiments</a>
+  <h1 id="t">Source</h1>
+  <p class="about" id="about"></p>
+  <nav id="files" aria-label="Files"></nav>
+  <nav id="step" aria-label="Previous and next experiment"></nav>
+</header>
+<pre id="code" tabindex="0">Loading…</pre>
+<script>
+  const q = new URLSearchParams(location.search);
+  const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const code = document.getElementById("code");
+  const link = (slug, file, label, current) => `<a href="?f=${encodeURIComponent(slug)}${file ? `&file=${encodeURIComponent(file)}` : ""}"${current ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
+  fetch("catalog.json").then((r) => { if (!r.ok) throw new Error(`catalog.json: HTTP ${r.status}`); return r.json(); }).then(async (c) => {
+    // Only slugs and files the catalog lists can be opened: the query string never becomes a free path.
+    c.sort((a, b) => a.slug.localeCompare(b.slug)); // prev/next follow the numbering
+    const i = c.findIndex((x) => x.slug === q.get("f"));
+    if (i < 0) throw new Error("Unknown experiment.");
+    const x = c[i];
+    const files = [...(x.files ?? ["index.html"]), "../shared/lab.js", "../shared/lab.css"];
+    const file = files.includes(q.get("file")) ? q.get("file") : files[0];
+    document.getElementById("t").textContent = `${x.slug}/${file}`;
+    document.getElementById("about").textContent = `${x.title}: ${x.technique}. Stack: ${x.stack}.`;
+    document.getElementById("files").innerHTML = files.map((f) => link(x.slug, f, f, f === file)).join("") + `<a href="${encodeURIComponent(x.slug)}/">Open the page</a>`;
+    const prev = c[(i - 1 + c.length) % c.length], next = c[(i + 1) % c.length];
+    document.getElementById("step").innerHTML = link(prev.slug, "", `← ${prev.slug}`) + link(next.slug, "", `${next.slug} →`);
+    const path = file.startsWith("../") ? file.slice(3) : `${x.slug}/${file}`;
+    const r = await fetch(path);
+    if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+    code.textContent = await r.text();
+  }).catch((err) => { code.textContent = `Could not show the source: ${err.message}`; });
+</script>
+</body>
+</html>

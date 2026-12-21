@@ -1,0 +1,15 @@
+{
+  "url": "https://www.aman.com/",
+  "probed": "2026-12-21T13:15:14.375Z",
+  "steps": 14,
+  "runs": [
+    {
+      "width": 1440,
+      "failed": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.aman.com/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "width": 390,
+      "failed": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.aman.com/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    }
+  ]
+}

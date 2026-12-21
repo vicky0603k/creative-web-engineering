@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>34 · Masterplan built up layer by layer</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* A sticky site plan assembles in the order a buyer reads it: boundary, roads, green, buildings, then the
+     selected tower. Each layer is a group whose own timeline segment runs while the stage is held; a caption per
+     layer follows. Abstract shapes only: a real plan must come from the architect's drawing.
+     The layer list (dl) is the text alternative; the drawing is aria-hidden. */
+  .track { height: 340vh; height: 340svh; }
+  .stage { background: #f1ece2; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: 4vw; padding: 0 var(--gutter); }
+  .plan { width: 100%; height: 82svh; }
+  .plan .edge { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 8; }
+  .plan .road { fill: none; stroke: #c9c0b0; stroke-width: 22; stroke-linecap: round; }
+  .plan .green { fill: #a9b88f; }
+  .plan .bld { fill: #d8cfbf; stroke: #8d8473; stroke-width: 2; }
+  .plan .pick { fill: var(--accent); }
+  .layers { margin: 0; display: grid; }
+  .layers > div { grid-area: 1 / 1; }
+  .layers dt { font: 500 .75rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .layers dd { margin: 0; font: 400 var(--step-h2)/1.05 var(--serif); max-width: 12ch; }
+  .js .layers > div:not(:first-child) { opacity: 0; }
+  @media (max-width: 767.98px) {
+    .stage { grid-template-columns: 1fr; grid-template-rows: 56svh auto; align-content: center; }
+    .plan { height: 56svh; }
+    .layers dd { font-size: 1.6rem; }
+  }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  if (lab.reduced) return; // finished plan, every caption listed
+  const caps = gsap.utils.toArray(".layers > div");
+  const tl = gsap.timeline({ defaults: { ease: "power2.out" }, scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.6 } });
+  const swap = (i) => tl.to(caps[i - 1], { autoAlpha: 0, duration: 0.3 }).fromTo(caps[i], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.3 }, "<0.1");
+  // The boundary is dashed, so a dash-offset draw is unavailable: reveal it with a growing clip instead.
+  tl.fromTo(".edge", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1 });
+  gsap.set(".road", { strokeDasharray: 800 }); // tweening dasharray to "none" interpolates into dashes
+  swap(1); tl.fromTo(".road", { strokeDashoffset: 800 }, { strokeDashoffset: 0, duration: 1, stagger: 0.2 }, "<");
+  swap(2); tl.from(".green", { scale: 0, transformOrigin: "50% 50%", duration: 0.8, stagger: 0.15 }, "<");
+  swap(3); tl.from(".bld", { yPercent: 40, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, "<");
+  swap(4); tl.from(".pick", { autoAlpha: 0, duration: 0.4 }, "<").to({}, { duration: 0.6 });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">34 · Site plan · layered SVG reveal</span>
+    <h1>A site plan, read in the right order.</h1>
+    <p>The plan stays in place and builds itself: the boundary, then roads, green, buildings, and finally the one tower the page is about. Scroll back to take it apart. Abstract shapes, not a real plan.</p>
+  </section>
+  <section class="track" aria-label="Site plan">
+    <div class="stage">
+      <svg class="plan" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path class="road" d="M40 300 H760"/><path class="road" d="M400 40 V560"/>
+        <ellipse class="green" cx="230" cy="170" rx="120" ry="80"/><rect class="green" x="470" y="380" width="230" height="130" rx="30"/>
+        <rect class="bld" x="480" y="110" width="80" height="120" rx="4"/><rect class="bld" x="590" y="110" width="80" height="120" rx="4"/>
+        <rect class="bld" x="110" y="370" width="90" height="140" rx="4"/><rect class="bld" x="230" y="370" width="90" height="140" rx="4"/>
+        <rect class="bld pick" x="590" y="110" width="80" height="120" rx="4"/>
+        <rect class="edge" x="60" y="60" width="680" height="480" rx="24"/>
+      </svg>
+      <dl class="layers">
+        <div><dt>01 · Boundary</dt><dd>The whole site, inside one line.</dd></div>
+        <div><dt>02 · Roads</dt><dd>Two internal streets, no through traffic.</dd></div>
+        <div><dt>03 · Green</dt><dd>Gardens between the towers.</dd></div>
+        <div><dt>04 · Buildings</dt><dd>Four towers around the gardens.</dd></div>
+        <div><dt>05 · Yours</dt><dd>The north-east tower.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>Order matters more than effects: context first, the buyer's tower last. The captions are a definition list, so screen readers get every layer in order even though they show one at a time. Shapes here are abstract; use the architect's site plan, traced, for a real project.</p>
+  </section>
+</main>
+</body>
+</html>

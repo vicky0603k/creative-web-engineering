@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>32 · Split screen opens to full bleed</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* Desktop: a 50/50 split (copy | image). Scrubbing opens the image's clip from the right half to the whole
+     screen while the copy slides away left; a caption arrives on the image. Phones: image on top, clip
+     from a rounded inset card to full bleed, copy above it. The image is never hidden, only cropped. */
+  .track { height: 240vh; height: 240svh; }
+  .stage { background: var(--paper); }
+  .copy { position: absolute; z-index: 1; left: var(--gutter); top: 50%; translate: 0 -50%; width: calc(50% - 2 * var(--gutter)); display: grid; gap: 16px; }
+  .copy h2 { font-size: var(--step-h2); }
+  .copy p { color: var(--muted); max-width: 40ch; }
+  .pic { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); }
+  .pic img { transform-origin: 75% 50%; }
+  .cap { position: absolute; z-index: 2; right: var(--gutter); bottom: 8vh; color: #fff; font: 400 var(--step-h2)/1 var(--serif); text-shadow: 0 2px 24px rgb(0 0 0 / .5); }
+  @media (max-width: 767.98px) {
+    .copy { top: 9svh; translate: none; width: auto; right: var(--gutter); }
+    .copy p { font-size: .95rem; }
+    .pic { clip-path: inset(48% 20px 6% 20px round 14px); }
+    .cap { left: var(--gutter); right: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cap { display: none; } }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  if (lab.reduced) return;
+  gsap.matchMedia().add({ phone: "(max-width: 767.98px)", wide: "(min-width: 768px)" }, ({ conditions: { phone } }) => {
+    gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.6 } })
+      .to(".pic", { clipPath: phone ? "inset(0% 0px 0% 0px round 0px)" : "inset(0 0 0 0%)", ease: "power2.inOut", duration: 0.7 }, 0.15)
+      .fromTo(".pic img", { scale: 1.15 }, { scale: 1, ease: "none", duration: 0.85 }, 0)
+      // The copy is gone before the opening image reaches it: never read text through a picture.
+      .to(".copy", phone ? { yPercent: -30, autoAlpha: 0, ease: "power2.in", duration: 0.35 } : { xPercent: -30, autoAlpha: 0, ease: "power2.in", duration: 0.35 }, 0)
+      .from(".cap", { autoAlpha: 0, y: 24, duration: 0.15 }, 0.85);
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">32 · Section transition · split to full bleed</span>
+    <h1>Half the screen becomes all of it.</h1>
+    <p>The page starts as words beside a picture. Scroll and the picture takes over the screen while the words step aside. Scroll back and the split returns.</p>
+  </section>
+  <section class="track" aria-label="The tower at sunset">
+    <div class="stage">
+      <div class="pic"><img class="fill" decoding="async" loading="lazy" src="../assets/elevation-sunset-m.webp" srcset="../assets/elevation-sunset-s.webp 828w, ../assets/elevation-sunset-m.webp 1280w, ../assets/elevation-sunset.webp 2200w" sizes="100vw" width="1280" height="1280" alt="A tower at sunset over a tree-lined avenue"></div>
+      <div class="copy"><span class="eyebrow">Location</span><h2>On the avenue, above the trees.</h2><p>Set back from the road behind a band of mature trees, with the city's lights to the west.</p></div>
+      <p class="cap" aria-hidden="true">West, at sunset.</p>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>One element changes (the image's clip); the copy fades away rather than being covered, so it is never read through a picture. Phones start from a rounded card under the copy: a 50/50 split on a 390 px screen gives two unreadable columns.</p>
+  </section>
+</main>
+</body>
+</html>

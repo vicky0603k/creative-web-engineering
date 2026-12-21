@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>35 · Tower builds up floor by floor</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* A faint grey copy of the render shows the finished outline; the colour render is uncovered from the ground
+     up in steps (clip-path inset), one step per floor band, with a level counter.
+     Stepped, not smooth, so it reads as construction rather than a wipe.
+     data-floors is a PLACEHOLDER: a real page takes the floor count from the drawings. */
+  .track { height: 300vh; height: 300svh; }
+  .stage { background: #e9e3d7; }
+  .stage img { object-position: 50% 20%; }
+  .ghost { filter: grayscale(1) contrast(.7); opacity: .22; }
+  .js .live { clip-path: inset(100% 0 0 0); }
+  .count { position: absolute; right: var(--gutter); bottom: 7vh; text-align: right; color: #fff; text-shadow: 0 2px 20px rgb(0 0 0 / .45); }
+  .count b { display: block; font: 400 clamp(3rem, 2rem + 5vw, 7rem)/1 var(--serif); font-variant-numeric: tabular-nums; }
+  .count span { font: 500 .75rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+  .no-js-hide { display: none; }
+  .js .no-js-hide { display: block; }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  if (lab.reduced) return;
+  const stage = document.querySelector(".stage"), floors = +stage.dataset.floors, out = document.querySelector(".count b");
+  const state = { f: 0 };
+  // The tower occupies roughly the top 8%..92% of this crop; steps land on floor bands inside that span.
+  const top = 8, bottom = 92;
+  gsap.timeline({ scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: true } })
+    .to(state, { f: floors, ease: "none", onUpdate: () => {
+      const n = Math.round(state.f);
+      const cut = n === 0 ? 100 : n === floors ? 0 : top + (bottom - top) * (1 - n / floors);
+      gsap.set(".live", { clipPath: `inset(${cut}% 0 0 0)` });
+      out.textContent = String(n).padStart(2, "0");
+    } });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">35 · Real estate · floor-by-floor reveal</span>
+    <h1>Watch it go up, one floor at a time.</h1>
+    <p>The finished tower waits as a faint outline; scrolling builds it in colour from the ground, a band at a time, while a counter climbs. Scroll back to take it down.</p>
+  </section>
+  <section class="track" aria-label="The tower">
+    <div class="stage" data-floors="20">
+      <img class="fill ghost no-js-hide" decoding="async" loading="lazy" src="../assets/elevation-golden-m.webp" width="1280" height="1451" alt="" aria-hidden="true">
+      <img class="fill live" decoding="async" loading="lazy" src="../assets/elevation-golden-m.webp" srcset="../assets/elevation-golden-s.webp 828w, ../assets/elevation-golden-m.webp 1280w, ../assets/elevation-golden.webp 2200w" sizes="100vw" width="1280" height="1451" alt="A bronze tower in golden light">
+      <p class="count no-js-hide" aria-hidden="true"><b>00</b><span>Level (placeholder count)</span></p>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>The counter is decorative and must use the project's real floor count; here 20 is a placeholder. The step positions assume where the tower sits in this crop; on a different render, measure the ground line and roof line first. Without JavaScript or under reduced motion the finished render shows.</p>
+  </section>
+</main>
+</body>
+</html>

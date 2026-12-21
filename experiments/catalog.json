@@ -1,272 +1,464 @@
 [
-  {
-    "slug": "01-line-mask-reveal",
-    "cat": "H",
-    "title": "Line-mask headline reveal",
-    "technique": "SplitText lines + mask, time-based on load and on enter",
-    "summary": "Lines rise out of their own mask on load and on scroll. SplitText autoSplit re-measures on resize and font load.",
-    "stack": "GSAP SplitText + ScrollTrigger",
-    "mobile": "keep",
-    "mobileNote": "Same effect; shorter distance reads fine on phones.",
-    "perf": "16.8 ms (one 61 ms frame at load: font + split) · LCP slow 4G 2.5 s"
-  },
-  {
-    "slug": "02-clip-reveal",
-    "cat": "B",
-    "title": "Clip-path image reveals",
-    "technique": "clip-path inset / circle tween once on enter",
-    "summary": "Curtain, centre-split and iris masks with a settling inner zoom, once on enter.",
-    "stack": "GSAP + ScrollTrigger",
-    "mobile": "keep",
-    "mobileNote": "Same reveal; images use the 1280 px variants.",
-    "perf": "16.8 ms · LCP slow 4G 1.4 s"
-  },
-  {
-    "slug": "03-hero-expand",
-    "cat": "A",
-    "title": "Hero image expansion",
-    "technique": "Sticky stage + scrubbed scale; pin variant for comparison",
-    "summary": "A framed image grows to full bleed as you scroll. Sticky by default; ?mode=pin for the pin comparison.",
-    "stack": "CSS sticky + GSAP scrub",
-    "variants": [
-      "?mode=pin"
-    ],
-    "mobile": "adapt",
-    "mobileNote": "Starts larger (0.72 vs 0.5) so the frame is never tiny. Pin variant: CLS 1.4-1.5, never ship it.",
-    "perf": "16.8 ms sticky; pin variant also 16.7 ms but CLS 1.4-1.5 · LCP slow 4G 2.2 s"
-  },
-  {
-    "slug": "04-horizontal-gallery",
-    "cat": "E",
-    "title": "Horizontal gallery",
-    "technique": "Vertical scroll drives a horizontal track (sticky + scrub)",
-    "summary": "Desktop: vertical scroll drives a horizontal track. Mobile: a native swipe carousel with scroll-snap.",
-    "stack": "CSS sticky + GSAP scrub / CSS scroll-snap",
-    "mobile": "replace",
-    "mobileNote": "Below 900 px it becomes a native scroll-snap swipe row: hijacking vertical scroll sideways fights the thumb.",
-    "perf": "16.7 ms · LCP slow 4G 1.4 s"
-  },
-  {
-    "slug": "05-stacked-cards",
-    "cat": "F",
-    "title": "Stacked cards",
-    "technique": "CSS sticky cards; covered card scales back and dims",
-    "summary": "Amenity cards stack with CSS sticky; the covered card scales back and dims.",
-    "stack": "CSS sticky + GSAP scrub",
-    "mobile": "keep",
-    "mobileNote": "Works as-is; card layout stacks image over text.",
-    "perf": "16.8 ms · LCP slow 4G 1.5 s"
-  },
-  {
-    "slug": "06-sticky-story",
-    "cat": "F",
-    "title": "Sticky image storytelling",
-    "technique": "Sticky frame + step triggers crossfading images",
-    "summary": "Desktop: a sticky frame crossfades as text steps pass. Mobile: each step carries its own image.",
-    "stack": "CSS sticky + ScrollTrigger toggles",
-    "mobile": "replace",
-    "mobileNote": "No room for a side-by-side frame: each step shows its own inline image.",
-    "perf": "16.8 ms · LCP slow 4G 1.5 s"
-  },
-  {
-    "slug": "07-parallax",
-    "cat": "G",
-    "title": "Image parallax",
-    "technique": "CSS view() timeline moving the image inside a clipped frame",
-    "summary": "Photographs drift inside fixed frames. CSS scroll-driven animation; GSAP only where unsupported.",
-    "stack": "CSS animation-timeline: view() + GSAP fallback",
-    "mobile": "keep",
-    "mobileNote": "Frame needs overflow: clip, not hidden (hidden froze it - measured).",
-    "perf": "16.8 ms · LCP slow 4G 1.4 s"
-  },
-  {
-    "slug": "08-hover-preview-magnetic",
-    "cat": "I",
-    "title": "Hover preview + magnetic CTA",
-    "technique": "Pointer-following preview + magnetic button (quickTo)",
-    "summary": "A cursor-following preview for a list and a magnetic enquiry button. Pointer devices only; touch gets inline thumbnails.",
-    "stack": "GSAP quickTo",
-    "mobile": "replace",
-    "mobileNote": "No hover on touch: list rows show inline thumbnails; the button is a plain button.",
-    "perf": "16.8 ms (one 108 ms frame: image decode) · LCP slow 4G 1.4 s"
-  },
-  {
-    "slug": "09-section-overlap",
-    "cat": "D",
-    "title": "Section slides over sticky hero",
-    "technique": "Sticky hero (z 0) + solid next section (z 1); hero recedes",
-    "summary": "The hero stays put while the next section slides over it; the hero recedes (scale + shade) underneath.",
-    "stack": "CSS sticky + GSAP scrub",
-    "mobile": "keep",
-    "mobileNote": "Pure CSS overlap works identically; the recede is transform + opacity only.",
-    "perf": "16.8 ms (4 runs) · LCP slow 4G 1.5 s"
-  },
-  {
-    "slug": "10-reveal-from-behind",
-    "cat": "D",
-    "title": "Reveal from behind",
-    "technique": "Section lifts away to uncover a sticky / fixed-in-clip image",
-    "summary": "The section above lifts away and uncovers an image that was already sitting underneath. Default: sticky underlay; ?mode=fixed: clip-path window.",
-    "stack": "CSS sticky / clip-path + fixed, CSS view() settle",
-    "variants": [
-      "?mode=fixed"
-    ],
-    "mobile": "keep",
-    "mobileNote": "Both modes work at 390; prefer the sticky default (no fixed-position quirks in mobile browsers' toolbars).",
-    "perf": "16.8 ms both modes · LCP slow 4G 1.4 s"
-  },
-  {
-    "slug": "11-mask-lab",
-    "cat": "B",
-    "title": "Mask lab: one wipe, five techniques",
-    "technique": "Same wipe via transform, clip-path inset/circle, mask-position (GSAP), mask view timeline (CSS)",
-    "summary": "The same image-over-image wipe built with transform, clip-path inset, clip-path circle, GSAP mask-position and a pure-CSS mask view timeline.",
-    "stack": "GSAP scrub / CSS animation-timeline",
-    "variants": [
-      "?tech=clip-inset",
-      "?tech=clip-circle",
-      "?tech=mask",
-      "?tech=mask-css"
-    ],
-    "mobile": "keep",
-    "mobileNote": "All five hold 60 fps at 4x CPU / 390. transform = hard edge, mask = feathered edge: choose by look.",
-    "perf": "all 16.8 ms p95; GSAP mask-position spikes to 67-150 ms, CSS mask timeline none · LCP slow 4G 2.6 s"
-  },
-  {
-    "slug": "12-text-window",
-    "cat": "H",
-    "title": "Zoom through a word",
-    "technique": "SVG mask: text cut-out scaled through a letter stroke",
-    "summary": "An SVG mask cuts HOME out of a paper layer; scroll scales the cut-out into a stroke of the O until the image fills the screen.",
-    "stack": "SVG mask + GSAP scrub",
-    "mobile": "adapt",
-    "mobileNote": "Word sized to fit the 1000-unit viewBox (clipped at 390 before the fix). Mask repaints: one per page.",
-    "perf": "mask 33.3 ms every run (mask repaints); layer 16.8 ms but edges blur from ~5x · LCP slow 4G 1.8 s",
-    "variants": [
-      "?tech=layer"
-    ]
-  },
-  {
-    "slug": "13-image-to-image",
-    "cat": "C",
-    "title": "Image-to-image transitions",
-    "technique": "Diagonal polygon wipe (CSS var), split halves (transform), curtain with counter-slide",
-    "summary": "Three images in one sticky stage, changed by a diagonal polygon wipe, a split that parts the outgoing image, or a counter-sliding curtain.",
-    "stack": "clip-path polygon + CSS var / transforms",
-    "variants": [
-      "?fx=split",
-      "?fx=curtain"
-    ],
-    "mobile": "keep",
-    "mobileNote": "Captions crossfade on their own beat; reduced motion stacks the three images in a column.",
-    "perf": "16.7-16.8 ms all three (4 runs) · LCP slow 4G 2.9 s"
-  },
-  {
-    "slug": "14-colour-chapters",
-    "cat": "D",
-    "title": "Colour chapters",
-    "technique": "Body background/ink CSS vars set per chapter, CSS transition blends",
-    "summary": "Each chapter owns a background and ink colour, applied as it crosses the middle of the screen.",
-    "stack": "ScrollTrigger toggles + CSS transition",
-    "mobile": "keep",
-    "mobileNote": "Cheapest section transition in the lab; check contrast of every pair.",
-    "perf": "16.7 ms · LCP slow 4G 2.8 s"
-  },
-  {
-    "slug": "15-word-fill",
-    "cat": "H",
-    "title": "Word fill",
-    "technique": "SplitText words, opacity scrubbed in flow or in a sticky stage",
-    "summary": "Statements fill from faint to full ink, paced by scroll.",
-    "stack": "GSAP SplitText + ScrollTrigger",
-    "mobile": "keep",
-    "mobileNote": "autoSplit re-splits on rotation; keep statements short on phones.",
-    "perf": "16.8 ms · LCP slow 4G 1.7 s"
-  },
-  {
-    "slug": "16-image-sequence",
-    "cat": "A",
-    "title": "Canvas image sequence",
-    "technique": "60 pre-decoded ImageBitmaps drawn to a canvas by scroll",
-    "summary": "A 4.4 s camera move as 60 frames, scrubbed by scroll on a canvas, with a 4:5 crop for phones.",
-    "stack": "Canvas 2D + createImageBitmap + GSAP scrub",
-    "variants": [
-      "?dpr=2"
-    ],
-    "mobile": "replace",
-    "mobileNote": "Drops frames at 4x CPU even at 1x pixel ratio. On phones use 17 (video scrub).",
-    "perf": "33.4 ms at 1x pixel ratio, 83 ms at 2x (43 janky frames) · LCP slow 4G 1.5 s"
-  },
-  {
-    "slug": "17-video-scrub",
-    "cat": "A",
-    "title": "Video scrub",
-    "technique": "All-intra MP4, currentTime driven by scroll",
-    "summary": "The same camera move as an all-intra video, seeked by scroll. Needs a host that serves byte ranges.",
-    "stack": "HTML video + ScrollTrigger",
-    "mobile": "keep",
-    "mobileNote": "60 fps at 4x and 6x CPU in Chromium. Not verified on real iOS Safari.",
-    "perf": "16.7 ms (also 16.8 at 6x CPU) · LCP slow 4G 1.9 s"
-  },
-  {
-    "slug": "18-mobile-cta-bar",
-    "cat": "L",
-    "title": "Mobile sticky enquiry bar",
-    "technique": "IntersectionObserver states: after hero, not over the form; safe-area insets",
-    "summary": "A two-button bar that appears after the hero and hides at the enquiry form. ?mode=direction also hides it while scrolling down.",
-    "stack": "CSS + IntersectionObserver",
-    "variants": [
-      "?mode=direction"
-    ],
-    "mobile": "keep",
-    "mobileNote": "Phones only (under 768 px). 48 px targets.",
-    "perf": "16.8 ms · LCP slow 4G 1.6 s"
-  },
-  {
-    "slug": "19-swipe-story",
-    "cat": "L",
-    "title": "Swipe story",
-    "technique": "Native scroll-snap + CSS scroll-timeline progress + IO counter",
-    "summary": "Amenity cards swiped natively, with a progress line driven by the strip's own scroll position.",
-    "stack": "CSS scroll-snap + scroll-timeline + IntersectionObserver",
-    "mobile": "keep",
-    "mobileNote": "Built for touch; desktop gets three columns and arrow buttons.",
-    "perf": "16.8 ms · LCP slow 4G 1.8 s"
-  },
-  {
-    "slug": "20-chapter-nav",
-    "cat": "M",
-    "title": "Chapter progress and navigation",
-    "technique": "scroll(root) progress line + centre-line IO; rail on desktop, pill on phones",
-    "summary": "Page progress plus the current chapter: a right-edge rail on desktop, a bottom pill with a chapter list on phones.",
-    "stack": "CSS scroll timeline + IntersectionObserver + details",
-    "mobile": "adapt",
-    "mobileNote": "Rail becomes a bottom pill; do not combine with 18 on one page.",
-    "perf": "16.8 ms · LCP slow 4G 1.5 s"
-  },
-  {
-    "slug": "21-grade-in",
-    "cat": "C",
-    "title": "Grade-in",
-    "technique": "Grey + soft to colour on enter: animated filter vs crossfaded static grey copy",
-    "summary": "Photographs resolve from grey and soft to colour as they enter. Two techniques for the same look.",
-    "stack": "CSS animation-timeline: view()",
-    "variants": [
-      "?tech=crossfade"
-    ],
-    "mobile": "keep",
-    "mobileNote": "Pure CSS; no-support browsers show colour.",
-    "perf": "16.7 ms both techniques · LCP slow 4G 1.8 s"
-  },
-  {
-    "slug": "22-hero-to-card",
-    "cat": "A",
-    "title": "Hero closes into a card",
-    "technique": "clip-path inset with round, scrubbed; separate target shape per width",
-    "summary": "A full-bleed hero closes into a rounded card while the introduction arrives beside or below it.",
-    "stack": "CSS sticky + GSAP scrub + matchMedia",
-    "mobile": "adapt",
-    "mobileNote": "Desktop: card on the right half. Phones: card on top, text below.",
-    "perf": "16.7 ms (4 runs) · LCP slow 4G 2.4 s"
-  }
+ {
+  "slug": "01-line-mask-reveal",
+  "cat": "H",
+  "title": "Line-mask headline reveal",
+  "technique": "SplitText lines + mask, time-based on load and on enter",
+  "summary": "Lines rise out of their own mask on load and on scroll. SplitText autoSplit re-measures on resize and font load.",
+  "stack": "GSAP SplitText + ScrollTrigger",
+  "mobile": "keep",
+  "mobileNote": "Same effect; shorter distance reads fine on phones.",
+  "perf": "16.8 ms (one 61 ms frame at load: font + split) · LCP slow 4G 2.5 s"
+ },
+ {
+  "slug": "02-clip-reveal",
+  "cat": "B",
+  "title": "Clip-path image reveals",
+  "technique": "clip-path inset / circle tween once on enter",
+  "summary": "Curtain, centre-split and iris masks with a settling inner zoom, once on enter.",
+  "stack": "GSAP + ScrollTrigger",
+  "mobile": "keep",
+  "mobileNote": "Same reveal; images use the 1280 px variants.",
+  "perf": "16.8 ms · LCP slow 4G 1.4 s"
+ },
+ {
+  "slug": "03-hero-expand",
+  "cat": "A",
+  "title": "Hero image expansion",
+  "technique": "Sticky stage + scrubbed scale; pin variant for comparison",
+  "summary": "A framed image grows to full bleed as you scroll. Sticky by default; ?mode=pin for the pin comparison.",
+  "stack": "CSS sticky + GSAP scrub",
+  "variants": [
+   "?mode=pin"
+  ],
+  "mobile": "adapt",
+  "mobileNote": "Starts larger (0.72 vs 0.5) so the frame is never tiny. Pin variant: CLS 1.4-1.5, never ship it.",
+  "perf": "16.8 ms sticky; pin variant also 16.7 ms but CLS 1.4-1.5 · LCP slow 4G 2.2 s"
+ },
+ {
+  "slug": "04-horizontal-gallery",
+  "cat": "E",
+  "title": "Horizontal gallery",
+  "technique": "Vertical scroll drives a horizontal track (sticky + scrub)",
+  "summary": "Desktop: vertical scroll drives a horizontal track. Mobile: a native swipe carousel with scroll-snap.",
+  "stack": "CSS sticky + GSAP scrub / CSS scroll-snap",
+  "mobile": "replace",
+  "mobileNote": "Below 900 px it becomes a native scroll-snap swipe row: hijacking vertical scroll sideways fights the thumb.",
+  "perf": "16.7 ms · LCP slow 4G 1.4 s"
+ },
+ {
+  "slug": "05-stacked-cards",
+  "cat": "F",
+  "title": "Stacked cards",
+  "technique": "CSS sticky cards; covered card scales back and dims",
+  "summary": "Amenity cards stack with CSS sticky; the covered card scales back and dims.",
+  "stack": "CSS sticky + GSAP scrub",
+  "mobile": "keep",
+  "mobileNote": "Works as-is; card layout stacks image over text.",
+  "perf": "16.8 ms · LCP slow 4G 1.5 s"
+ },
+ {
+  "slug": "06-sticky-story",
+  "cat": "F",
+  "title": "Sticky image storytelling",
+  "technique": "Sticky frame + step triggers crossfading images",
+  "summary": "Desktop: a sticky frame crossfades as text steps pass. Mobile: each step carries its own image.",
+  "stack": "CSS sticky + ScrollTrigger toggles",
+  "mobile": "replace",
+  "mobileNote": "No room for a side-by-side frame: each step shows its own inline image.",
+  "perf": "16.8 ms · LCP slow 4G 1.5 s"
+ },
+ {
+  "slug": "07-parallax",
+  "cat": "G",
+  "title": "Image parallax",
+  "technique": "CSS view() timeline moving the image inside a clipped frame",
+  "summary": "Photographs drift inside fixed frames. CSS scroll-driven animation; GSAP only where unsupported.",
+  "stack": "CSS animation-timeline: view() + GSAP fallback",
+  "mobile": "keep",
+  "mobileNote": "Frame needs overflow: clip, not hidden (hidden froze it - measured).",
+  "perf": "16.8 ms · LCP slow 4G 1.4 s"
+ },
+ {
+  "slug": "08-hover-preview-magnetic",
+  "cat": "I",
+  "title": "Hover preview + magnetic CTA",
+  "technique": "Pointer-following preview + magnetic button (quickTo)",
+  "summary": "A cursor-following preview for a list and a magnetic enquiry button. Pointer devices only; touch gets inline thumbnails.",
+  "stack": "GSAP quickTo",
+  "mobile": "replace",
+  "mobileNote": "No hover on touch: list rows show inline thumbnails; the button is a plain button.",
+  "perf": "16.8 ms (one 108 ms frame: image decode) · LCP slow 4G 1.4 s"
+ },
+ {
+  "slug": "09-section-overlap",
+  "cat": "D",
+  "title": "Section slides over sticky hero",
+  "technique": "Sticky hero (z 0) + solid next section (z 1); hero recedes",
+  "summary": "The hero stays put while the next section slides over it; the hero recedes (scale + shade) underneath.",
+  "stack": "CSS sticky + GSAP scrub",
+  "mobile": "keep",
+  "mobileNote": "Pure CSS overlap works identically; the recede is transform + opacity only.",
+  "perf": "16.8 ms (4 runs) · LCP slow 4G 1.5 s"
+ },
+ {
+  "slug": "10-reveal-from-behind",
+  "cat": "D",
+  "title": "Reveal from behind",
+  "technique": "Section lifts away to uncover a sticky / fixed-in-clip image",
+  "summary": "The section above lifts away and uncovers an image that was already sitting underneath. Default: sticky underlay; ?mode=fixed: clip-path window.",
+  "stack": "CSS sticky / clip-path + fixed, CSS view() settle",
+  "variants": [
+   "?mode=fixed"
+  ],
+  "mobile": "keep",
+  "mobileNote": "Both modes work at 390; prefer the sticky default (no fixed-position quirks in mobile browsers' toolbars).",
+  "perf": "16.8 ms both modes · LCP slow 4G 1.4 s"
+ },
+ {
+  "slug": "11-mask-lab",
+  "cat": "B",
+  "title": "Mask lab: one wipe, five techniques",
+  "technique": "Same wipe via transform, clip-path inset/circle, mask-position (GSAP), mask view timeline (CSS)",
+  "summary": "The same image-over-image wipe built with transform, clip-path inset, clip-path circle, GSAP mask-position and a pure-CSS mask view timeline.",
+  "stack": "GSAP scrub / CSS animation-timeline",
+  "variants": [
+   "?tech=clip-inset",
+   "?tech=clip-circle",
+   "?tech=mask",
+   "?tech=mask-css"
+  ],
+  "mobile": "keep",
+  "mobileNote": "All five hold 60 fps at 4x CPU / 390. transform = hard edge, mask = feathered edge: choose by look.",
+  "perf": "all 16.8 ms p95; GSAP mask-position spikes to 67-150 ms, CSS mask timeline none · LCP slow 4G 2.6 s"
+ },
+ {
+  "slug": "12-text-window",
+  "cat": "H",
+  "title": "Zoom through a word",
+  "technique": "SVG mask: text cut-out scaled through a letter stroke",
+  "summary": "An SVG mask cuts HOME out of a paper layer; scroll scales the cut-out into a stroke of the O until the image fills the screen.",
+  "stack": "SVG mask + GSAP scrub",
+  "mobile": "adapt",
+  "mobileNote": "Word sized to fit the 1000-unit viewBox (clipped at 390 before the fix). Mask repaints: one per page.",
+  "perf": "mask 33.3 ms every run (mask repaints); layer 16.8 ms but edges blur from ~5x · LCP slow 4G 1.8 s",
+  "variants": [
+   "?tech=layer"
+  ]
+ },
+ {
+  "slug": "13-image-to-image",
+  "cat": "C",
+  "title": "Image-to-image transitions",
+  "technique": "Diagonal polygon wipe (CSS var), split halves (transform), curtain with counter-slide",
+  "summary": "Three images in one sticky stage, changed by a diagonal polygon wipe, a split that parts the outgoing image, or a counter-sliding curtain.",
+  "stack": "clip-path polygon + CSS var / transforms",
+  "variants": [
+   "?fx=split",
+   "?fx=curtain"
+  ],
+  "mobile": "keep",
+  "mobileNote": "Captions crossfade on their own beat; reduced motion stacks the three images in a column.",
+  "perf": "16.7-16.8 ms all three (4 runs) · LCP slow 4G 2.9 s"
+ },
+ {
+  "slug": "14-colour-chapters",
+  "cat": "D",
+  "title": "Colour chapters",
+  "technique": "Body background/ink CSS vars set per chapter, CSS transition blends",
+  "summary": "Each chapter owns a background and ink colour, applied as it crosses the middle of the screen.",
+  "stack": "ScrollTrigger toggles + CSS transition",
+  "mobile": "keep",
+  "mobileNote": "Cheapest section transition in the lab; check contrast of every pair.",
+  "perf": "16.7 ms · LCP slow 4G 2.8 s"
+ },
+ {
+  "slug": "15-word-fill",
+  "cat": "H",
+  "title": "Word fill",
+  "technique": "SplitText words, opacity scrubbed in flow or in a sticky stage",
+  "summary": "Statements fill from faint to full ink, paced by scroll.",
+  "stack": "GSAP SplitText + ScrollTrigger",
+  "mobile": "keep",
+  "mobileNote": "autoSplit re-splits on rotation; keep statements short on phones.",
+  "perf": "16.8 ms · LCP slow 4G 1.7 s"
+ },
+ {
+  "slug": "16-image-sequence",
+  "cat": "A",
+  "title": "Canvas image sequence",
+  "technique": "60 pre-decoded ImageBitmaps drawn to a canvas by scroll",
+  "summary": "A 4.4 s camera move as 60 frames, scrubbed by scroll on a canvas, with a 4:5 crop for phones.",
+  "stack": "Canvas 2D + createImageBitmap + GSAP scrub",
+  "variants": [
+   "?dpr=2"
+  ],
+  "mobile": "replace",
+  "mobileNote": "Drops frames at 4x CPU even at 1x pixel ratio. On phones use 17 (video scrub).",
+  "perf": "33.4 ms at 1x pixel ratio, 83 ms at 2x (43 janky frames) · LCP slow 4G 1.5 s"
+ },
+ {
+  "slug": "17-video-scrub",
+  "cat": "A",
+  "title": "Video scrub",
+  "technique": "All-intra MP4, currentTime driven by scroll",
+  "summary": "The same camera move as an all-intra video, seeked by scroll. Needs a host that serves byte ranges.",
+  "stack": "HTML video + ScrollTrigger",
+  "mobile": "keep",
+  "mobileNote": "60 fps at 4x and 6x CPU in Chromium. Not verified on real iOS Safari.",
+  "perf": "16.7 ms (also 16.8 at 6x CPU) · LCP slow 4G 1.9 s"
+ },
+ {
+  "slug": "18-mobile-cta-bar",
+  "cat": "L",
+  "title": "Mobile sticky enquiry bar",
+  "technique": "IntersectionObserver states: after hero, not over the form; safe-area insets",
+  "summary": "A two-button bar that appears after the hero and hides at the enquiry form. ?mode=direction also hides it while scrolling down.",
+  "stack": "CSS + IntersectionObserver",
+  "variants": [
+   "?mode=direction"
+  ],
+  "mobile": "keep",
+  "mobileNote": "Phones only (under 768 px). 48 px targets.",
+  "perf": "16.8 ms · LCP slow 4G 1.6 s"
+ },
+ {
+  "slug": "19-swipe-story",
+  "cat": "L",
+  "title": "Swipe story",
+  "technique": "Native scroll-snap + CSS scroll-timeline progress + IO counter",
+  "summary": "Amenity cards swiped natively, with a progress line driven by the strip's own scroll position.",
+  "stack": "CSS scroll-snap + scroll-timeline + IntersectionObserver",
+  "mobile": "keep",
+  "mobileNote": "Built for touch; desktop gets three columns and arrow buttons.",
+  "perf": "16.8 ms · LCP slow 4G 1.8 s"
+ },
+ {
+  "slug": "20-chapter-nav",
+  "cat": "M",
+  "title": "Chapter progress and navigation",
+  "technique": "scroll(root) progress line + centre-line IO; rail on desktop, pill on phones",
+  "summary": "Page progress plus the current chapter: a right-edge rail on desktop, a bottom pill with a chapter list on phones.",
+  "stack": "CSS scroll timeline + IntersectionObserver + details",
+  "mobile": "adapt",
+  "mobileNote": "Rail becomes a bottom pill; do not combine with 18 on one page.",
+  "perf": "16.8 ms · LCP slow 4G 1.5 s"
+ },
+ {
+  "slug": "21-grade-in",
+  "cat": "C",
+  "title": "Grade-in",
+  "technique": "Grey + soft to colour on enter: animated filter vs crossfaded static grey copy",
+  "summary": "Photographs resolve from grey and soft to colour as they enter. Two techniques for the same look.",
+  "stack": "CSS animation-timeline: view()",
+  "variants": [
+   "?tech=crossfade"
+  ],
+  "mobile": "keep",
+  "mobileNote": "Pure CSS; no-support browsers show colour.",
+  "perf": "16.7 ms both techniques · LCP slow 4G 1.8 s"
+ },
+ {
+  "slug": "22-hero-to-card",
+  "cat": "A",
+  "title": "Hero closes into a card",
+  "technique": "clip-path inset with round, scrubbed; separate target shape per width",
+  "summary": "A full-bleed hero closes into a rounded card while the introduction arrives beside or below it.",
+  "stack": "CSS sticky + GSAP scrub + matchMedia",
+  "mobile": "adapt",
+  "mobileNote": "Desktop: card on the right half. Phones: card on top, text below.",
+  "perf": "16.7 ms (4 runs) · LCP slow 4G 2.4 s"
+ },
+ {
+  "slug": "23-scroll-curtain",
+  "cat": "D",
+  "title": "Curtain that parts",
+  "technique": "Two ink panels slide apart (scrubbed), image settles 1.15 to 1",
+  "summary": "Two panels part from the centre and uncover a render; scroll back closes them.",
+  "stack": "GSAP scrub + matchMedia",
+  "mobile": "adapt",
+  "mobileNote": "Phones part top/bottom: side panels on portrait are slivers.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "24-circle-iris",
+  "cat": "B",
+  "title": "Circle iris opens",
+  "technique": "clip-path circle() 9% to 75% on a view timeline, GSAP fallback",
+  "summary": "The next image starts as a small circle and grows to fill the screen.",
+  "stack": "CSS view-timeline (GSAP fallback)",
+  "mobile": "keep",
+  "mobileNote": "Same effect; ring label moved below the circle.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "25-opposite-columns",
+  "cat": "G",
+  "title": "Columns in opposite directions",
+  "technique": "yPercent on three columns, middle column against the others",
+  "summary": "A three-column gallery whose middle column scrolls the other way.",
+  "stack": "GSAP scrub",
+  "mobile": "adapt",
+  "mobileNote": "Two columns at +-8%; third column hidden.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "26-depth-layers",
+  "cat": "G",
+  "title": "2.5D depth from one render",
+  "technique": "SVG: render, word, render clipped to the tower outline; word moves at its own depth",
+  "summary": "The building stands in front of its own name while the word sinks behind it.",
+  "stack": "SVG clipPath + GSAP scrub",
+  "mobile": "adapt",
+  "mobileNote": "Portrait screens drop the cut-out (no sky beside the tower).",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "27-pinned-horizontal-story",
+  "cat": "E",
+  "title": "Pinned horizontal story",
+  "technique": "pin + x tween (ease none) + containerAnimation inner reveals + snap",
+  "summary": "Vertical scroll walks four panels sideways; each wipes in as it arrives.",
+  "stack": "GSAP pin, containerAnimation, snap",
+  "mobile": "replace",
+  "mobileNote": "Phones: native overflow-x scroll-snap row with a CSS scroll-timeline bar.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "28-sticky-headline-swap",
+  "cat": "F",
+  "title": "Sticky headline swaps",
+  "technique": "ScrollTrigger onToggle per image sets the active sticky headline (CSS transition)",
+  "summary": "A sticky headline changes as each picture crosses the middle of the screen.",
+  "stack": "GSAP ScrollTrigger (no scrub) + CSS",
+  "mobile": "replace",
+  "mobileNote": "Phones: no sticky column; each image shows its own caption.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "29-kinetic-words",
+  "cat": "H",
+  "title": "Letters assemble",
+  "technique": "SplitText chars from random x/y/rotation, scrubbed in a sticky stage",
+  "summary": "Scattered letters settle into a sentence; scroll back and they drift apart.",
+  "stack": "GSAP SplitText + scrub",
+  "mobile": "adapt",
+  "mobileNote": "Half the travel so letters stay on screen.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "30-type-scale-down",
+  "cat": "H",
+  "title": "Zoom through a word",
+  "technique": "SVG mask word, scale 1 to 40 around the I stem (svgOrigin + getExtentOfChar)",
+  "summary": "A dark screen with one word as a hole; scrolling flies through the letter into the image.",
+  "stack": "SVG mask + GSAP scrub",
+  "mobile": "keep",
+  "mobileNote": "Same; the mask scales with the viewport.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "31-opposite-text-rows",
+  "cat": "H",
+  "title": "Text rows in opposite directions",
+  "technique": "xPercent per row, alternate directions, scrubbed (not an auto marquee)",
+  "summary": "Three big rows of words slide past each other with the scroll.",
+  "stack": "GSAP scrub",
+  "mobile": "keep",
+  "mobileNote": "xPercent of each row: travel scales with the text.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "32-split-screen-transform",
+  "cat": "D",
+  "title": "Split screen to full bleed",
+  "technique": "clip-path inset from the right half (phone: rounded card) to full; copy leaves first",
+  "summary": "Words beside a picture; the picture takes over the screen while the words step aside.",
+  "stack": "GSAP scrub + matchMedia",
+  "mobile": "adapt",
+  "mobileNote": "Phones start from a rounded card below the copy.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "33-route-draw",
+  "cat": "N",
+  "title": "Route draws itself",
+  "technique": "SVG stroke-dashoffset scrubbed; stops placed with getPointAtLength light up in turn",
+  "summary": "A route leaves home and reaches each stop as you scroll. Placeholder labels.",
+  "stack": "GSAP scrub + SVG",
+  "mobile": "adapt",
+  "mobileNote": "Map above, list below.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "34-masterplan-reveal",
+  "cat": "N",
+  "title": "Site plan builds in layers",
+  "technique": "Layered SVG timeline: boundary, roads, green, buildings, selected tower; captions swap",
+  "summary": "An abstract site plan assembles in reading order while held.",
+  "stack": "GSAP timeline scrub + SVG",
+  "mobile": "adapt",
+  "mobileNote": "Plan above, caption below.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "35-floors-build-up",
+  "cat": "N",
+  "title": "Floor-by-floor reveal",
+  "technique": "Stepped clip-path inset from the ground up over a faint grey copy; level counter",
+  "summary": "The tower is built in colour band by band with a climbing counter. Floor count is a placeholder.",
+  "stack": "GSAP scrub (stepped)",
+  "mobile": "keep",
+  "mobileNote": "Same.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "36-scroll-3d-tower",
+  "cat": "K",
+  "title": "Massing model built by scroll",
+  "technique": "three.js InstancedMesh slabs grow and the model turns; lazy import, draws only on scroll",
+  "summary": "A simple massing model stacks floor by floor and turns as you scroll.",
+  "stack": "three.js + ScrollTrigger",
+  "mobile": "keep",
+  "mobileNote": "DPR capped at 1.5; camera pulls back on portrait.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "37-css-3d-cards",
+  "cat": "K",
+  "title": "Cards stand up (CSS 3D)",
+  "technique": "rotateX 48deg to 0 in perspective, animation-timeline: view()",
+  "summary": "Cards arrive lying back and tilt upright. No JavaScript.",
+  "stack": "CSS view timeline",
+  "mobile": "keep",
+  "mobileNote": "Smaller perspective, one column.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ },
+ {
+  "slug": "38-bg-video-layers",
+  "cat": "C",
+  "title": "Background video, text layers",
+  "technique": "Sticky looping muted video under text cards; plays only in view; pause button",
+  "summary": "A facade clip loops behind while text cards scroll over it.",
+  "stack": "CSS sticky + IntersectionObserver + GSAP parallax",
+  "mobile": "adapt",
+  "mobileNote": "Portrait clip on phones.",
+  "perf": "pending test:lab",
+  "a11y": "pending test:lab"
+ }
 ]

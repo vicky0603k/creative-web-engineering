@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>36 · Massing model built and turned by scroll (three.js)</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* A simple massing model (one InstancedMesh of floor slabs + a core) stacks floor by floor and turns as the
+     sticky stage is scrubbed. three.js is imported only when the section comes near, and the scene is drawn only
+     when scroll progress changes (no idle render loop). No WebGL: the render image stays.
+     Reduced motion: the finished model, drawn once, no turning. Level count is a placeholder. */
+  .track { height: 320vh; height: 320svh; }
+  .stage { background: radial-gradient(120% 90% at 50% 100%, #efe8db, #dcd3c3); }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage .fallback { object-position: 50% 30%; }
+  .gl .fallback { display: none; }
+  .cap { position: absolute; left: var(--gutter); top: 12vh; max-width: 26ch; display: grid; gap: 10px; }
+  .cap h2 { font-size: var(--step-h2); }
+  .cap p { color: var(--muted); }
+  .lvl { position: absolute; right: var(--gutter); bottom: 8vh; font: 400 clamp(2.6rem, 2rem + 3vw, 5rem)/1 var(--serif); font-variant-numeric: tabular-nums; display: none; }
+  .gl .lvl { display: block; }
+  @media (max-width: 767.98px) { .cap { top: 9svh; } .cap p { font-size: .92rem; } }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script type="module">
+const stage = document.querySelector(".stage");
+const LEVELS = +stage.dataset.levels, PODIUM = 3, H = 0.42, GAP = 0.06;
+
+addEventListener("DOMContentLoaded", () => {
+  if (!document.createElement("canvas").getContext("webgl2")) return; // keep the render image
+  // three.min.mjs is 197 KB on disk: load it only when the section is within one screen of view.
+  const io = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    build(await import("../vendor/three.min.mjs"));
+  }, { rootMargin: "100% 0px" });
+  io.observe(stage);
+});
+
+function build(THREE) {
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  stage.prepend(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+  scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8172, 2.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(10, 20, 8); scene.add(sun);
+
+  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xd8d0c2, roughness: 0.85 }), LEVELS);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), scl = new THREE.Vector3();
+  const group = new THREE.Group();
+  group.add(mesh);
+  const tall = LEVELS * (H + GAP);
+  const core = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1, 2.2), new THREE.MeshStandardMaterial({ color: 0xa79e8f, roughness: 1 }));
+  core.position.set(-2.6, 0, -1.2);
+  group.add(core);
+  scene.add(group);
+
+  // grow = number of floors built (fractional: the top slab scales in).
+  const setGrowth = (grow) => {
+    for (let i = 0; i < LEVELS; i++) {
+      const k = Math.min(1, Math.max(0, grow - i)), podium = i < PODIUM;
+      pos.set(0, i * (H + GAP) + (H * k) / 2, 0);
+      // k = 0: scale to nothing. A box flattened only in y still draws its top and bottom faces.
+      k === 0 ? scl.set(0, 0, 0) : scl.set(podium ? 12 : 8, H * k, podium ? 9 : 6);
+      m.compose(pos, q, scl); mesh.setMatrixAt(i, m);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    const coreH = Math.min(grow, LEVELS) * (H + GAP) + 0.6;
+    core.visible = grow > PODIUM; core.scale.y = coreH; core.position.y = coreH / 2;
+  };
+
+  const lvl = document.querySelector(".lvl");
+  const draw = (p) => {
+    setGrowth(p * LEVELS);
+    group.rotation.y = -0.6 + p * 1.4;
+    camera.position.set(24, 8 + p * 9, 28);
+    camera.lookAt(0, Math.max(3, p * tall * 0.55), 0);
+    lvl.textContent = String(Math.round(p * LEVELS)).padStart(2, "0");
+    renderer.render(scene, camera);
+  };
+  let last = lab.reduced ? 1 : 0;
+  const size = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.zoom = Math.min(1, camera.aspect / 0.9); // portrait: pull back so the tower fits
+    camera.updateProjectionMatrix(); draw(last);
+  };
+  addEventListener("resize", size);
+  size();
+  stage.classList.add("gl");
+  if (lab.reduced) return; // one static frame of the finished model
+  ScrollTrigger.create({ trigger: ".track", start: "top top", end: "bottom bottom", scrub: true,
+    onUpdate: (self) => { last = self.progress; draw(last); } }); // draws only when scroll moves
+  ScrollTrigger.refresh();
+}
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">36 · 3D · three.js scrubbed by scroll</span>
+    <h1>A model that builds itself and turns as you scroll.</h1>
+    <p>A plain massing model, not a render: floors stack up from the podium while the model turns a quarter way round. Scroll back and it comes down. It draws only when you scroll.</p>
+  </section>
+  <section class="track" aria-label="Massing model">
+    <div class="stage" data-levels="24">
+      <img class="fill fallback" decoding="async" loading="lazy" src="../assets/elevation-golden-m.webp" width="1280" height="1451" alt="A bronze tower in golden light">
+      <div class="cap"><h2>Podium, then the tower.</h2><p>Three podium levels carry the residential floors above. A massing model: no materials, no detail.</p></div>
+      <p class="lvl" aria-hidden="true">00</p>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>WebGL is justified only when the model says something a picture cannot (here: how the floors stack and turn). The level count (24) is a placeholder. The canvas is decorative and aria-hidden; the caption carries the meaning, and the render image remains for browsers without WebGL.</p>
+  </section>
+</main>
+</body>
+</html>

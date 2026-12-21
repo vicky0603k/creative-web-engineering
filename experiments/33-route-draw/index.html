@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>33 · Route that draws itself with scroll</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* A sticky abstract map; scrubbing draws the route (stroke-dashoffset) and each stop lights up as the line
+     reaches it. The ordered list is the content; the drawing is aria-hidden. Stops are placed on the path at
+     runtime (getPointAtLength), so editing the path keeps them on the line.
+     Placeholders only: a real page needs the project's verified places and distances. */
+  .track { height: 300vh; height: 300svh; }
+  .stage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: 4vw; padding: 0 var(--gutter); background: #eae4d8; }
+  .map { width: 100%; height: 80svh; }
+  .map .grid path { stroke: rgb(22 20 15 / .08); stroke-width: 1; fill: none; }
+  .map .block { fill: rgb(22 20 15 / .06); }
+  .map .route { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .map .dot { fill: #eae4d8; stroke: var(--ink); stroke-width: 3; transition: fill .3s; }
+  .map .dot.on { fill: var(--accent); }
+  .map .home { fill: var(--ink); }
+  .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: s; }
+  .stops li { counter-increment: s; display: grid; grid-template-columns: 2.2em 1fr; gap: 8px; color: var(--muted); transition: color .3s; font-size: 1.05rem; }
+  .stops li::before { content: counter(s, decimal-leading-zero); font: 500 .75rem/2 var(--sans); letter-spacing: .15em; }
+  .stops li.on { color: var(--ink); }
+  .stops b { display: block; font: 400 1.5rem/1.1 var(--serif); }
+  .tag { font-size: .8rem; color: var(--muted); }
+  @media (max-width: 767.98px) {
+    .stage { grid-template-columns: 1fr; grid-template-rows: 50svh auto; align-content: center; gap: 2svh; }
+    .map { height: 50svh; }
+    .stops { gap: 8px; } .stops b { font-size: 1.15rem; } .stops li { font-size: .9rem; }
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const route = document.querySelector(".route"), len = route.getTotalLength();
+  const items = [...document.querySelectorAll(".stops li")];
+  // Stops sit at fractions of the route's length, read from the list (data-at).
+  const at = items.map((li) => +li.dataset.at);
+  const dots = at.map((f) => {
+    const p = route.getPointAtLength(f * len), c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("r", 11); c.setAttribute("class", "dot");
+    route.after(c); return c;
+  });
+  const mark = (progress) => at.forEach((f, i) => { const on = progress >= f - 0.001; dots[i].classList.toggle("on", on); items[i].classList.toggle("on", on); });
+  if (lab.reduced) { mark(1); return; } // whole route shown, every stop marked
+  route.style.strokeDasharray = len;
+  gsap.fromTo(route, { strokeDashoffset: len }, { strokeDashoffset: 0, ease: "none",
+    scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: 0.5, onUpdate: (self) => mark(self.progress) } });
+  mark(0);
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">33 · Location · route draw (SVG stroke)</span>
+    <h1>The way out of the gate, drawn as you scroll.</h1>
+    <p>An abstract map stays in place while a line leaves home and reaches each stop in turn. Scroll back and it retracts. The labels here are placeholders, not a real neighbourhood.</p>
+  </section>
+  <section class="track" aria-label="Route from home">
+    <div class="stage">
+      <svg class="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g class="grid"><path d="M0 100H800M0 200H800M0 300H800M0 400H800M0 500H800M100 0V600M200 0V600M300 0V600M400 0V600M500 0V600M600 0V600M700 0V600"/></g>
+        <rect class="block" x="120" y="120" width="160" height="60" rx="6"/><rect class="block" x="420" y="220" width="120" height="140" rx="6"/>
+        <rect class="block" x="600" y="80" width="140" height="90" rx="6"/><rect class="block" x="160" y="400" width="200" height="120" rx="6"/>
+        <path class="route" d="M90 520 C 90 420, 140 380, 230 360 S 380 300, 380 200 S 470 110, 560 120 S 720 200, 700 300 S 600 440, 690 520"/>
+        <rect class="home" x="74" y="504" width="32" height="32" rx="4"/>
+      </svg>
+      <ol class="stops" aria-label="Stops along the route (placeholders)">
+        <li data-at="0.22"><span><b>Stop one</b><span class="tag">Replace with a verified place and distance</span></span></li>
+        <li data-at="0.48"><span><b>Stop two</b><span class="tag">Replace with a verified place and distance</span></span></li>
+        <li data-at="0.72"><span><b>Stop three</b><span class="tag">Replace with a verified place and distance</span></span></li>
+        <li data-at="1"><span><b>Stop four</b><span class="tag">Replace with a verified place and distance</span></span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>Never invent distances or drive times for a real project: they come from the developer's verified brochure. The list carries the information, so the page still works without the drawing, and reduced motion shows the finished route with every stop marked.</p>
+  </section>
+</main>
+</body>
+</html>

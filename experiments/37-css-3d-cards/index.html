@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>37 · Cards tilt up into place (CSS 3D, view timeline)</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* No JavaScript for the effect. Each card enters lying back (rotateX) in a perspective container and stands
+     up as it crosses the bottom of the screen: animation-timeline: view(), range entry 0% to cover 40%.
+     Browsers without scroll timelines show flat cards (progressive enhancement), as does reduced motion. */
+  .cards { padding: 6vh var(--gutter) 20vh; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4vw; perspective: 1400px; }
+  .card { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .35); }
+  .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .card figcaption { padding: 18px 20px 22px; }
+  .card b { display: block; font: 400 1.6rem/1.1 var(--serif); margin-bottom: 6px; }
+  .card span { color: var(--muted); font-size: .95rem; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .card { transform-origin: 50% 100%; animation: standup linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+      .card:nth-child(even) { animation-range: entry 10% cover 50%; } /* the right column lags a little */
+    }
+  }
+  @keyframes standup { from { transform: rotateX(48deg) translateY(60px); opacity: .25; } to { transform: none; opacity: 1; } }
+  @media (max-width: 767.98px) {
+    .cards { grid-template-columns: 1fr; gap: 8vh; perspective: 900px; }
+    .card:nth-child(even) { animation-range: entry 0% cover 40%; }
+  }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">37 · 3D · CSS perspective + view timeline</span>
+    <h1>Cards that stand up as they arrive.</h1>
+    <p>Each card comes up from the bottom lying back, then tilts upright. Pure CSS: no JavaScript runs the effect, and older browsers simply show flat cards.</p>
+    <p class="eng"></p>
+  </section>
+  <section class="cards" aria-label="Elevations">
+    <figure class="card"><img decoding="async" loading="lazy" src="../assets/elevation-day-s.webp" width="828" height="910" alt="A tower against a deep blue evening sky"><figcaption><b>Blue hour</b><span>Windows light up against a dark sky.</span></figcaption></figure>
+    <figure class="card"><img decoding="async" loading="lazy" src="../assets/elevation-golden-s.webp" width="828" height="938" alt="A bronze tower in golden light"><figcaption><b>Golden hour</b><span>The facade catches the last sun.</span></figcaption></figure>
+    <figure class="card"><img decoding="async" loading="lazy" src="../assets/elevation-sky-s.webp" width="828" height="1094" alt="A white tower against a summer sky"><figcaption><b>Midday</b><span>Summer cloud behind a white tower.</span></figcaption></figure>
+    <figure class="card"><img decoding="async" loading="lazy" src="../assets/elevation-sunset-s.webp" width="828" height="828" alt="A tower at sunset over a tree-lined avenue"><figcaption><b>Sunset</b><span>Warm light along the avenue.</span></figcaption></figure>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>Keep the angle under 50 degrees: steeper and the card becomes a thin sliver that reads as broken. Frame cost is measured in the catalog entry.</p>
+  </section>
+</main>
+<script>
+  document.querySelector(".eng").textContent = "Engine: " + (CSS.supports("animation-timeline: view()") ? "CSS view timeline" : "none (flat cards: this browser has no scroll timelines)");
+</script>
+</body>
+</html>

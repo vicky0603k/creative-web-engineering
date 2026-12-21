@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>38 · Background video with text layers passing over it</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* One wrapper: the sticky stage, then the text layers pulled up over it (margin-top: -100svh), so the stage
+     stays pinned for exactly the height of the text. A looping muted facade clip holds still behind while three text cards scroll over it at normal speed;
+     the headline drifts slower (parallax) so the layers separate. The video plays only while on screen, never
+     under reduced motion, and has a visible pause button (WCAG 2.2.2: it loops for more than 5 seconds).
+     Source is 920x534: upscaled on wide screens, so it sits under a dark scrim and is never the hero image. */
+  .vid { position: relative; }
+  .vid .stage { background: #0f0e0c; }
+  .vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vid .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(15 14 12 / .55), rgb(15 14 12 / .35) 40%, rgb(15 14 12 / .7)); }
+  .layers { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; padding: 40vh var(--gutter) 30vh; display: grid; gap: 50vh; color: #f2ede4; }
+  .layers h2 { font-size: var(--step-display); max-width: 12ch; }
+  .layers article { max-width: 34ch; background: rgb(20 19 16 / .72); backdrop-filter: blur(6px); padding: 26px 28px; border-radius: 6px; }
+  .layers article:nth-of-type(even) { justify-self: end; }
+  .layers b { display: block; font: 400 1.7rem/1.1 var(--serif); margin-bottom: 8px; }
+  .layers p { color: #cfc7b8; }
+  /* In the text layer, not the sticky stage: sticky makes a stacking context, so cards would cover it. */
+  .pause { position: sticky; z-index: 2; bottom: 16px; justify-self: end; align-self: end; height: 44px; min-width: 44px; border-radius: 99px; border: 1px solid rgb(255 255 255 / .5); background: rgb(0 0 0 / .4); color: #fff; font: 500 12px/1 var(--sans); padding: 0 16px; cursor: pointer; }
+  .pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  const video = document.querySelector("video"), btn = document.querySelector(".pause");
+  const phone = matchMedia("(max-width: 767.98px)").matches;
+  // Portrait clip on phones: the 920x534 band would be cropped to a sliver of balconies.
+  video.src = `../assets/${phone ? "facade-scrub-m" : "facade-band"}.mp4`;
+  let userPaused = lab.reduced, inView = false;
+  const sync = () => (inView && !userPaused && !document.hidden ? video.play().catch(() => {}) : video.pause());
+  const label = () => { btn.textContent = userPaused ? "Play video" : "Pause video"; btn.setAttribute("aria-pressed", String(userPaused)); };
+  btn.addEventListener("click", () => { userPaused = !userPaused; label(); sync(); });
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }).observe(video);
+  document.addEventListener("visibilitychange", sync);
+  label();
+  if (lab.reduced) return;
+  gsap.to(".layers h2", { yPercent: 60, ease: "none", scrollTrigger: { trigger: ".layers", start: "top top", end: "bottom bottom", scrub: true } });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">38 · Video · sticky background, text layers</span>
+    <h1>Moving facade behind, stories passing in front.</h1>
+    <p>A short muted clip loops behind the section while cards scroll over it. It plays only while you can see it, and it has a pause button.</p>
+  </section>
+  <section class="vid" aria-label="The facade">
+    <div class="stage">
+      <video muted loop playsinline preload="metadata" poster="../assets/facade-band-poster.webp" aria-hidden="true"></video>
+    </div>
+    <div class="layers">
+    <h2>Built in layers of light.</h2>
+    <article><b>Deep balconies</b><p>Each home steps out to a covered terrace that shades the glass below.</p></article>
+    <article><b>Timber soffits</b><p>Warm undersides that glow when the balconies are lit at night.</p></article>
+    <article><b>A quiet facade</b><p>One rhythm from the podium to the roof.</p></article>
+      <button class="pause" type="button" aria-pressed="false">Pause video</button>
+    </div>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>The video is decoration (aria-hidden, muted); every fact is in the text cards. Under reduced motion it stays on the poster until the visitor presses play. The clip is low resolution for a full-screen background, so it sits under a dark scrim; a real project needs a 1920-wide source.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -13,6 +13,19 @@
   .filters button { flex: none; font: 500 .82rem/1 var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); min-height: 44px; padding: 0 14px; border-radius: 99px; cursor: pointer; }
   .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   .filters .sep { flex: none; width: 1px; background: var(--line); margin: 6px 4px; }
+  .search { padding: 0 var(--gutter); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .search input { font: 400 1rem/1 var(--sans); min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: #fff; width: min(100%, 420px); color: var(--ink); }
+  .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .search output { color: var(--muted); font-size: .9rem; }
+  .status { font-size: .8rem; color: var(--muted); grid-column: 1; }
+  #compare .pair { display: flex; gap: 24px; align-items: start; justify-content: center; }
+  #compare .frame { overflow: hidden; border-radius: 10px; background: #fff; flex: none; }
+  #compare .frame iframe { border: 0; transform-origin: 0 0; display: block; }
+  #compare .frame.d { width: calc(1440px * var(--sd)); height: calc(900px * var(--sd)); }
+  #compare .frame.d iframe { width: 1440px; height: 900px; transform: scale(var(--sd)); }
+  #compare .frame.m { width: calc(390px * var(--sm)); height: calc(844px * var(--sm)); border-radius: 18px; }
+  #compare .frame.m iframe { width: 390px; height: 844px; transform: scale(var(--sm)); }
+  #compare p { color: #fff; text-align: center; font-size: .85rem; margin-top: 6px; }
   .cat { padding: 6vh var(--gutter) 0; }
   .cat > h2 { font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem); display: flex; gap: 14px; align-items: baseline; }
   .cat > h2 span { font: 500 .75rem/1 var(--sans); letter-spacing: .2em; color: var(--accent); }
@@ -31,7 +44,7 @@
   .links a:hover, .links button:hover { border-color: var(--ink); }
   dialog { padding: 0; border: 0; background: transparent; }
   dialog::backdrop { background: rgb(10 10 10 / .75); }
-  dialog iframe { width: 390px; height: min(844px, 86vh); border: 10px solid #111; border-radius: 36px; background: #fff; display: block; }
+  #phone iframe { width: 390px; height: min(844px, 86vh); border: 10px solid #111; border-radius: 36px; background: #fff; display: block; }
   dialog form { text-align: center; margin-top: 10px; }
   dialog form button { color: #fff; background: none; border: 1px solid #fff6; min-height: 44px; padding: 0 16px; border-radius: 99px; cursor: pointer; }
   footer { padding: 10vh var(--gutter) 16vh; color: var(--muted); max-width: 70ch; display: grid; gap: 10px; }
@@ -46,17 +59,20 @@
 <header>
   <span class="eyebrow">Creative Web Lab · Playground</span>
   <h1>Scroll, image and section effects, each tested on desktop and phone.</h1>
-  <p>Every entry runs on native scroll, keeps content visible with reduced motion, was audited at 1440 and 390 px, proven to actually animate (anim-probe), and benchmarked at 390 px under 4x CPU throttling. The badge says what happens on phones: keep, adapt, replace or disable. Add <code>?lenis=1</code> to any page for smooth scroll.</p>
+  <p>Entries 01–22 run on native scroll, keeps content visible with reduced motion, was audited at 1440 and 390 px, proven to actually animate (anim-probe), and benchmarked at 390 px under 4x CPU throttling. The badge says what happens on phones: keep, adapt, replace or disable. Entries 23–38 show their own test and review status on each card. Add <code>?lenis=1</code> to any page for smooth scroll.</p>
 </header>
+<div class="search" role="search"><label class="eyebrow" for="q">Search</label><input id="q" type="search" placeholder="clip-path, sticky, phone, three.js…" autocomplete="off"><output id="count" for="q" aria-live="polite"></output></div>
 <nav class="filters" id="filters" aria-label="Filter"></nav>
 <main id="cats"></main>
 <footer>
   <p>Perf column: frame time p95 in ms while scrolling the whole page at 390 px with CPU 4x slower (headless Chromium, a stand-in for a mid-range phone, not a real device). 16.7 ms = 60 fps. Full table: BENCH-4x-390.txt.</p>
-  <p>Not covered yet: page transitions (J) and WebGL (K). They are listed so the gap stays visible.</p>
+  <p>Not covered yet in this lab: page transitions (J); the hero lab has one (heroes/h17, View Transitions). Listed so the gap stays visible.</p>
+  <p>Hero playground: <a href="heroes/">22 hero sections</a>. Scroll references: references/scroll in the repo.</p>
 </footer>
 <dialog id="phone"><iframe title="Mobile preview"></iframe><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="compare" aria-label="Desktop and phone side by side"><div class="pair"><div><div class="frame d"><iframe title="Desktop 1440 preview"></iframe></div><p>Desktop 1440 × 900</p></div><div><div class="frame m"><iframe title="Phone 390 preview"></iframe></div><p>Phone 390 × 844</p></div></div><form method="dialog"><button>Close</button></form></dialog>
 <script>
-  const CATS = { A: "Hero", B: "Image masking", C: "Image transitions", D: "Section transitions", E: "Horizontal scroll", F: "Sticky and pinned", G: "Parallax", H: "Typography", I: "Cursor", J: "Page transitions", K: "WebGL", L: "Mobile-only", M: "Mobile-adapted desktop" };
+  const CATS = { A: "Hero", B: "Image masking", C: "Image transitions", D: "Section transitions", E: "Horizontal scroll", F: "Sticky and pinned", G: "Parallax", H: "Typography", I: "Cursor", J: "Page transitions", K: "WebGL and 3D", L: "Mobile-only", M: "Mobile-adapted desktop", N: "Plans and maps" };
   const DECISIONS = ["keep", "adapt", "replace", "disable"];
   const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const cats = document.getElementById("cats");
@@ -74,18 +90,26 @@
         <span>${esc(x.stack)}</span>
         ${x.perf ? `<span class="perf">4x CPU p95: ${esc(x.perf)}</span>` : ""}
       </div>
+      ${x.a11y || x.review ? `<p class="status">${[x.review && `Review: <strong>${esc(x.review)}</strong>`, x.a11y && `Accessibility: ${esc(x.a11y)}`].filter(Boolean).join(" · ")}</p>` : ""}
       <div class="links">
         <a href="${x.slug}/">Open</a>
         <a href="${x.slug}/?lenis=1">With Lenis</a>
         ${(x.variants || []).map((v) => `<a href="${x.slug}/${v}">${esc(v)}</a>`).join("")}
+        <a href="source.html?f=${encodeURIComponent(x.slug)}">Source</a>
         <button class="mobile-btn" type="button" data-src="${x.slug}/">Phone preview</button>
+        <button class="mobile-btn" type="button" data-compare="${x.slug}/">Compare</button>
       </div>
     </li>`;
 
+  const q = document.getElementById("q"), count = document.getElementById("count");
+  const hay = (x) => [x.slug, x.title, x.technique, x.summary, x.stack, x.mobile, x.mobileNote, CATS[x.cat]].join(" ").toLowerCase();
   function render(items) {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const shown = items.filter((x) => (!filter || filter === x.cat || filter === x.mobile) && words.every((w) => hay(x).includes(w)));
+    count.textContent = words.length || filter ? `${shown.length} of ${items.length}` : "";
     cats.innerHTML = Object.entries(CATS).map(([k, name]) => {
-      const mine = items.filter((x) => x.cat === k && (!filter || filter === k || filter === x.mobile));
-      if (filter && !mine.length) return "";
+      const mine = shown.filter((x) => x.cat === k);
+      if ((filter || words.length) && !mine.length) return "";
       return `<section class="cat"><h2><span>${k}</span>${name}</h2>${mine.length ? `<ol class="list">${mine.map(item).join("")}</ol>` : `<p class="empty">Not built yet.</p>`}</section>`;
     }).join("");
   }
@@ -101,16 +125,29 @@
       filters.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       render(items);
     });
+    q.addEventListener("input", () => render(items));
     render(items);
   }).catch((e) => { cats.textContent = `Could not load catalog.json (${e.message}). Serve this folder over HTTP: npm run lab`; });
 
+  const compare = document.getElementById("compare");
   cats.addEventListener("click", (e) => {
+    const cmp = e.target.closest("[data-compare]");
+    if (cmp) {
+      // Fit a 1440 desktop and a 390 phone side by side in the window.
+      const room = Math.min(innerWidth - 80, 1600), tall = innerHeight - 140;
+      const sd = Math.min((room - 24) / (1440 + 390 * (900 / 844)), tall / 900), sm = sd * 900 / 844;
+      compare.style.setProperty("--sd", sd.toFixed(3)); compare.style.setProperty("--sm", sm.toFixed(3));
+      compare.querySelectorAll("iframe").forEach((f) => (f.src = cmp.dataset.compare));
+      compare.showModal();
+      return;
+    }
     const btn = e.target.closest("[data-src]");
     if (!btn) return;
     dialog.querySelector("iframe").src = btn.dataset.src;
     dialog.showModal();
   });
   dialog.addEventListener("close", () => { dialog.querySelector("iframe").src = "about:blank"; });
+  compare.addEventListener("close", () => compare.querySelectorAll("iframe").forEach((f) => (f.src = "about:blank")));
 </script>
 </body>
 </html>

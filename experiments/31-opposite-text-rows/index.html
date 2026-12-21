@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>31 · Text rows sliding in opposite directions</title>
+<link rel="stylesheet" href="../shared/lab.css">
+<style>
+  /* Three oversized rows of words drift sideways in alternating directions as the section crosses the screen.
+     Not pinned: the page keeps scrolling normally. The rows are decoration (aria-hidden); one real heading
+     below says the same thing once. The band clips its own overflow, so nothing widens the page. */
+  .band { overflow: clip; padding: 12vh 0; background: #ece6da; display: grid; gap: 1vh; }
+  .rowt { white-space: nowrap; font: 400 clamp(3.4rem, 1rem + 9vw, 11rem)/1 var(--serif); letter-spacing: -.03em; will-change: transform; }
+  .rowt span { margin-right: .35em; }
+  .rowt .o { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+  .rowt .a { color: var(--accent); font-style: italic; }
+  .band h2 { padding: 6vh var(--gutter) 0; font-size: var(--step-h2); max-width: 20ch; }
+</style>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../shared/lab.js" defer></script>
+<script defer>
+addEventListener("DOMContentLoaded", () => {
+  if (lab.reduced) return;
+  // xPercent of each row's own width: travel scales with the text, so phones and desktops look the same.
+  document.querySelectorAll(".rowt").forEach((row, i) => {
+    const dir = i % 2 ? 1 : -1;
+    gsap.fromTo(row, { xPercent: dir < 0 ? 0 : -30 }, { xPercent: dir < 0 ? -30 : 0, ease: "none",
+      scrollTrigger: { trigger: ".band", start: "top bottom", end: "bottom top", scrub: 0.3 } });
+  });
+});
+</script>
+</head>
+<body>
+<main>
+  <section class="lead">
+    <span class="eyebrow">31 · Typography · rows in opposite directions</span>
+    <h1>Words that pass each other as you scroll.</h1>
+    <p>Three rows slide sideways, the middle one against the others. Speed comes from your scroll, so it stops when you stop and runs backwards when you scroll up.</p>
+  </section>
+  <section class="band" aria-labelledby="t31">
+    <div class="rowt" aria-hidden="true"><span>Residences</span><span class="o">Terraces</span><span>Residences</span><span class="o">Terraces</span><span>Residences</span></div>
+    <div class="rowt" aria-hidden="true"><span class="a">light</span><span>and air</span><span class="a">light</span><span>and air</span><span class="a">light</span><span>and air</span></div>
+    <div class="rowt" aria-hidden="true"><span class="o">Corner homes</span><span>Corner homes</span><span class="o">Corner homes</span><span>Corner homes</span></div>
+    <h2 id="t31">Corner residences with terraces, light and air.</h2>
+  </section>
+  <section class="note">
+    <span class="eyebrow">Notes</span>
+    <p>Scrubbed to scroll, not an auto-running marquee: nothing moves while the visitor is reading, so no pause control is needed. Outline text (-webkit-text-stroke) is decorative only; it fails contrast as body text.</p>
+  </section>
+</main>
+</body>
+</html>
